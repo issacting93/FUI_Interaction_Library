@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relic reticle · FUI Interaction Library</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../src/tokens/themes/all.css">
+<style>html,body{margin:0;background:var(--fui-surface);color:var(--fui-ink);display:grid;place-items:center;min-height:100vh;gap:12px}fui-relic-reticle{--fui-relic-size:min(92vh,92vw)}button{font:400 10px var(--fui-font-mono);letter-spacing:.14em;text-transform:uppercase;background:none;color:inherit;border:1px solid var(--fui-line);padding:8px 12px;cursor:pointer;position:fixed;bottom:12px;left:12px}</style></head>
+<body><fui-relic-reticle id="r"></fui-relic-reticle><button onclick="r.scan()">Scan</button>
+<script type="module">import '../src/index.js';import {setTheme} from '../src/index.js';const q=new URLSearchParams(location.search);setTheme(q.get('theme')||'ink');if(q.get('reveal'))r.setAttribute('reveal','')</script></body></html>

@@ -129,6 +129,28 @@ Import: `src/instruments/reticle.js`
 | `quiet` | boolean | true | Show only the core marks until scan or reveal. |
 | `reveal` | boolean | false | Force the full frame to show. |
 
+### `<fui-relic-reticle>`
+
+Zac's Relic Telemetry Reticle HUD: scrolls, lobes, a notched frame, a gear-ringed reticle and a lens core, with live readouts. Quiet at rest (reticle and core only); scan() or reveal brings up the rest.
+
+Import: `src/instruments/relic-reticle.js`
+
+```html
+<fui-relic-reticle code="ARC-01 · PSC" year="2025"></fui-relic-reticle>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `code` | string | "ARC-01" | Top-left readout. |
+| `year` | string | "2025" | Top-right readout and the side labels. |
+| `role` | string | "ROLE" | Bottom-left readout. |
+| `value` | string | "7" | Bottom-right readout. |
+| `index` | string | "01" | Small index on the upper left of the frame. |
+| `lock` | string | "LOCK 16% · Δ +0.42°" | Line under the reticle. |
+| `quiet` | boolean | true | Show only the reticle and core until scan or reveal. |
+| `reveal` | boolean | false | Force the full HUD to show. |
+| `locked` | boolean | false | Brighten the micro-detail and pulse the indicators. |
+
 ### `<fui-pitch-scale>`
 
 SYS | TRG pitch ladder. The numbered scale slides to the current step; shows only while moving unless quiet is off.
