@@ -155,7 +155,7 @@ Import: `src/instruments/relic-reticle.js`
 
 ### `<fui-pitch-scale>`
 
-SYS | TRG pitch ladder. The numbered scale slides to the current step; shows only while moving unless quiet is off.
+A pitch ladder with one rung per step. The twin ladders slide so the current rung sits on the horizon between a pair of brackets, with a SYS | TRG header and a segmented step counter. Quiet until it moves unless told otherwise.
 
 Import: `src/instruments/pitch-scale.js`
 
@@ -165,8 +165,10 @@ Import: `src/instruments/pitch-scale.js`
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `value` | number 0 to 20 | 0 | Current position, 0 based. Fractions slide smoothly. |
-| `of` | number 1 to 20 | 8 | Number of steps. |
+| `value` | number 0 to 20 | 0 | Current step, 0 based. Fractions slide smoothly. |
+| `of` | number 1 to 20 | 8 | Number of steps (rungs). |
+| `left` | string | "SYS" | Left header label. |
+| `right` | string | "TRG" | Right header label. |
 | `quiet` | boolean | true | Hide until moving or scanning. |
 | `reveal` | boolean | false | Force visible. |
 
