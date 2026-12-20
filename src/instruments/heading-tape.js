@@ -28,13 +28,26 @@ export class FuiHeadingTape extends FuiElement {
   _set(v) { this._h = undefined; this.heading = Math.round(wrap(v)); this.emit('fui-input', { heading: this.get('heading') }); }
   propChanged() { this.invalidate(); } themeChanged() { this._c = null; }
   update() {
-    const cv = this._cv, W = cv.width, H = cv.height; if (!W) return; const x = cv.getContext('2d'), c = this._c ||= tokens(this, { ink: 'ink', signal: 'signal' }), s = H / 84, hd = this.get('heading'), ppd = W / 90;
-    x.clearRect(0, 0, W, H); x.fillStyle = rgba(c.ink); x.strokeStyle = rgba(c.ink); x.textAlign = 'center'; x.font = `${11 * s}px "IBM Plex Mono", monospace`;
-    for (let d = Math.floor(hd - 46); d <= hd + 46; d++) { const px = W / 2 + (d - hd) * ppd, dd = wrap(d); if (dd % 5 === 0) { const L = dd % 15 === 0 ? 22 : 12; x.lineWidth = s; x.beginPath(); x.moveTo(px, 22 * s); x.lineTo(px, (22 + L) * s); x.stroke(); }
-      if (dd % 45 === 0) x.fillText({ 0: 'N', 45: 'NE', 90: 'E', 135: 'SE', 180: 'S', 225: 'SW', 270: 'W', 315: 'NW' }[dd], px, 16 * s); else if (dd % 15 === 0) { x.globalAlpha = .6; x.fillText(String(dd).padStart(3, '0'), px, 62 * s); x.globalAlpha = 1; } }
-    for (let d = Math.floor(hd - 46) * 2; d <= (hd + 46) * 2; d++) { const px = W / 2 + (d / 2 - hd) * ppd, k = (Math.abs(d) * 2654435761 >>> 0) % 7; if (k < 3) continue; x.globalAlpha = .55; x.fillRect(px, 72 * s, (k - 2) * s, 8 * s); x.globalAlpha = 1; }
-    x.fillStyle = rgba(c.signal); x.beginPath(); x.moveTo(W / 2, 20 * s); x.lineTo(W / 2 - 6 * s, 6 * s); x.lineTo(W / 2 + 6 * s, 6 * s); x.fill();
-    this.setAttribute('aria-valuenow', hd);
+    const cv = this._cv, W = cv.width, H = cv.height; if (!W) return; const x = cv.getContext('2d'), c = this._c ||= tokens(this, { ink: 'ink', signal: 'signal', surface: 'surface' }), s = H / 84, hd = this.get('heading'), ppd = W / 90, mid = W / 2;
+    const CARD = { 0: 'N', 45: 'NE', 90: 'E', 135: 'SE', 180: 'S', 225: 'SW', 270: 'W', 315: 'NW' };
+    x.clearRect(0, 0, W, H); x.textAlign = 'center'; x.textBaseline = 'middle';
+    // edge fade so the tape reads as a window onto a longer scale
+    for (let d = Math.floor(hd - 46); d <= hd + 46; d++) {
+      const px = mid + (d - hd) * ppd, dd = wrap(d), fade = Math.max(0, 1 - Math.abs(px - mid) / (W * .52)); if (fade <= 0) continue; x.globalAlpha = fade;
+      x.strokeStyle = rgba(c.ink); x.fillStyle = rgba(c.ink);
+      if (dd % 5 === 0) { const L = dd % 15 === 0 ? 16 : 8; x.lineWidth = (dd % 15 === 0 ? 1.4 : .8) * s; x.beginPath(); x.moveTo(px, 30 * s); x.lineTo(px, (30 + L) * s); x.stroke(); }
+      if (Math.abs(px - mid) > (CARD[dd] ? 44 : 34) * s) { if (CARD[dd]) { x.font = `600 ${13 * s}px "Chakra Petch", sans-serif`; x.fillText(CARD[dd], px, 16 * s); } else if (dd % 15 === 0) { x.font = `${9.5 * s}px "IBM Plex Mono", monospace`; x.globalAlpha = fade * .65; x.fillText(String(dd).padStart(3, '0'), px, 16 * s); } }
+    }
+    x.globalAlpha = 1;
+    // barcode band: a fixed pattern per degree, so it scrolls with the tape
+    for (let d = Math.floor(hd - 46) * 2; d <= (hd + 46) * 2; d++) { const px = mid + (d / 2 - hd) * ppd, k = (Math.imul(((d % 720) + 720) % 720, 2654435761) >>> 0) % 7, fade = Math.max(0, 1 - Math.abs(px - mid) / (W * .52)); if (k < 3 || !fade) continue; x.globalAlpha = .5 * fade; x.fillStyle = rgba(c.ink); x.fillRect(px, 62 * s, (k - 2) * .9 * s, 10 * s); }
+    x.globalAlpha = 1;
+    // fixed index: a readout box over the centre and a signal hairline through the scale
+    x.fillStyle = rgba(c.surface); x.strokeStyle = rgba(c.ink); x.lineWidth = s; x.fillRect(mid - 26 * s, 4 * s, 52 * s, 22 * s); x.strokeRect(mid - 26 * s, 4 * s, 52 * s, 22 * s);
+    x.fillStyle = rgba(c.ink); x.font = `600 ${13 * s}px "IBM Plex Mono", monospace`; x.fillText(String(Math.round(hd)).padStart(3, '0'), mid, 15.5 * s);
+    x.strokeStyle = rgba(c.signal); x.lineWidth = 1.6 * s; x.beginPath(); x.moveTo(mid, 26 * s); x.lineTo(mid, 76 * s); x.stroke();
+    x.fillStyle = rgba(c.signal); x.beginPath(); x.moveTo(mid, 76 * s); x.lineTo(mid - 5 * s, 83 * s); x.lineTo(mid + 5 * s, 83 * s); x.fill();
+    this.setAttribute('aria-valuenow', Math.round(hd));
   }
 }
 define(FuiHeadingTape);

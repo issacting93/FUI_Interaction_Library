@@ -82,35 +82,37 @@ Import: `src/marks/tag.js`
 
 ### `<fui-frame>`
 
-Four notched corner brackets drawn round whatever is inside. The lines draw on at load; glow gives a slow pulse.
+A container frame: chamfered corner brackets, a hairline edge, tick marks along the top and a label tab. The corners draw on at load. Wrap any content in it.
 
 Import: `src/marks/frame.js`
 
 ```html
-<fui-frame><p>Content</p></fui-frame>
+<fui-frame label="TELEMETRY · 02" style="width:280px;height:180px"><p style="margin:0">Content</p></fui-frame>
 ```
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
+| `label` | string | "" | Text on the tab at the top left. Empty hides the tab. |
 | `draw` | boolean | true | Draw the corners on at load. |
-| `glow` | boolean | false | A slow signal-colour pulse. |
-| `size` | number 12 to 120 | 40 | Corner length in px. |
+| `glow` | boolean | false | A faint signal-colour glow on the corners. |
+| `size` | number 12 to 120 | 36 | Corner length in px. |
 
 ### `<fui-badge>`
 
-A badge that idles with a soft pulse. Click it and its parts fly apart into an exploded schematic with labels; click again to close.
+An insignia: a lettered outer ring, a segmented bezel, a plate and a core that pulses. Click it and the layers lift into an exploded isometric stack with a callout for each; click again to close.
 
 Import: `src/marks/badge.js`
 
 ```html
-<fui-badge sides="6"></fui-badge>
+<fui-badge label="MEMORY ARCHIVE · FUI" code="05"></fui-badge>
 ```
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `open` | boolean | false | Show the exploded schematic. |
-| `sides` | number 3 to 12 | 6 | Sides of the outer plate. |
-| `label` | string | "FUI" | Text on the core. |
+| `open` | boolean | false | Show the exploded stack. |
+| `sides` | number 3 to 12 | 6 | Sides of the plate. |
+| `label` | string | "MEMORY ARCHIVE · FUI" | Text round the outer ring. |
+| `code` | string | "05" | Figure on the core plate. |
 
 ## Instruments
 
@@ -343,7 +345,7 @@ Import: `src/objects/orb.js`
 
 ### `<fui-aperture>`
 
-A lens diaphragm of overlapping blades. It opens wide when nothing is near and stops down to a pinhole as the cursor comes close, as if it were looking back.
+A lens diaphragm: overlapping blades round a polygon opening, inside an f-stop bezel. It stays open at rest and stops down as the cursor comes close, as if looking back. Set open to drive it yourself.
 
 Import: `src/objects/aperture.js`
 
@@ -354,25 +356,25 @@ Import: `src/objects/aperture.js`
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `blades` | number 5 to 16 | 9 | Number of blades. |
+| `open` | number -1 to 1 | -1 | How open, 0 to 1. -1 lets the cursor drive it. |
 | `reach` | number 0.2 to 3 | 1.2 | How far away the cursor is felt, in widths of the element. |
-| `twitch` | number 0 to 1 | 0.3 | Small random flutter of the blades. |
 
 ### `<fui-halo>`
 
-Concentric rings and contour lines traced through a warped noise field, faded to the outside like a graphite halo. The field drifts slowly.
+A graphite halo: contour lines traced through a slow noise field, held in a ring between clean inner and outer rules, with a tick bezel. The centre stays clear for an object.
 
 Import: `src/objects/halo.js`
 
 ```html
-<fui-halo rings="5" contours="22"></fui-halo>
+<fui-halo contours="26"></fui-halo>
 ```
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `rings` | number 0 to 12 | 5 | Clean concentric rings. |
-| `contours` | number 4 to 48 | 22 | Noise contour lines. |
-| `warp` | number 0 to 1 | 0.5 | How far the contours depart from circles. |
-| `seed` | string | "FUI" | Seeds the noise. |
+| `contours` | number 6 to 60 | 26 | Contour lines in the band. |
+| `warp` | number 0 to 1 | 0.55 | How far the contours wander from circles. |
+| `inner` | number 0.2 to 0.8 | 0.5 | Inner edge of the band, as a share of the radius. |
+| `seed` | string | "FUI" | Seeds the field. |
 | `drift` | number 0 to 3 | 1 | Speed the field moves. 0 freezes it. |
 
 ### `<fui-karbandi>`

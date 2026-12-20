@@ -39,7 +39,7 @@ export class FuiDial extends FuiElement {
     for (let i = 0; i < n; i++) {
       const a = i / n * Math.PI * 2 - Math.PI / 2, g = h('g', { class: 'mk' + (i === idx ? ' on' : ''), role: 'option', 'aria-selected': i === idx, tabindex: i === idx ? 0 : -1, transform: `translate(${Math.cos(a) * R} ${Math.sin(a) * R})` }, ring);
       h('circle', { r: i === idx ? 8 : 5 }, g);
-      const t = h('text', { y: 24, 'text-anchor': 'middle', transform: `rotate(${i / n * 360})` }, g); t.textContent = labels[i] ?? pad(i + 1);
+      const t = h('text', { y: 24, 'text-anchor': 'middle', transform: `rotate(${idx / n * 360})` }, g); t.textContent = labels[i] ?? pad(i + 1);
       g.addEventListener('click', () => this.select(i)); g.addEventListener('focus', () => {});
     }
     const old = this.querySelector('svg'); old ? old.replaceWith(svg) : this.append(svg);

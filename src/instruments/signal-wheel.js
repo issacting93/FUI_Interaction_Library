@@ -33,15 +33,21 @@ export class FuiSignalWheel extends FuiElement {
   propChanged() { this.invalidate(); }
   update() {
     const p = this.get('polarity'), l = this.get('likelihood'), svg = h('svg', { viewBox: '-200 -200 400 400', 'aria-hidden': 'true' });
-    for (const R of [60, 110, 160]) h('circle', { r: R, class: 'g', opacity: R === 160 ? 1 : .5 }, svg);
-    for (let a = -150; a <= 150; a += 10) { const [x0, y0] = pol(160, a), [x1, y1] = pol(a % 50 === 0 ? 146 : 152, a); h('line', { x1: x0, y1: y0, x2: x1, y2: y1, class: 'g' }, svg); }
-    h('path', { d: 'M0 -160V160M-160 0H160', class: 'g', opacity: .35 }, svg);
+    // likelihood rings, labelled up the spine
+    [.25, .5, .75, 1].forEach((k) => { h('circle', { r: 160 * k, class: 'g', opacity: k === 1 ? 1 : .4, 'stroke-dasharray': k === 1 ? '' : '2 4' }, svg); if (k < 1) h('text', { x: 4, y: -160 * k - 3, style: 'font-size:7px;opacity:.6' }, svg).textContent = k.toFixed(2); });
+    // polarity scale on the outer ring: -1 at the left end, +1 at the right, 0 at the top
+    for (let a = -150; a <= 150; a += 5) { const big = a % 30 === 0, [x0, y0] = pol(160, a), [x1, y1] = pol(big ? 172 : 166, a); h('line', { x1: x0, y1: y0, x2: x1, y2: y1, class: 'g', 'stroke-width': big ? 1.2 : .6 }, svg); if (a % 75 === 0) { const [tx, ty] = pol(184, a); h('text', { x: tx, y: ty + 3, 'text-anchor': 'middle' }, svg).textContent = (a > 0 ? '+' : '') + (a / 150).toFixed(1); } }
+    h('path', { d: arc(160, 150, 210), class: 'g', 'stroke-dasharray': '1 5', opacity: .5 }, svg);
+    h('text', { x: -128, y: 120, 'text-anchor': 'middle', style: 'opacity:.55' }, svg).textContent = 'NEG'; h('text', { x: 128, y: 120, 'text-anchor': 'middle', style: 'opacity:.55' }, svg).textContent = 'POS';
     const a = p * 150, R = l * 160, [x, y] = pol(R, a);
-    h('path', { d: arc(176, Math.min(0, a), Math.max(0, a)), class: 'fill' }, svg);
+    h('path', { d: arc(196, Math.min(0, a), Math.max(0, a) + .001), class: 'fill' }, svg);
+    h('path', { d: `M0 0L${pol(160, Math.min(0, a))[0]} ${pol(160, Math.min(0, a))[1]}A160 160 0 0 1 ${pol(160, Math.max(0, a) + .001)[0]} ${pol(160, Math.max(0, a) + .001)[1]}Z`, fill: 'var(--fui-signal)', opacity: .07 }, svg);
+    h('circle', { r: R, class: 'g', stroke: 'var(--fui-signal)', opacity: .6 }, svg);
     h('line', { x1: 0, y1: 0, x2: x, y2: y, class: 'g', 'stroke-width': 1.4 }, svg);
-    h('circle', { cx: x, cy: y, r: 8, class: 's' }, svg); h('circle', { cx: x, cy: y, r: 14, class: 'g' }, svg);
-    h('text', { x: -176, y: 190 }, svg).textContent = 'POL ' + (p >= 0 ? '+' : '') + p.toFixed(2);
-    h('text', { x: 176, y: 190, 'text-anchor': 'end' }, svg).textContent = 'LKL ' + l.toFixed(2);
+    h('path', { d: `M${x - 22} ${y}h10M${x + 12} ${y}h10M${x} ${y - 22}v10M${x} ${y + 12}v10`, class: 'g' }, svg);
+    h('circle', { cx: x, cy: y, r: 5, class: 's' }, svg); h('circle', { cx: 0, cy: 0, r: 2.5, fill: 'currentColor' }, svg);
+    const tag = h('g', { transform: `translate(${x + (x > 60 ? -96 : 16)} ${y + (y < -120 ? 18 : -26)})` }, svg); h('rect', { width: 80, height: 16, fill: 'var(--fui-surface)', stroke: 'currentColor', 'stroke-width': .6 }, tag); h('text', { x: 6, y: 11 }, tag).textContent = `${p >= 0 ? '+' : ''}${p.toFixed(2)} · ${l.toFixed(2)}`;
+    h('text', { x: -196, y: 196 }, svg).textContent = 'POLARITY · LIKELIHOOD';
     this.setAttribute('aria-valuetext', `polarity ${p.toFixed(2)}, likelihood ${l.toFixed(2)}`);
     this.innerHTML = ''; this.append(svg);
   }
