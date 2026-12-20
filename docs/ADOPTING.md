@@ -50,11 +50,10 @@ The 20 Blade Runner pages become the `presets` list instead of 20 files.
 
 - Hero records: `records/heroes.json` and `records/all.json`, with photos and video in `assets/media/`.
 - Hybrid scene: `fui-hybrid` (reticle-framed orb for the six hero projects, then the ladder).
-- Emblem rings: `fui-emblem-orb form="wreath|crown|housing"`, art in `assets/art/`.
 - Ink wash: `fui-atmosphere kind="ink"` plus `data-fui-ink` on an ancestor to print photographs as greyscale ink.
 
 Still not ported: the original archive's WebGL halo shader and its proof bento beyond `fui-proof-tile`.
 
 ## Re-made from interactions_library
 
-Twelve pieces are written afresh from the studies in `issacting93/interactions_library`, using this library's tokens and themes: `fui-geared-reticle`, `fui-cyberpunk-dial`, `fui-signal-wheel`, `fui-radar`, `fui-heading-tape`, `fui-compass`, `fui-frame`, `fui-badge`, `fui-eye`, `fui-aperture`, `fui-halo`, `fui-karbandi`. They keep the idea and behaviour of each study, not its code. See `demos/instruments.html`.
+Twelve pieces are written afresh from the studies in `issacting93/interactions_library`, using this library's tokens and themes: `fui-geared-reticle`, `fui-cyberpunk-dial`, `fui-signal-wheel`, `fui-radar`, `fui-heading-tape`, `fui-compass`, `fui-frame`, `fui-badge`, `fui-aperture`, `fui-halo`, `fui-karbandi`. They keep the idea and behaviour of each study, not its code. See `demos/instruments.html`.

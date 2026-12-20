@@ -341,39 +341,6 @@ Import: `src/objects/orb.js`
 
 \* Redraws the texture, so the adjust panel applies it when you release the slider.
 
-### `<fui-emblem-orb>`
-
-A glass orb inside the line emblem: bent into a wreath, a turning crown, or straight as a housing. The emblem is a CSS mask, so it takes the theme ink.
-
-Import: `src/objects/emblem-orb.js`
-
-```html
-<fui-emblem-orb form="wreath" seed="AROMA"></fui-emblem-orb>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `form` | wreath / crown / housing | "wreath" | How the emblem wraps the orb. |
-| `art` | string | "../assets/art/" | Folder holding wreath.png, crown.png and housing.png. |
-| `seed` | string | "FUI" | Record code on the orb plate. |
-| `turn` | number -3600 to 3600 | 0 | Degrees the crown has turned. Step it by 360/n for each record. |
-| `glow` | boolean | true | A soft signal-colour halo behind the emblem. |
-
-### `<fui-eye>`
-
-A flat eye whose iris follows the cursor, drawn with the theme colours. Cheap and CSS-only: use it where the glass iris is too heavy. It blinks now and then.
-
-Import: `src/objects/eye.js`
-
-```html
-<fui-eye></fui-eye>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `follow` | number 0 to 2 | 1 | How far the iris travels. 0 keeps it still. |
-| `blink` | boolean | true | Blink every few seconds. |
-
 ### `<fui-aperture>`
 
 A lens diaphragm of overlapping blades. It opens wide when nothing is near and stops down to a pinhole as the cursor comes close, as if it were looking back.
