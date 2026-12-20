@@ -365,6 +365,21 @@ Import: `src/instruments/range-ring.js`
 | `regions` | string | "NEAR,MID,FAR" | Comma-separated region names, split evenly across the range. |
 | `auto` | boolean | false | Fill and empty on its own. |
 
+### `<fui-wing-reticle>`
+
+A symmetrical winged visor HUD: crescent wings either side of a lens with a quiet dot matrix, a top crown and a bottom stem. The accent crescents and bars use the signal colour; everything else is ink. Close it and the wings slide in and dim.
+
+Import: `src/instruments/wing-reticle.js`
+
+```html
+<fui-wing-reticle style="--fui-wing-size:480px"></fui-wing-reticle>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `open` | boolean | true | Wings out. Off slides them in and dims the accents. |
+| `pulse` | boolean | true | Slow ripple through the dot matrix. |
+
 ## Objects
 
 ### `<fui-iris>`
