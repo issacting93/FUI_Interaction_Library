@@ -9,7 +9,7 @@ fill($('theme'), THEMES); fill($('atmos'), ATMOS); fill($('preset'), Object.keys
 
 // the records the examples refer to with records="#projects"
 const rec = document.createElement('script'); rec.type = 'application/json'; rec.id = 'projects'; document.body.append(rec);
-fetch('../records/projects.json').then((r) => r.json()).then((j) => { rec.textContent = JSON.stringify(j); show(current, true); });
+fetch(new URL('../records/projects.json', import.meta.url)).then((r) => r.json()).then((j) => { rec.textContent = JSON.stringify(j); show(current, true); });
 
 const byTag = Object.fromEntries(registry.map((c) => [c.meta.tag, c]));
 let current = new URLSearchParams(location.search).get('c') || 'fui-iris';
@@ -26,7 +26,7 @@ function show(tag, keep) {
   const theme = $('theme').value, atmos = $('atmos').value, preset = $('preset').value;
   if (scene) {
     const q = new URLSearchParams({ theme }); if (preset) q.set('preset', preset);
-    stage.innerHTML = `<iframe title="${tag} preview" src="../demos/${DEMOS[tag]}.html?${q}"></iframe>`;
+    stage.innerHTML = `<iframe title="${tag} preview" src="${new URL('../demos/' + DEMOS[tag] + '.html', import.meta.url)}?${q}"></iframe>`;
     $('snippet').textContent = m.example; $('panel').innerHTML = '<p class="cat">Scenes are adjusted with their attributes. Open the full page to scroll through it.</p>';
   } else {
     stage.setAttribute('data-fui-theme', preset ? presets[preset].theme : theme);
