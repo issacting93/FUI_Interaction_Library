@@ -80,6 +80,38 @@ Import: `src/marks/tag.js`
 | --- | --- | --- | --- |
 | `signal` | boolean | false | Use the signal colour. |
 
+### `<fui-frame>`
+
+Four notched corner brackets drawn round whatever is inside. The lines draw on at load; glow gives a slow pulse.
+
+Import: `src/marks/frame.js`
+
+```html
+<fui-frame><p>Content</p></fui-frame>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `draw` | boolean | true | Draw the corners on at load. |
+| `glow` | boolean | false | A slow signal-colour pulse. |
+| `size` | number 12 to 120 | 40 | Corner length in px. |
+
+### `<fui-badge>`
+
+A badge that idles with a soft pulse. Click it and its parts fly apart into an exploded schematic with labels; click again to close.
+
+Import: `src/marks/badge.js`
+
+```html
+<fui-badge sides="6"></fui-badge>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `open` | boolean | false | Show the exploded schematic. |
+| `sides` | number 3 to 12 | 6 | Sides of the outer plate. |
+| `label` | string | "FUI" | Text on the core. |
+
 ## Instruments
 
 ### `<fui-reticle>`
@@ -144,6 +176,100 @@ Import: `src/instruments/clock.js`
 | --- | --- | --- | --- |
 | `tz` | string | "America/New_York" | IANA time zone. |
 | `label` | string | "NYC" | Short place label. |
+
+### `<fui-geared-reticle>`
+
+Three counter-rotating gear rings round a crosshair. Each ring turns by the ratio of its teeth, so the pattern drifts and realigns. Lock it to stop and show the signal mark.
+
+Import: `src/instruments/geared-reticle.js`
+
+```html
+<fui-geared-reticle teeth="24" speed="1"></fui-geared-reticle>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `teeth` | number 8 to 48 | 24 | Teeth on the outer ring. The inner rings have fewer. |
+| `speed` | number 0 to 4 | 1 | Turning speed. 0 stops it. |
+| `locked` | boolean | false | Stop and show the lock mark. |
+
+### `<fui-cyberpunk-dial>`
+
+A multi-ring dial: each ring turns at its own rate, with a readout of the value in degrees. Set value to take it over from the auto-rotation. An occasional glitch nudges one ring.
+
+Import: `src/instruments/cyberpunk-dial.js`
+
+```html
+<fui-cyberpunk-dial rings="4"></fui-cyberpunk-dial>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `rings` | number 2 to 6 | 4 | Number of rings. |
+| `value` | number -1 to 360 | -1 | Heading in degrees. -1 keeps the auto-rotation. |
+| `glitch` | boolean | true | Occasional one-frame offset on a ring. |
+| `seed` | string | "FUI" | Seeds the ring patterns. |
+
+### `<fui-signal-wheel>`
+
+A draggable wheel that reads two things at once: the angle is polarity (-1 to 1), the distance from the centre is likelihood (0 to 1). Fires fui-input while you drag. Arrow keys nudge it.
+
+Import: `src/instruments/signal-wheel.js`
+
+```html
+<fui-signal-wheel polarity="0.3" likelihood="0.6"></fui-signal-wheel>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `polarity` | number -1 to 1 | 0 | Angle of the marker. -1 is the left end, 1 the right end, 0 straight up. |
+| `likelihood` | number 0 to 1 | 0.5 | Distance of the marker from the centre. |
+
+### `<fui-radar>`
+
+A rotating radar: range rings, a sweep with a fading trail, and blips that light as the sweep passes and fade after.
+
+Import: `src/instruments/radar.js`
+
+```html
+<fui-radar blips="9" speed="1"></fui-radar>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `blips` | number 0 to 40 | 8 | Number of targets. |
+| `speed` | number 0 to 4 | 1 | Sweep speed. 0 stops it. |
+| `seed` | string | "FUI" | Where the targets sit. |
+
+### `<fui-heading-tape>`
+
+A horizontal heading tape: ticks and cardinal letters slide under a fixed signal mark, with a barcode band along the bottom. Drag or use the arrow keys. Fires fui-input.
+
+Import: `src/instruments/heading-tape.js`
+
+```html
+<fui-heading-tape heading="312"></fui-heading-tape>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `heading` | number 0 to 359 | 0 | Current heading in degrees. |
+| `auto` | boolean | false | Drift slowly on its own. |
+
+### `<fui-compass>`
+
+A monochrome hardware compass with one signal-coloured needle. The card turns under a fixed lubber line. Drag to steer, or let it hunt on its own.
+
+Import: `src/instruments/compass.js`
+
+```html
+<fui-compass heading="312"></fui-compass>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `heading` | number 0 to 359 | 312 | Heading in degrees. |
+| `auto` | boolean | false | Hunt about the heading on its own. |
 
 ## Objects
 
@@ -210,6 +336,72 @@ Import: `src/objects/emblem-orb.js`
 | `seed` | string | "FUI" | Record code on the orb plate. |
 | `turn` | number -3600 to 3600 | 0 | Degrees the crown has turned. Step it by 360/n for each record. |
 | `glow` | boolean | true | A soft signal-colour halo behind the emblem. |
+
+### `<fui-eye>`
+
+A flat eye whose iris follows the cursor, drawn with the theme colours. Cheap and CSS-only: use it where the glass iris is too heavy. It blinks now and then.
+
+Import: `src/objects/eye.js`
+
+```html
+<fui-eye></fui-eye>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `follow` | number 0 to 2 | 1 | How far the iris travels. 0 keeps it still. |
+| `blink` | boolean | true | Blink every few seconds. |
+
+### `<fui-aperture>`
+
+A lens diaphragm of overlapping blades. It opens wide when nothing is near and stops down to a pinhole as the cursor comes close, as if it were looking back.
+
+Import: `src/objects/aperture.js`
+
+```html
+<fui-aperture blades="9"></fui-aperture>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `blades` | number 5 to 16 | 9 | Number of blades. |
+| `reach` | number 0.2 to 3 | 1.2 | How far away the cursor is felt, in widths of the element. |
+| `twitch` | number 0 to 1 | 0.3 | Small random flutter of the blades. |
+
+### `<fui-halo>`
+
+Concentric rings and contour lines traced through a warped noise field, faded to the outside like a graphite halo. The field drifts slowly.
+
+Import: `src/objects/halo.js`
+
+```html
+<fui-halo rings="5" contours="22"></fui-halo>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `rings` | number 0 to 12 | 5 | Clean concentric rings. |
+| `contours` | number 4 to 48 | 22 | Noise contour lines. |
+| `warp` | number 0 to 1 | 0.5 | How far the contours depart from circles. |
+| `seed` | string | "FUI" | Seeds the noise. |
+| `drift` | number 0 to 3 | 1 | Speed the field moves. 0 freezes it. |
+
+### `<fui-karbandi>`
+
+Karbandi geometry from Persian vaulting: n points on a circle, each joined to the one k steps along, leaving a medallion at the centre. Move across it to change k; it cycles through divisions on its own.
+
+Import: `src/objects/karbandi.js`
+
+```html
+<fui-karbandi divisions="16" step="6"></fui-karbandi>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `divisions` | number 5 to 30 | 16 | Points on the circle. |
+| `step` | number 1 to 15 | 6 | Each point joins the one this many steps on. |
+| `cycle` | boolean | false | Change divisions every few seconds. |
+| `spin` | number 0 to 4 | 1 | Slow turning of the whole lattice. |
 
 ## Blocks
 

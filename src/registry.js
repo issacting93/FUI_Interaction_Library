@@ -4,6 +4,18 @@ import { FuiBracket } from './marks/bracket.js';
 import { FuiCrosshair } from './marks/crosshair.js';
 import { FuiChevrons } from './marks/chevrons.js';
 import { FuiTag } from './marks/tag.js';
+import { FuiFrame } from './marks/frame.js';
+import { FuiBadge } from './marks/badge.js';
+import { FuiGearedReticle } from './instruments/geared-reticle.js';
+import { FuiCyberpunkDial } from './instruments/cyberpunk-dial.js';
+import { FuiSignalWheel } from './instruments/signal-wheel.js';
+import { FuiRadar } from './instruments/radar.js';
+import { FuiHeadingTape } from './instruments/heading-tape.js';
+import { FuiCompass } from './instruments/compass.js';
+import { FuiEye } from './objects/eye.js';
+import { FuiAperture } from './objects/aperture.js';
+import { FuiHalo } from './objects/halo.js';
+import { FuiKarbandi } from './objects/karbandi.js';
 import { FuiReticle } from './instruments/reticle.js';
 import { FuiPitchScale } from './instruments/pitch-scale.js';
 import { FuiDial } from './instruments/dial.js';
@@ -24,9 +36,9 @@ import { FuiHybrid } from './scenes/hybrid.js';
 import { FuiAtmosphere } from './atmospheres/atmosphere.js';
 
 export const registry = [
-  FuiTickRow, FuiBracket, FuiCrosshair, FuiChevrons, FuiTag,
-  FuiReticle, FuiPitchScale, FuiDial, FuiClock,
-  FuiIris, FuiOrb, FuiEmblemOrb,
+  FuiTickRow, FuiBracket, FuiCrosshair, FuiChevrons, FuiTag, FuiFrame, FuiBadge,
+  FuiReticle, FuiPitchScale, FuiDial, FuiClock, FuiGearedReticle, FuiCyberpunkDial, FuiSignalWheel, FuiRadar, FuiHeadingTape, FuiCompass,
+  FuiIris, FuiOrb, FuiEmblemOrb, FuiEye, FuiAperture, FuiHalo, FuiKarbandi,
   FuiRecordSheet, FuiCaption, FuiProofTile, FuiTicker, FuiIndexList, FuiAdjustPanel,
   FuiFragmentsLadder, FuiIrisRead, FuiArchiveHero, FuiHybrid,
   FuiAtmosphere,
