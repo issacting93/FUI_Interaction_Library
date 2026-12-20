@@ -1,0 +1,53 @@
+import { FuiElement, define, injectCSS } from '../core/base.js';
+import { tokens, rgba } from '../core/theme.js';
+import { frame, still } from '../core/loop.js';
+import { rng } from '../core/seed.js';
+
+const NOISE = "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")";
+const CSS = `
+fui-atmosphere{position:absolute;inset:0;pointer-events:none;z-index:6;display:block;overflow:hidden}
+fui-atmosphere canvas{position:absolute;inset:0;width:100%;height:100%}
+fui-atmosphere[kind=grain]{background-image:${NOISE};opacity:calc(var(--fui-grain-opacity)*var(--fui-atmos-intensity,1));mix-blend-mode:var(--fui-grain-blend)}
+fui-atmosphere[kind=scan]{background:repeating-linear-gradient(0deg,rgba(0,0,0,.5) 0 1px,transparent 1px 3px);opacity:calc((.1 + var(--fui-scanline-opacity))*var(--fui-atmos-intensity,1))}
+fui-atmosphere[kind=sweep]::before{content:"";position:absolute;left:0;right:0;height:22%;top:-22%;background:linear-gradient(180deg,transparent,var(--fui-signal),transparent);opacity:calc(.14*var(--fui-atmos-intensity,1));animation:fui-sweep 7s linear infinite}
+@keyframes fui-sweep{to{transform:translateY(560%)}}
+@media (prefers-reduced-motion:reduce){fui-atmosphere[kind=sweep]::before{animation:none;top:40%}}
+`;
+export class FuiAtmosphere extends FuiElement {
+  static meta = {
+    tag: 'fui-atmosphere', category: 'atmosphere',
+    summary: 'An effect layer over a scene: rain, dust, grain, scanlines or a sweep. It reads the theme for colour and defines none of its own.',
+    example: '<div style="position:relative;height:260px;background:var(--fui-surface)"><fui-atmosphere kind="rain"></fui-atmosphere></div>',
+    props: {
+      kind: { type: 'enum', options: ['rain', 'dust', 'grain', 'scan', 'sweep'], default: 'grain', summary: 'Which effect.' },
+      intensity: { type: 'number', min: .2, max: 2, step: .05, default: 1, summary: 'How strong.' },
+    },
+  };
+  mount() { injectCSS('atmosphere', CSS); this._build(); }
+  unmount() { this._off?.(); this._ro?.disconnect(); }
+  propChanged(n) { if (!this.isConnected) return; if (n === 'kind') this._build(); this.style.setProperty('--fui-atmos-intensity', this.get('intensity')); }
+  themeChanged() { this._c = null; }
+  _build() {
+    this._off?.(); this._ro?.disconnect(); this.innerHTML = ''; this.setAttribute('aria-hidden', 'true');
+    this.style.setProperty('--fui-atmos-intensity', this.get('intensity'));
+    const k = this.get('kind'); if (k !== 'rain' && k !== 'dust') return;
+    const cv = document.createElement('canvas'); this.append(cv); const x = cv.getContext('2d'); let W = 0, H = 0, ps = [];
+    const size = () => { const d = Math.min(2, devicePixelRatio || 1); W = cv.width = Math.max(2, this.clientWidth * d); H = cv.height = Math.max(2, this.clientHeight * d); const n = Math.round(Math.min(k === 'rain' ? 320 : 120, W * H / 5200)); const r = rng(k === 'rain' ? 7 : 11); ps = []; for (let i = 0; i < n; i++) { const z = .25 + r() * .75; ps.push({ x: r() * W, y: r() * H, z, l: (10 + r() * 26) * z * d, v: (k === 'rain' ? 9 + r() * 10 : .2 + r() * .6) * z * d, ph: r() * 6 }); } };
+    this._ro = new ResizeObserver(() => { size(); draw(0); }); this._ro.observe(this); size();
+    const draw = (t) => {
+      this._c ||= tokens(this, { ink: 'ink', signal: 'signal' });
+      const I = this.get('intensity'), d = Math.min(2, devicePixelRatio || 1); x.clearRect(0, 0, W, H); x.lineCap = 'round';
+      for (const p of ps) {
+        if (k === 'rain') {
+          if (!still()) { p.y += p.v; p.x += p.v * .18; if (p.y > H) { p.y = -p.l; p.x = Math.random() * W * 1.1 - W * .1; } }
+          x.strokeStyle = rgba(p.z > .7 ? this._c.signal : this._c.ink, (.08 + p.z * .16) * I); x.lineWidth = p.z * 1.2 * d; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(p.x - p.l * .18, p.y - p.l); x.stroke();
+        } else {
+          if (!still()) { p.y -= p.v; p.x += Math.sin(t * .0004 + p.ph) * .3; if (p.y < 0) { p.y = H; p.x = Math.random() * W; } }
+          x.fillStyle = rgba(p.z > .6 ? this._c.signal : this._c.ink, (.15 + p.z * .35) * I); x.beginPath(); x.arc(p.x, p.y, (.6 + p.z * 1.6) * d, 0, 7); x.fill();
+        }
+      }
+    };
+    this._off = frame(draw); if (still()) draw(0);
+  }
+}
+define(FuiAtmosphere);
