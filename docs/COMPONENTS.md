@@ -479,6 +479,22 @@ Import: `src/objects/karbandi.js`
 | `cycle` | boolean | false | Change divisions every few seconds. |
 | `spin` | number 0 to 4 | 1 | Slow turning of the whole lattice. |
 
+### `<fui-emblem>`
+
+The mech crest: two antenna arms, side wing plates, a six-plate ringed bezel, an accent collar and a dark core. Drawn on a centre line and mirrored, so both sides are identical. Engaged, the arms fold down, the wings fade, the collar turns and the ring steps 60° per record.
+
+Import: `src/objects/emblem.js`
+
+```html
+<fui-emblem engaged step="2" style="--fui-emblem-size:420px"></fui-emblem>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `engaged` | boolean | false | Fold the arms and wings in, ready to frame a reticle. |
+| `step` | number 0 to 5 | 0 | Which record: turns the ring 60° each step (when engaged). |
+| `spin` | boolean | true | Turn the collar slowly while engaged. |
+
 ## Blocks
 
 ### `<fui-record-sheet>`
