@@ -21,7 +21,7 @@ export const Iris = (p: { seed: string; pattern?: string }) => <fui-iris {...p} 
 
 ## Records
 
-`records/projects.json` is the single source of project facts. The portfolio, the scenes and any artifact read the same file, so a title or a link is edited once. Fields: `code`, `title`, `org`, `year`, `cat`, `role`, `big`, `bigL`, `line`, `tags`, optional `url`, and `tier` (`secondary` for the eight in the ladder). Add the six hero projects with `tier: "hero"` when they are ready.
+`records/projects.json` is the single source of project facts. The portfolio, the scenes and any artifact read the same file, so a title or a link is edited once. Fields: `code`, `title`, `org`, `year`, `cat`, `role`, `big`, `bigL`, `line`, `tags`, optional `url`, and `tier` (`secondary` for the eight in the ladder). The six hero projects (`tier: "hero"`) are in `records/heroes.json`; `records/all.json` holds both tiers, and `fui-hybrid` reads it.
 
 ## Regenerating the artifacts from the library
 
@@ -46,8 +46,11 @@ The 20 Blade Runner pages become the `presets` list instead of 20 files.
 | Emblem wrap, emblem orb | `fui-orb texture="emblem"` |
 | Fragments ladder: Iris | `fui-iris`, `fui-iris-read` |
 
-## Not yet ported
+## Ported from the artifacts
 
-- The original Memory Archive's full-page ink post-process and 14 hero records (the six hero projects need records first).
-- The Hybrid scene (reticle orb for hero projects plus the ladder below). It is `fui-archive-hero` followed by `fui-fragments-ladder` once hero records exist.
-- Emblem wrap rings (wreath, crown, housing) as CSS masks. The engraved emblem texture is in; the rings can come back as an `fui-orb` variant.
+- Hero records: `records/heroes.json` and `records/all.json`, with photos and video in `assets/media/`.
+- Hybrid scene: `fui-hybrid` (reticle-framed orb for the six hero projects, then the ladder).
+- Emblem rings: `fui-emblem-orb form="wreath|crown|housing"`, art in `assets/art/`.
+- Ink wash: `fui-atmosphere kind="ink"` plus `data-fui-ink` on an ancestor to print photographs as greyscale ink.
+
+Still not ported: the original archive's WebGL halo shader and its proof bento beyond `fui-proof-tile`.

@@ -193,6 +193,24 @@ Import: `src/objects/orb.js`
 
 \* Redraws the texture, so the adjust panel applies it when you release the slider.
 
+### `<fui-emblem-orb>`
+
+A glass orb inside the line emblem: bent into a wreath, a turning crown, or straight as a housing. The emblem is a CSS mask, so it takes the theme ink.
+
+Import: `src/objects/emblem-orb.js`
+
+```html
+<fui-emblem-orb form="wreath" seed="AROMA"></fui-emblem-orb>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `form` | wreath / crown / housing | "wreath" | How the emblem wraps the orb. |
+| `art` | string | "../assets/art/" | Folder holding wreath.png, crown.png and housing.png. |
+| `seed` | string | "FUI" | Record code on the orb plate. |
+| `turn` | number -3600 to 3600 | 0 | Degrees the crown has turned. Step it by 360/n for each record. |
+| `glow` | boolean | true | A soft signal-colour halo behind the emblem. |
+
 ## Blocks
 
 ### `<fui-record-sheet>`
@@ -356,13 +374,33 @@ Import: `src/scenes/archive-hero.js`
 | `index` | number 0 to 99 | 0 | Current record. |
 | `texture` | glyph / emblem | "glyph" | Orb surface. |
 | `emblem` | string | "" | Emblem image URL for texture="emblem". |
+| `frame` | dial / reticle | "dial" | Instrument round the orb. A dial turns through records; a reticle frames the orb and the list and arrow keys step. |
 | `headline` | string | "If you'd indulge me, I'd like to design the future." | Opening line. |
+
+### `<fui-hybrid>`
+
+The Hybrid page: a reticle-framed orb for the hero projects, then the Fragments ladder for the secondary ones. One records file feeds both.
+
+Import: `src/scenes/hybrid.js`
+
+```html
+<fui-hybrid src="../records/all.json"></fui-hybrid>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `records` | json | [] | A JSON array, or a #selector of a JSON script, holding both tiers. |
+| `src` | string | "" | URL of a records JSON file with tier hero and secondary. |
+| `object` | orb / iris | "orb" | The object in the ladder. |
+| `frame` | dial / reticle | "reticle" | Instrument round the hero orb. |
+| `texture` | glyph / emblem | "glyph" | Hero orb surface. |
+| `emblem` | string | "" | Emblem URL for texture="emblem". |
 
 ## Atmospheres
 
 ### `<fui-atmosphere>`
 
-An effect layer over a scene: rain, dust, grain, scanlines or a sweep. It reads the theme for colour and defines none of its own.
+An effect layer over a scene: rain, dust, grain, scanlines or a sweep, or the ink wash (a vignette and inverted scan that multiply into the paper, with data-fui-ink to print photographs as greyscale ink). It reads the theme for colour and defines none of its own.
 
 Import: `src/atmospheres/atmosphere.js`
 
@@ -372,5 +410,5 @@ Import: `src/atmospheres/atmosphere.js`
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `kind` | rain / dust / grain / scan / sweep | "grain" | Which effect. |
+| `kind` | rain / dust / grain / scan / sweep / ink | "grain" | Which effect. |
 | `intensity` | number 0.2 to 2 | 1 | How strong. |

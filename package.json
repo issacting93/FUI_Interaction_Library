@@ -11,7 +11,8 @@
     "./presets": "./src/presets.js",
     "./tokens.css": "./src/tokens/tokens.css",
     "./themes/*": "./src/tokens/themes/*",
-    "./records/projects.json": "./records/projects.json",
+    "./records/*": "./records/*",
+    "./assets/*": "./assets/*",
     "./*": "./src/*"
   },
   "files": ["src", "records", "assets", "docs"],
