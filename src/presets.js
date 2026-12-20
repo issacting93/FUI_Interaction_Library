@@ -5,7 +5,7 @@
 import './atmospheres/atmosphere.js';
 
 export const presets = {
-  ink: { theme: 'ink', atmospheres: ['grain'], summary: 'Graphite on paper. The Memory Archive look.' },
+  ink: { theme: 'ink', atmospheres: ['grain', 'ink'], summary: 'Graphite on paper. The Memory Archive look.' },
   noir: { theme: 'night', atmospheres: ['rain', 'grain', 'scan'], summary: 'Night ink with rain and film grain.' },
   'sodium-rain': { theme: 'sodium', atmospheres: ['rain', 'grain', 'scan'], summary: 'Amber instruments through rain.' },
   'golden-hour': { theme: 'sodium', atmospheres: ['dust', 'sweep'], summary: 'Warm dust and a slow sweep.' },

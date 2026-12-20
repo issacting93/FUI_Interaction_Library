@@ -10,6 +10,7 @@ import { FuiDial } from './instruments/dial.js';
 import { FuiClock } from './instruments/clock.js';
 import { FuiIris } from './objects/iris.js';
 import { FuiOrb } from './objects/orb.js';
+import { FuiEmblemOrb } from './objects/emblem-orb.js';
 import { FuiRecordSheet } from './blocks/record-sheet.js';
 import { FuiCaption } from './blocks/caption.js';
 import { FuiProofTile } from './blocks/proof-tile.js';
@@ -19,14 +20,15 @@ import { FuiAdjustPanel } from './blocks/adjust-panel.js';
 import { FuiFragmentsLadder } from './scenes/fragments-ladder.js';
 import { FuiIrisRead } from './scenes/iris-read.js';
 import { FuiArchiveHero } from './scenes/archive-hero.js';
+import { FuiHybrid } from './scenes/hybrid.js';
 import { FuiAtmosphere } from './atmospheres/atmosphere.js';
 
 export const registry = [
   FuiTickRow, FuiBracket, FuiCrosshair, FuiChevrons, FuiTag,
   FuiReticle, FuiPitchScale, FuiDial, FuiClock,
-  FuiIris, FuiOrb,
+  FuiIris, FuiOrb, FuiEmblemOrb,
   FuiRecordSheet, FuiCaption, FuiProofTile, FuiTicker, FuiIndexList, FuiAdjustPanel,
-  FuiFragmentsLadder, FuiIrisRead, FuiArchiveHero,
+  FuiFragmentsLadder, FuiIrisRead, FuiArchiveHero, FuiHybrid,
   FuiAtmosphere,
 ];
 export const categories = ['mark', 'instrument', 'object', 'block', 'scene', 'atmosphere'];

@@ -3,7 +3,7 @@
    2. every var(--fui-x) with no fallback is defined in tokens.css
    3. every component has well-formed meta and a unique tag
    4. the records have the fields the blocks read */
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -65,7 +65,11 @@ for (const C of registry) {
 ok(`${registry.length} components, ${tags.size} unique tags, meta well formed`);
 
 // 4. records
-const recs = JSON.parse(readFileSync(join(root, 'records/projects.json'), 'utf8'));
+const recs = JSON.parse(readFileSync(join(root, 'records/all.json'), 'utf8'));
+const heroes = recs.filter((r) => r.tier === 'hero').length, second = recs.filter((r) => r.tier === 'secondary').length;
+if (heroes !== 6 || second !== 8) fail(`expected 6 hero and 8 secondary records, found ${heroes} and ${second}`);
+const codes = new Set(recs.map((r) => r.code)); if (codes.size !== recs.length) fail('record codes are not unique');
+for (const r of recs) for (const k of ['img', 'vid']) if (r[k] && !existsSync(join(root, r[k]))) fail(`record ${r.code}: ${k} ${r[k]} does not exist`);
 const need = ['code', 'title', 'org', 'year', 'cat', 'big', 'bigL', 'line'];
 for (const r of recs) { const miss = need.filter((k) => !r[k]); if (miss.length) fail(`record ${r.code}: missing ${miss.join(', ')}`); }
 ok(`${recs.length} records have the fields the blocks read`);

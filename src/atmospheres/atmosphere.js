@@ -10,16 +10,20 @@ fui-atmosphere canvas{position:absolute;inset:0;width:100%;height:100%}
 fui-atmosphere[kind=grain]{background-image:${NOISE};opacity:calc(var(--fui-grain-opacity)*var(--fui-atmos-intensity,1));mix-blend-mode:var(--fui-grain-blend)}
 fui-atmosphere[kind=scan]{background:repeating-linear-gradient(0deg,rgba(0,0,0,.5) 0 1px,transparent 1px 3px);opacity:calc((.1 + var(--fui-scanline-opacity))*var(--fui-atmos-intensity,1))}
 fui-atmosphere[kind=sweep]::before{content:"";position:absolute;left:0;right:0;height:22%;top:-22%;background:linear-gradient(180deg,transparent,var(--fui-signal),transparent);opacity:calc(.14*var(--fui-atmos-intensity,1));animation:fui-sweep 7s linear infinite}
+fui-atmosphere[kind=ink]{mix-blend-mode:multiply;background:radial-gradient(ellipse at 50% 46%,transparent 60%,rgba(0,0,0,calc(.08*var(--fui-atmos-intensity,1))) 100%),repeating-linear-gradient(0deg,rgba(0,0,0,calc(.28*var(--fui-atmos-intensity,1))) 0 1px,transparent 1px 3px)}
+/* The ink wash: photographs and video print as greyscale ink on the paper. Opt in with data-fui-ink on any ancestor. */
+[data-fui-ink] img,[data-fui-ink] video{filter:grayscale(1) contrast(1.1);mix-blend-mode:multiply}
+[data-fui-ink] .fui-invert img,[data-fui-ink] .fui-invert video{filter:grayscale(1) invert(1) contrast(1.25)}
 @keyframes fui-sweep{to{transform:translateY(560%)}}
 @media (prefers-reduced-motion:reduce){fui-atmosphere[kind=sweep]::before{animation:none;top:40%}}
 `;
 export class FuiAtmosphere extends FuiElement {
   static meta = {
     tag: 'fui-atmosphere', category: 'atmosphere',
-    summary: 'An effect layer over a scene: rain, dust, grain, scanlines or a sweep. It reads the theme for colour and defines none of its own.',
+    summary: 'An effect layer over a scene: rain, dust, grain, scanlines or a sweep, or the ink wash (a vignette and inverted scan that multiply into the paper, with data-fui-ink to print photographs as greyscale ink). It reads the theme for colour and defines none of its own.',
     example: '<div style="position:relative;height:260px;background:var(--fui-surface)"><fui-atmosphere kind="rain"></fui-atmosphere></div>',
     props: {
-      kind: { type: 'enum', options: ['rain', 'dust', 'grain', 'scan', 'sweep'], default: 'grain', summary: 'Which effect.' },
+      kind: { type: 'enum', options: ['rain', 'dust', 'grain', 'scan', 'sweep', 'ink'], default: 'grain', summary: 'Which effect.' },
       intensity: { type: 'number', min: .2, max: 2, step: .05, default: 1, summary: 'How strong.' },
     },
   };

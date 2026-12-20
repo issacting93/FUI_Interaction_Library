@@ -1,0 +1,170 @@
+[
+  {
+    "code": "ARO",
+    "title": "AROMA",
+    "org": "NYU Tandon · COPHEE Lab",
+    "year": "2026",
+    "cat": "Research",
+    "role": "Lead author",
+    "big": "293",
+    "bigL": "papers coded · CHI 2027",
+    "line": "An empirical taxonomy of the roles AI plays in emotional support.",
+    "tags": [
+      "Research",
+      "Taxonomy",
+      "CHI"
+    ],
+    "img": "assets/media/aro.jpg",
+    "beats": [
+      [
+        "Problem",
+        "Chatbots are given one support role and end up playing another."
+      ],
+      [
+        "Did",
+        "Coded 99,872 turns from 7,515 conversations across 13 datasets into eight Role States."
+      ],
+      [
+        "Result",
+        "Accepted at CHI 2027."
+      ]
+    ],
+    "tier": "hero"
+  },
+  {
+    "code": "FRG",
+    "title": "Forge",
+    "org": "Personal",
+    "year": "2026",
+    "cat": "Making",
+    "role": "Maker",
+    "big": "719",
+    "bigL": "hand-drawn kit parts",
+    "line": "A procedural creature ecology built from a hand-drawn kit.",
+    "tags": [
+      "Making",
+      "Procedural",
+      "Games"
+    ],
+    "img": "assets/media/frg.jpg",
+    "vid": "assets/media/frg.mp4",
+    "inv": 1,
+    "tier": "hero"
+  },
+  {
+    "code": "REL",
+    "title": "Cyber Reliquary",
+    "org": "Art",
+    "year": "2026",
+    "cat": "Making",
+    "role": "Artist",
+    "big": "01",
+    "bigL": "sculpture that watches back",
+    "line": "A kinetic sculpture with an eye that follows you.",
+    "tags": [
+      "Making",
+      "Sculpture",
+      "Physical"
+    ],
+    "img": "assets/media/rel.jpg",
+    "vid": "assets/media/rel.mp4",
+    "tier": "hero"
+  },
+  {
+    "code": "PSC",
+    "title": "Product Scorecard",
+    "org": "GovTech Singapore",
+    "year": "2025",
+    "cat": "Product",
+    "role": "Lead designer",
+    "big": "7",
+    "bigL": "roles served by one view",
+    "line": "Leadership can spot risk across every product at a glance.",
+    "tags": [
+      "Product",
+      "Dashboards",
+      "Gov"
+    ],
+    "img": "assets/media/psc.jpg",
+    "beats": [
+      [
+        "Problem",
+        "The first version suffered from visual clutter and inconsistent onboarding."
+      ],
+      [
+        "Did",
+        "A multi-phase overhaul, May to June 2025, for clarity and consistency."
+      ],
+      [
+        "Result",
+        "One view that seven roles read the same way."
+      ]
+    ],
+    "tier": "hero"
+  },
+  {
+    "code": "CC4",
+    "title": "CC4 Rework",
+    "org": "WSG × GovTech",
+    "year": "2024",
+    "cat": "Product",
+    "role": "Design lead",
+    "big": "70%",
+    "bigL": "case completion, up from 30%",
+    "line": "Reworked with career coaches through co-design and quarterly usability tests.",
+    "tags": [
+      "Product",
+      "Co-design",
+      "Service"
+    ],
+    "img": "assets/media/cc4.jpg",
+    "beats": [
+      [
+        "Problem",
+        "Career coaches were completing 30% of cases in the platform."
+      ],
+      [
+        "Did",
+        "Co-design with coaches and quarterly usability tests."
+      ],
+      [
+        "Result",
+        "Case completion rose to 70%."
+      ]
+    ],
+    "tier": "hero"
+  },
+  {
+    "code": "EMB",
+    "title": "Ember",
+    "org": "Singtel",
+    "year": "2019",
+    "cat": "System",
+    "role": "Design system",
+    "big": "80+",
+    "bigL": "designers and engineers",
+    "line": "Singtel's design language, shared across product teams.",
+    "tags": [
+      "System",
+      "Brand",
+      "Scale"
+    ],
+    "img": "assets/media/emb.jpg",
+    "vid": "assets/media/emb.mp4",
+    "beats": [
+      [
+        "Problem",
+        "Product teams kept solving the 'three button problem' differently."
+      ],
+      [
+        "Did",
+        "Built Singtel's shared design language."
+      ],
+      [
+        "Result",
+        "Adopted by 80+ designers and engineers."
+      ]
+    ],
+    "tier": "hero"
+  }
+]
