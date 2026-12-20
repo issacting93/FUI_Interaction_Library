@@ -12,6 +12,10 @@ import { FuiSignalWheel } from './instruments/signal-wheel.js';
 import { FuiRadar } from './instruments/radar.js';
 import { FuiHeadingTape } from './instruments/heading-tape.js';
 import { FuiCompass } from './instruments/compass.js';
+import { FuiLuopan } from './instruments/luopan.js';
+import { FuiBearingStack } from './instruments/bearing-stack.js';
+import { FuiHelmDial } from './instruments/helm-dial.js';
+import { FuiRangeRing } from './instruments/range-ring.js';
 import { FuiAperture } from './objects/aperture.js';
 import { FuiHalo } from './objects/halo.js';
 import { FuiKarbandi } from './objects/karbandi.js';
@@ -36,7 +40,7 @@ import { FuiAtmosphere } from './atmospheres/atmosphere.js';
 
 export const registry = [
   FuiTickRow, FuiBracket, FuiCrosshair, FuiChevrons, FuiTag, FuiFrame, FuiBadge,
-  FuiReticle, FuiRelicReticle, FuiPitchScale, FuiDial, FuiClock, FuiGearedReticle, FuiCyberpunkDial, FuiSignalWheel, FuiRadar, FuiHeadingTape, FuiCompass,
+  FuiReticle, FuiRelicReticle, FuiPitchScale, FuiDial, FuiClock, FuiGearedReticle, FuiCyberpunkDial, FuiSignalWheel, FuiRadar, FuiHeadingTape, FuiCompass, FuiLuopan, FuiBearingStack, FuiHelmDial, FuiRangeRing,
   FuiIris, FuiOrb, FuiAperture, FuiHalo, FuiKarbandi,
   FuiRecordSheet, FuiCaption, FuiProofTile, FuiTicker, FuiIndexList, FuiAdjustPanel,
   FuiFragmentsLadder, FuiIrisRead, FuiArchiveHero, FuiHybrid,

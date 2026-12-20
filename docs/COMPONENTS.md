@@ -295,6 +295,74 @@ Import: `src/instruments/compass.js`
 | `heading` | number 0 to 359 | 312 | Heading in degrees. |
 | `auto` | boolean | false | Hunt about the heading on its own. |
 
+### `<fui-luopan>`
+
+A Chinese geomantic compass. The plate carries the eight trigrams and the 24 mountains and turns under a fixed hairline; the readout names the mountain you are facing and the one you sit on. Drag to turn it.
+
+Import: `src/instruments/luopan.js`
+
+```html
+<fui-luopan facing="172"></fui-luopan>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `facing` | number 0 to 359 | 172 | Facing direction in degrees (向). Sitting (坐) is the opposite. |
+| `auto` | boolean | false | Drift slowly on its own. |
+
+### `<fui-bearing-stack>`
+
+A stack of light rings seen in perspective, with real navigation arithmetic: magnetic heading becomes true heading through the declination, and the great-circle bearing and distance to a waypoint sit on the top ring. Drag to turn.
+
+Import: `src/instruments/bearing-stack.js`
+
+```html
+<fui-bearing-stack heading="40" declination="-13"></fui-bearing-stack>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `heading` | number 0 to 359 | 40 | Magnetic heading in degrees. |
+| `declination` | number -30 to 30 | -13 | Magnetic declination in degrees (east positive). |
+| `lat` | number -90 to 90 | 40.73 | Your latitude. |
+| `lon` | number -180 to 180 | -73.99 | Your longitude. |
+| `wlat` | number -90 to 90 | 1.35 | Waypoint latitude. |
+| `wlon` | number -180 to 180 | 103.82 | Waypoint longitude. |
+| `wlabel` | string | "SIN" | Waypoint label. |
+| `auto` | boolean | false | Drift slowly on its own. |
+
+### `<fui-helm-dial>`
+
+A cockpit console: a large bezel with a smaller aim assembly set low inside it. Drag the aim about the bezel; when it nears the centre the nucleus lights and the dial reads LOCK.
+
+Import: `src/instruments/helm-dial.js`
+
+```html
+<fui-helm-dial></fui-helm-dial>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `x` | number -1 to 1 | 0.28 | Aim offset across, -1 to 1. |
+| `y` | number -1 to 1 | 0.62 | Aim offset down, -1 to 1. |
+| `tolerance` | number 0.05 to 0.5 | 0.18 | How close to the centre counts as locked. |
+
+### `<fui-range-ring>`
+
+A loading ring of 72 short strokes with a region readout in the middle. The value fills the ring clockwise; the readout names which third you are in. Drag across it or use the arrow keys.
+
+Import: `src/instruments/range-ring.js`
+
+```html
+<fui-range-ring value=".62"></fui-range-ring>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | number 0 to 1 | 0.62 | Fill, 0 to 1. |
+| `regions` | string | "NEAR,MID,FAR" | Comma-separated region names, split evenly across the range. |
+| `auto` | boolean | false | Fill and empty on its own. |
+
 ## Objects
 
 ### `<fui-iris>`
