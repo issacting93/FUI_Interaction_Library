@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Style matrix · FUI Interaction Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Doto:wght@900&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../src/tokens/themes/all.css">
+<link rel="stylesheet" href="gallery.css">
+<style>body{display:block}main{padding:16px 24px}.row{display:grid;grid-template-columns:140px repeat(3,minmax(0,1fr));gap:10px;align-items:stretch;margin:10px 0}.row>b{font:500 10px var(--fui-font-mono);letter-spacing:.16em;text-transform:uppercase;align-self:center}.cell{position:relative;min-height:200px;display:grid;place-items:center;padding:14px;border:1px solid var(--fui-line);background:var(--fui-surface);color:var(--fui-ink);overflow:hidden}.hd{margin-top:18px;position:sticky;top:0;background:var(--fui-surface);z-index:5}</style>
+</head>
+<body data-fui-theme="ink">
+<header><b>Style matrix</b><span class="grow"></span><a href="index.html">Back to gallery</a></header>
+<main id="m"></main>
+<script type="module">
+import '../src/index.js';
+import { registry } from '../src/index.js';
+const THEMES = ['ink', 'night', 'sodium'];
+const rec = document.createElement('script'); rec.type = 'application/json'; rec.id = 'projects'; document.body.append(rec);
+const j = await (await fetch('../records/projects.json')).json(); rec.textContent = JSON.stringify(j);
+let h = `<div class="row hd"><b></b>${THEMES.map((t) => `<b>${t}</b>`).join('')}</div>`;
+for (const C of registry) {
+  const m = C.meta; if (m.category === 'scene' || m.tag === 'fui-adjust-panel') continue;
+  h += `<div class="row"><b>${m.tag.replace('fui-', '')}</b>${THEMES.map((t) => `<div class="cell" data-fui-theme="${t}">${m.example}</div>`).join('')}</div>`;
+}
+document.getElementById('m').innerHTML = h;
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+# Theming
+
+A theme is one attribute on any element. Everything inside follows it, including canvas and WebGL pieces.
+
+```html
+<body data-fui-theme="ink">
+  <fui-iris seed="ECO"></fui-iris>
+  <section data-fui-theme="night">   <!-- scoped: a different theme for this part -->
+    <fui-orb seed="AROMA"></fui-orb>
+  </section>
+</body>
+```
+
+```js
+import { setTheme } from 'fui/src/core/index.js';
+setTheme('sodium');                          // whole page
+setTheme('night', document.querySelector('#hero'));   // one element
+```
+
+## Three tiers of tokens
+
+Components use only the **semantic** tier, which is what makes themes interchangeable.
+
+| Tier | Example | Set by |
+| --- | --- | --- |
+| Palette | `--fui-paper-100`, `--fui-red-500` | the library, once, in `tokens.css` |
+| Semantic | `--fui-surface`, `--fui-ink`, `--fui-signal`, `--fui-line`, `--fui-dim` | each theme maps these to palette values |
+| Component | `--fui-iris-size`, `--fui-reticle-width`, `--fui-dial-size` | defaults to a size or a semantic token; override per piece |
+
+Semantic tokens every theme must define (`src/tokens/tokens.json`, enforced by `npm test`):
+
+| Token | Used for |
+| --- | --- |
+| `surface`, `panel` | page and card backgrounds |
+| `ink`, `dim`, `line` | text and line art, quiet text, hairlines |
+| `signal` | the one accent colour |
+| `sclera`, `iris-ground`, `fibre`, `hair` | the eye: white of the eye, iris background, strands inside the iris, strands beyond it |
+| `glass-edge`, `glass-shine`, `glass-chroma` | the glass sphere: rim colour, highlight strength, colour fringing (0 is greyscale) |
+| `grain-opacity`, `grain-blend`, `scanline-opacity` | texture layers |
+
+Other token groups: type roles (`--fui-font-display`, `-numeral`, `-mono`, `-aside`), stroke weights (`--fui-stroke-hair`, `-regular`, `-heavy`) and motion (`--fui-moving-ms`, `--fui-scan-ms`, `--fui-motion-speed`).
+
+## Canvas and WebGL read tokens too
+
+Pieces that draw into a canvas call `tokens(el, {ink: 'ink', sclera: 'sclera'})` from `core/theme.js`. It resolves the semantic colours for that element, and `FuiElement` redraws when any `data-fui-theme` attribute changes. Nothing in a component hard-codes a colour.
+
+## Add a theme
+
+1. Copy `src/tokens/themes/ink.css` to `<name>.css` and change the values. Keep the selector `[data-fui-theme="<name>"]`.
+2. Add the name to `themes` in `src/tokens/tokens.json` and an `@import` to `themes/all.css`.
+3. Add it to `THEMES` in `gallery/gallery.js` and `gallery/matrix.html`.
+4. `npm test` confirms every semantic token is defined.
+
+About 20 variables per theme. No component code changes.
+
+## Atmospheres and presets
+
+`<fui-atmosphere kind="rain">` adds an effect layer. It reads the theme for colour and defines none of its own. Put it inside any `position: relative` container, or let a scene host it (`[data-fui-atmos-host]`).
+
+A preset is a named pairing:
+
+```js
+import { applyPreset } from 'fui/src/presets.js';
+applyPreset(document.body, 'noir');    // night + rain + grain + scan
+```
+
+Presets live in `src/presets.js`. The 20 Blade Runner variants of the Fragments ladder were one scene in 20 pairings; the five presets here approximate the ones that were picked.

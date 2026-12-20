@@ -1,0 +1,27 @@
+# Adding and promoting pieces
+
+The route from idea to library:
+
+1. **Explore** on the design canvas.
+2. **Prototype** as a single-file artifact.
+3. **Promote** into the library once it has been used in two places or has survived two rounds of feedback. Before that it stays an artifact, so the library does not fill with experiments.
+4. The gallery page appears automatically (it reads `registry.js`), and the artifact can be rebuilt from library pieces.
+
+## Promoting a piece
+
+1. Pick the category by size: mark, instrument, object, block, scene or atmosphere. A piece builds only on layers below it.
+2. Copy the closest existing file in that folder. Each is self-contained apart from `core/` and tokens.
+3. Replace every typed colour with a semantic token. In CSS use `var(--fui-ink)`. In canvas code use `tokens(el, {...})`.
+4. Extend `FuiElement`. Declare `static meta = { tag, category, summary, example, props }`. Each prop needs `type`, `default` and `summary`; numbers need `min`, `max`, `step`; enums need `options`. Set `heavy: true` on props that redraw an expensive texture.
+5. Draw with the shared loop (`frame()` from `core/loop.js`), pause when off screen (IntersectionObserver), and draw once and stay still under `reducedMotion`.
+6. `define(Class)` at the bottom of the file, add the import to `src/index.js` and the class to `src/registry.js`.
+7. `npm test`, then `node tools/gen-docs.mjs`, then look at it in the gallery in all three themes (`gallery/matrix.html`).
+
+## Rules that keep it consistent
+
+- Names: `fui-` prefix; prop names match the labels in the adjust panel.
+- Quiet by default: rest in the quiet state; reveal on scan, scroll or hover (`quiet()` from `core/quiet.js`).
+- Accessibility: decorative pieces are `aria-hidden`; scenes expose the record text; focus styles visible; tap targets at least 44 px.
+- Events bubble and start with `fui-`.
+- No hard-coded facts in components. Project facts live in `records/projects.json`.
+- Do not add a dependency or a build step without a decision.

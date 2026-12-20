@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FUI Interaction Library · Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Doto:wght@900&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../src/tokens/themes/all.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+<header>
+  <b>FUI Interaction Library</b>
+  <span class="grow"></span>
+  <label>Theme <select id="theme"></select></label>
+  <label>Atmosphere <select id="atmos"></select></label>
+  <label>Preset <select id="preset"><option value="">none</option></select></label>
+  <a href="matrix.html">Style matrix</a>
+</header>
+<nav id="rail" aria-label="Components"></nav>
+<main>
+  <section id="head"><h1 id="name"></h1><p id="summary"></p><p class="cat" id="cat"></p></section>
+  <section id="stage" aria-label="Preview"></section>
+  <section id="tools">
+    <div id="panel"></div>
+    <div id="code"><div class="bar"><span>Use it</span><button id="copy" type="button">Copy tag</button></div><pre id="snippet"></pre><pre id="imports"></pre></div>
+  </section>
+</main>
+<script type="module" src="gallery.js"></script>
+</body>
+</html>

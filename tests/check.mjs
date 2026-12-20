@@ -1,0 +1,74 @@
+/* Static checks, no browser needed: node tests/check.mjs
+   1. every theme defines every semantic token
+   2. every var(--fui-x) with no fallback is defined in tokens.css
+   3. every component has well-formed meta and a unique tag
+   4. the records have the fields the blocks read */
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+let failed = 0;
+const fail = (m) => { failed++; console.error('FAIL ' + m); };
+const ok = (m) => console.log('ok   ' + m);
+
+// 1. themes
+const spec = JSON.parse(readFileSync(join(root, 'src/tokens/tokens.json'), 'utf8'));
+for (const t of spec.themes) {
+  const css = readFileSync(join(root, `src/tokens/themes/${t}.css`), 'utf8');
+  const missing = spec.semantic.filter((k) => !new RegExp(`--fui-${k}\\s*:`).test(css));
+  missing.length ? fail(`theme ${t} is missing: ${missing.join(', ')}`) : ok(`theme ${t} defines all ${spec.semantic.length} semantic tokens`);
+}
+const base = readFileSync(join(root, 'src/tokens/tokens.css'), 'utf8');
+const baseMissing = spec.semantic.filter((k) => !new RegExp(`--fui-${k}\\s*:`).test(base));
+baseMissing.length ? fail(`tokens.css has no default for: ${baseMissing.join(', ')}`) : ok('tokens.css has a default for every semantic token');
+
+// 2. var() usage
+const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
+const defined = new Set([...base.matchAll(/--fui-([a-z0-9-]+)\s*:/g)].map((m) => m[1]));
+// component-level variables are defined where they are used (a scene sets --fui-dial-size for its own dial)
+for (const f of walk(join(root, 'src')).filter((p) => p.endsWith('.js'))) for (const m of readFileSync(f, 'utf8').matchAll(/--fui-([a-z0-9-]+)\s*:/g)) defined.add(m[1]);
+let used = 0;
+for (const f of walk(join(root, 'src')).filter((p) => p.endsWith('.js') || p.endsWith('.css'))) {
+  const s = readFileSync(f, 'utf8');
+  for (const m of s.matchAll(/var\(--fui-([a-z0-9-]+)\)/g)) { used++; if (!defined.has(m[1])) fail(`${f.replace(root + '/', '')} uses var(--fui-${m[1]}) with no fallback and no definition`); }
+  for (const m of s.matchAll(/tokens\([^)]*?\{([^}]*)\}/g)) for (const k of m[1].matchAll(/:\s*'([a-z-]+)'/g)) if (!defined.has(k[1])) fail(`${f.replace(root + '/', '')} reads token '${k[1]}' which is not defined`);
+}
+ok(`${used} var(--fui-*) uses resolve`);
+
+// 3. component meta (DOM shims so the modules can be imported in Node)
+globalThis.HTMLElement = class {};
+globalThis.CustomEvent = class {};
+globalThis.customElements = { get() {}, define() {} };
+globalThis.document = { addEventListener() {}, hidden: false };
+globalThis.matchMedia = () => ({ matches: false, addEventListener() {} });
+globalThis.MutationObserver = class { observe() {} };
+const { registry, categories } = await import(pathToFileURL(join(root, 'src/registry.js')));
+const tags = new Set(), types = ['string', 'number', 'boolean', 'enum', 'json'];
+for (const C of registry) {
+  const m = C.meta, where = m.tag || C.name;
+  if (!/^fui-[a-z-]+$/.test(m.tag)) fail(`${where}: tag must be fui-kebab-case`);
+  if (tags.has(m.tag)) fail(`${where}: duplicate tag`); tags.add(m.tag);
+  if (!categories.includes(m.category)) fail(`${where}: unknown category ${m.category}`);
+  if (!m.summary || m.summary.length < 20) fail(`${where}: summary is missing or too short`);
+  if (!m.example?.includes('<' + m.tag)) fail(`${where}: example must use its own tag`);
+  for (const [k, p] of Object.entries(m.props || {})) {
+    if (!types.includes(p.type)) fail(`${where}.${k}: bad type ${p.type}`);
+    if (!p.summary) fail(`${where}.${k}: missing summary`);
+    if (p.default === undefined) fail(`${where}.${k}: missing default`);
+    if (p.type === 'number' && !(p.min < p.max && p.step > 0)) fail(`${where}.${k}: number needs min < max and step`);
+    if (p.type === 'number' && (p.default < p.min || p.default > p.max)) fail(`${where}.${k}: default outside min..max`);
+    if (p.type === 'enum' && !p.options?.includes(p.default)) fail(`${where}.${k}: default not in options`);
+    if (['title', 'class', 'style', 'id', 'hidden'].includes(k)) fail(`${where}.${k}: clashes with a native attribute`);
+  }
+}
+ok(`${registry.length} components, ${tags.size} unique tags, meta well formed`);
+
+// 4. records
+const recs = JSON.parse(readFileSync(join(root, 'records/projects.json'), 'utf8'));
+const need = ['code', 'title', 'org', 'year', 'cat', 'big', 'bigL', 'line'];
+for (const r of recs) { const miss = need.filter((k) => !r[k]); if (miss.length) fail(`record ${r.code}: missing ${miss.join(', ')}`); }
+ok(`${recs.length} records have the fields the blocks read`);
+
+if (failed) { console.error(`\n${failed} check(s) failed`); process.exit(1); }
+console.log('\nall checks passed');
