@@ -1,0 +1,19 @@
+/* Night ink: the same drawing on near-black, bone ink, a warmer red. */
+[data-fui-theme="night"] {
+  --fui-surface: var(--fui-night-900);
+  --fui-panel: var(--fui-night-700);
+  --fui-ink: var(--fui-bone-100);
+  --fui-dim: rgba(236, 235, 230, .58);
+  --fui-line: rgba(236, 235, 230, .2);
+  --fui-signal: var(--fui-coral-400);
+  --fui-sclera: #d8d7d2;
+  --fui-iris-ground: #000000;
+  --fui-fibre: #f2f1ee;
+  --fui-hair: #8e8d88;
+  --fui-glass-edge: #000000;
+  --fui-glass-shine: .8;
+  --fui-glass-chroma: 0;
+  --fui-grain-opacity: .12;
+  --fui-grain-blend: screen;
+  --fui-scanline-opacity: .08;
+}

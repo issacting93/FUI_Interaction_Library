@@ -1,0 +1,19 @@
+/* Sodium: amber instruments and teal signal through rain-soaked dark. */
+[data-fui-theme="sodium"] {
+  --fui-surface: var(--fui-sodium-900);
+  --fui-panel: var(--fui-sodium-700);
+  --fui-ink: var(--fui-amber-400);
+  --fui-dim: rgba(255, 179, 71, .6);
+  --fui-line: rgba(255, 179, 71, .25);
+  --fui-signal: var(--fui-teal-400);
+  --fui-sclera: #2a1b0c;
+  --fui-iris-ground: #050302;
+  --fui-fibre: #ffd9a0;
+  --fui-hair: #ffd9a0;
+  --fui-glass-edge: #000000;
+  --fui-glass-shine: .9;
+  --fui-glass-chroma: .6;
+  --fui-grain-opacity: .14;
+  --fui-grain-blend: screen;
+  --fui-scanline-opacity: .14;
+}

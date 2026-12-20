@@ -1,0 +1,59 @@
+/* FUI tokens. Three tiers:
+   1. palette   --fui-paper-*, --fui-red-*, ...  (the library, once)
+   2. semantic  --fui-surface, --fui-ink, ...    (each theme maps these; components use ONLY these)
+   3. component --fui-reticle-stroke, ...        (default to a semantic token; override per piece)
+   This file also makes Ink the default, so an unthemed page still works. */
+:root {
+  /* palette */
+  --fui-paper-100: #eeefef;
+  --fui-paper-200: #e4e5e5;
+  --fui-ink-900: #151413;
+  --fui-red-500: #d7261e;
+  --fui-night-900: #0b0b0a;
+  --fui-night-700: #171716;
+  --fui-bone-100: #ecebe6;
+  --fui-coral-400: #ff5a4f;
+  --fui-sodium-900: #0b0a08;
+  --fui-sodium-700: #1a130b;
+  --fui-amber-400: #ffb347;
+  --fui-teal-400: #4fe3d0;
+
+  /* type roles: a theme can swap the face behind a role */
+  --fui-font-display: "Chakra Petch", "Tektur", system-ui, sans-serif;
+  --fui-font-numeral: "Doto", "IBM Plex Mono", ui-monospace, monospace;
+  --fui-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --fui-font-aside: "Newsreader", Georgia, serif;
+
+  /* stroke weights, so line art stays consistent between marks */
+  --fui-stroke-hair: 1px;
+  --fui-stroke-regular: 1.5px;
+  --fui-stroke-heavy: 3px;
+
+  /* motion: the quiet-at-rest states and a global speed multiplier */
+  --fui-motion-speed: 1;
+  --fui-moving-ms: 700;
+  --fui-scan-ms: 1600;
+  --fui-ease: cubic-bezier(.2, .7, .2, 1);
+
+  /* texture */
+  --fui-grain-opacity: .16;
+  --fui-grain-blend: multiply;
+  --fui-scanline-opacity: 0;
+
+  /* semantic, default = ink */
+  --fui-surface: var(--fui-paper-100);
+  --fui-panel: var(--fui-paper-200);
+  --fui-ink: var(--fui-ink-900);
+  --fui-dim: rgba(21, 20, 19, .58);
+  --fui-line: rgba(21, 20, 19, .18);
+  --fui-signal: var(--fui-red-500);
+  --fui-sclera: #ffffff;
+  --fui-iris-ground: #000000;
+  --fui-fibre: #c4c4c2;
+  --fui-hair: #c4c4c2;
+  --fui-glass-edge: #151413;
+  --fui-glass-shine: 1;
+  --fui-glass-chroma: 0;
+}
+body { font-family: var(--fui-font-mono); }
+.fui-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -1,0 +1,134 @@
+[
+  {
+    "code": "SYM",
+    "title": "Symbiotic",
+    "org": "NYU Tandon · MSc thesis",
+    "year": "2026",
+    "cat": "Research",
+    "role": "Researcher",
+    "big": "MSc",
+    "bigL": "thesis",
+    "line": "What a healthy relationship between people and technology looks like.",
+    "tags": [
+      "Research",
+      "Thesis"
+    ],
+    "tier": "secondary"
+  },
+  {
+    "code": "HUD",
+    "title": "Huddle Playbook",
+    "org": "New York City",
+    "year": "2026",
+    "cat": "Product",
+    "role": "Designer",
+    "big": "NYC",
+    "bigL": "disaster-response playbook",
+    "line": "A playbook for facilitators running disaster-response huddles in New York City.",
+    "tags": [
+      "Service",
+      "Civic"
+    ],
+    "tier": "secondary"
+  },
+  {
+    "code": "ECO",
+    "title": "Ecomapping the Uprooted",
+    "org": "NYU Tandon · COPHEE Lab",
+    "year": "2026",
+    "cat": "Research",
+    "role": "Researcher",
+    "big": "MAP",
+    "bigL": "everyday support, mapped",
+    "line": "How technology and AI shape the everyday social support people rely on.",
+    "tags": [
+      "Research",
+      "Social support"
+    ],
+    "tier": "secondary"
+  },
+  {
+    "code": "IOI",
+    "title": "Industry Occupation Insights",
+    "org": "Workforce Singapore",
+    "year": "2024",
+    "cat": "Product",
+    "role": "Designer",
+    "big": "27→0",
+    "bigL": "minutes of research per client",
+    "line": "A modular dashboard that cut career coaches' research time from 27 minutes to near zero.",
+    "tags": [
+      "Dashboards",
+      "Research"
+    ],
+    "url": "https://www.izacting.com/case-studies/industry-occupation-insights",
+    "tier": "secondary"
+  },
+  {
+    "code": "C18",
+    "title": "CC4 180-Day Analysis",
+    "org": "WSG × GovTech",
+    "year": "2024",
+    "cat": "Research",
+    "role": "Designer",
+    "big": "180",
+    "bigL": "days of UX, ops and research",
+    "line": "180 days of UX improvements, design operations and research on the CC4 platform.",
+    "tags": [
+      "Analysis",
+      "Design ops"
+    ],
+    "url": "https://www.izacting.com/case-studies/cc4-180-days-case-study",
+    "tier": "secondary"
+  },
+  {
+    "code": "RRM",
+    "title": "Reading Room",
+    "org": "Personal",
+    "year": "2024",
+    "cat": "Making",
+    "role": "Solo developer",
+    "big": "WEB",
+    "bigL": "React and TypeScript",
+    "line": "A news reader for sharing clippings with friends.",
+    "tags": [
+      "Web app",
+      "Social"
+    ],
+    "tier": "secondary"
+  },
+  {
+    "code": "HCV",
+    "title": "HiCarnival",
+    "org": "Event Management Co.",
+    "year": "2023",
+    "cat": "Product",
+    "role": "Designer",
+    "big": "EVT",
+    "bigL": "platform for festival organisers",
+    "line": "An event management platform for carnival and festival organisers.",
+    "tags": [
+      "Platform",
+      "Events"
+    ],
+    "url": "https://www.izacting.com/case-studies/hicarnival",
+    "tier": "secondary"
+  },
+  {
+    "code": "STP",
+    "title": "StepUp",
+    "org": "Singtel & AIA",
+    "year": "2019",
+    "cat": "Product",
+    "role": "Designer, end to end",
+    "big": "WALK",
+    "bigL": "steps earned as mobile data",
+    "line": "A wellness app where walking earns data.",
+    "tags": [
+      "Mobile",
+      "Wellness"
+    ],
+    "url": "https://www.izacting.com/case-studies/stepup",
+    "tier": "secondary"
+  }
+]

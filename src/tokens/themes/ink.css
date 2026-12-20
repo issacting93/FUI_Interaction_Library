@@ -1,0 +1,19 @@
+/* Ink: graphite on paper, one red. The Memory Archive look. */
+[data-fui-theme="ink"] {
+  --fui-surface: var(--fui-paper-100);
+  --fui-panel: var(--fui-paper-200);
+  --fui-ink: var(--fui-ink-900);
+  --fui-dim: rgba(21, 20, 19, .58);
+  --fui-line: rgba(21, 20, 19, .18);
+  --fui-signal: var(--fui-red-500);
+  --fui-sclera: #ffffff;
+  --fui-iris-ground: #000000;
+  --fui-fibre: #c4c4c2;
+  --fui-hair: #c4c4c2;
+  --fui-glass-edge: #151413;
+  --fui-glass-shine: 1;
+  --fui-glass-chroma: 0;
+  --fui-grain-opacity: .16;
+  --fui-grain-blend: multiply;
+  --fui-scanline-opacity: 0;
+}

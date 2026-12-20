@@ -1,0 +1,24 @@
+{
+  "name": "fui-interaction-library",
+  "version": "0.1.0",
+  "description": "Framework-free web components for futuristic UI (FUI): marks, instruments, objects, blocks, scenes and atmospheres, themed with CSS variables.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./core": "./src/core/index.js",
+    "./presets": "./src/presets.js",
+    "./tokens.css": "./src/tokens/tokens.css",
+    "./themes/*": "./src/tokens/themes/*",
+    "./records/projects.json": "./records/projects.json",
+    "./*": "./src/*"
+  },
+  "files": ["src", "records", "assets", "docs"],
+  "scripts": {
+    "serve": "python3 -m http.server 8080",
+    "test": "node tests/check.mjs",
+    "shots": "sh tools/shots.sh"
+  },
+  "keywords": ["web-components", "design-system", "fui", "hud", "theming"]
+}
