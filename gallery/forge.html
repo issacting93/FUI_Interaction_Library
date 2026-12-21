@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FUI Interaction Library · Forge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Doto:wght@900&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../src/tokens/themes/all.css">
+<link rel="stylesheet" href="compositions.css">
+<link rel="stylesheet" href="forge.css">
+</head>
+<body>
+<header>
+  <b>FUI · Forge</b><span class="grow"></span>
+  <label>Page theme <select id="theme"><option>ink</option><option>night</option><option>sodium</option></select></label>
+  <a href="#screens">Contexts</a><a href="#forge">Instrument forge</a><a href="#rules">Rules</a>
+  <a href="compositions.html">Compositions</a><a href="index.html">Components</a>
+</header>
+
+<section class="intro">
+  <h1>Procedural FUI</h1>
+  <p>New designs built only from parts the library already has. Three layers: the <b>context</b> sets the macro structure (what the screen is for, its grid, which kinds of slot it allows), the <b>forge</b> builds micro structure (new instruments from the bands, cores and ornaments inside existing components), and the <b>rules</b> are guardrails read off today&rsquo;s UI. Every result is checked against them. The same seed always gives the same design.</p>
+</section>
+
+<section class="comp" id="screens">
+  <div class="cap"><span class="n">01</span><h2>Contexts</h2><p>Seven situations where this kind of interface lives: two you asked for, three from film and games, two from everyday devices. Pick one, then reroll.</p></div>
+  <nav class="fx-tabs" id="ctxTabs" role="tablist"></nav>
+  <div class="fx-bar">
+    <label>Seed <input id="sSeed" value="ARC-01" spellcheck="false"></label>
+    <button id="sRoll" class="pri">Reroll</button>
+    <label>Fold <select id="sFold"><option value="">auto</option></select></label>
+    <label>Theme <select id="sTheme"><option value="">context</option><option>ink</option><option>night</option><option>sodium</option></select></label>
+    <span class="grow"></span><button id="sLink">Copy link</button>
+  </div>
+  <div class="fx-stage">
+    <div class="fx-host" id="screenHost" data-atmos></div>
+    <aside class="fx-side">
+      <div class="fx-k">Context</div><h3 id="ctxName"></h3><p id="ctxNote" class="dim"></p>
+      <div class="fx-k">References</div><ul id="ctxRefs" class="fx-refs"></ul>
+      <div class="fx-k">Macro structure</div><ol id="ctxSlots" class="fx-slots"></ol>
+      <div class="fx-k">Guardrails <span id="ctxScore"></span></div><ul id="ctxRules" class="fx-checks"></ul>
+    </aside>
+  </div>
+  <div class="fx-k" style="margin-top:28px">All seven, same seed</div>
+  <div class="fx-sheet" id="ctxSheet"></div>
+</section>
+
+<section class="comp" id="forge">
+  <div class="cap"><span class="n">02</span><h2>Instrument forge</h2><p>The micro structure on its own: a core, bands and ornaments taken from fourteen components, kept to one fold. Lock the bands you like and reroll the rest, or start over.</p></div>
+  <div class="fx-bar">
+    <label>Seed <input id="fSeed" value="FORGE-01" spellcheck="false"></label>
+    <button id="fNew" class="pri">New piece</button><button id="fRoll">Reroll unlocked</button>
+    <label>Fold <select id="fFold"><option value="">auto</option><option>4</option><option>6</option><option>8</option><option>12</option></select></label>
+    <label>Density <input id="fDen" type="range" min="0" max="1" step=".05" value=".5"></label>
+    <span class="grow"></span><button id="fTag">Copy tag</button><button id="fSvg">Download SVG</button>
+  </div>
+  <div class="fx-stage">
+    <div class="fx-forge"><fui-forge id="piece"></fui-forge></div>
+    <aside class="fx-side">
+      <div class="fx-k">Parts, centre out <span class="dim">(click to lock)</span></div><ol id="fParts" class="fx-parts"></ol>
+      <div class="fx-k">Guardrails <span id="fScore"></span></div><ul id="fRules" class="fx-checks"></ul>
+    </aside>
+  </div>
+  <div class="fx-k" style="margin-top:28px">Variations <span class="dim">(click one to open it)</span></div>
+  <div class="fx-vars" id="fVars"></div>
+</section>
+
+<section class="comp" id="rules">
+  <div class="cap"><span class="n">03</span><h2>Rules</h2><p>Read off the components and the six hand-made compositions. The generators are written to obey them and every result is checked against them.</p></div>
+  <div class="fx-rules" id="ruleList"></div>
+</section>
+<script type="module" src="forge.js"></script>
+</body>
+</html>

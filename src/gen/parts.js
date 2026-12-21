@@ -1,0 +1,273 @@
+/**
+ * The parts the forge builds with. Each one is a band, core or ornament lifted from a component
+ * that already exists in the library (named in `from`), redrawn so it fits any radius and any
+ * symmetry. A part draws into a viewBox centred on 0,0 and returns an SVG string.
+ *
+ * Classes the drawing may use (styled by fui-forge, or inlined by forgeSVG for export):
+ *   k  hairline stroke      kh heavier stroke     kf ink fill      sf surface fill
+ *   ak signal stroke        af signal fill        t  mono text     sp a spinning group
+ *
+ * draw(c) gets c = { r0, r1, fold, rnd, lit, n2 } (cores get r and accent: true when no band carries it): the band's inner and outer radius, the
+ * symmetry (4, 6, 8 or 12), a seeded random generator, the index of the lit item (-1 if this
+ * band does not carry the accent) and a zero-pad helper. It returns { svg, items } where items
+ * is how many things the accent can step through.
+ */
+import { pol } from '../core/svg.js';
+
+export const f = (x) => +x.toFixed(2);
+const P = (r, a) => pol(r, a).map(f).join(' ');
+const pick = (rnd, a) => a[Math.floor(rnd() * a.length)];
+const lerp = (a, b, t) => a + (b - a) * t;
+/** Annular sector between radii r0..r1 and angles a0..a1 (degrees clockwise from the top). */
+export const sector = (r0, r1, a0, a1) => `M${P(r0, a0)}L${P(r1, a0)}A${r1} ${r1} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${P(r1, a1)}L${P(r0, a1)}A${r0} ${r0} 0 ${a1 - a0 > 180 ? 1 : 0} 0 ${P(r0, a0)}Z`;
+const arcD = (r, a0, a1) => `M${P(r, a0)}A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${P(r, a1)}`;
+const line = (ra, rb, a) => `M${P(ra, a)}L${P(rb, a)}`;
+/** A count that is a multiple of the fold, so the band keeps the piece's symmetry. */
+const byFold = (fold, rnd, ks) => fold * pick(rnd, ks);
+const spin = (rnd, slow = 1) => `class="sp" style="--d:${Math.round(lerp(90, 260, rnd()) * slow)}s;--dir:${rnd() < .5 ? 'normal' : 'reverse'}"`;
+
+/* ---------- bands ---------- */
+const bands = {
+  rule: {
+    label: 'Rule', from: 'frame', h: [3, 12],
+    draw({ r0, r1, rnd }) {
+      const dash = pick(rnd, ['', '', '1 6', '2 5', '6 4', '1 3']);
+      let s = `<circle class="k" r="${f(r1)}" ${dash ? `stroke-dasharray="${dash}"` : ''} opacity="${f(lerp(.45, .9, rnd()))}"/>`;
+      if (r1 - r0 > 5 && rnd() < .6) s += `<circle class="k" r="${f(r0)}" opacity=".5"/>`;
+      return { svg: s, items: 0 };
+    },
+  },
+  ticks: {
+    label: 'Tick bezel', from: 'dial', h: [10, 26],
+    draw({ r0, r1, fold, rnd, lit }) {
+      const n = byFold(fold, rnd, fold >= 8 ? [6, 9, 12] : [12, 15, 18, 24]), major = pick(rnd, [2, 3, 4, 5].filter((m) => n % m === 0 || true)), out = rnd() < .5;
+      const edge = out ? r0 : r1, dir = out ? 1 : -1, len = r1 - r0, items = Math.ceil(n / major);
+      let s = `<circle class="k" r="${f(edge)}" opacity=".7"/>`;
+      for (let i = 0; i < n; i++) {
+        const a = i * 360 / n, M = i % major === 0, on = M && lit >= 0 && i / major === lit % items;
+        s += `<path class="${on ? 'ak' : M ? 'kh' : 'k'}" ${M ? '' : 'opacity=".55"'} d="${line(edge, edge + dir * len * (M ? 1 : .45), a)}"/>`;
+      }
+      return { svg: s, items };
+    },
+  },
+  strokes: {
+    label: 'Stroke loader', from: 'range-ring', h: [14, 30],
+    draw({ r0, r1, fold, rnd, lit }) {
+      const n = byFold(fold, rnd, [6, 9, 12, 18].filter((k) => fold * k <= 96)), fill = lit >= 0 ? (lit % n) + 1 : Math.round(n * lerp(.3, .8, rnd()));
+      let s = '';
+      for (let i = 0; i < n; i++) { const a = i * 360 / n; s += `<path class="${i < fill ? (lit >= 0 ? 'ak' : 'kh') : 'k'}" ${i < fill ? '' : 'opacity=".35"'} d="${line(r0, r1, a)}"/>`; }
+      return { svg: s, items: n };
+    },
+  },
+  beads: {
+    label: 'Beaded rim', from: 'blade-ring', h: [12, 24],
+    draw({ r0, r1, fold, rnd }) {
+      const n = byFold(fold, rnd, [8, 12, 16].filter((k) => fold * k <= 96)), w = Math.min(6, 2 * Math.PI * r1 / n * .3), every = pick(rnd, [2, 3, 4]);
+      let s = `<circle class="kh" r="${f(r1)}"/><circle class="k" r="${f(r1 - 4)}" opacity=".5"/>`;
+      for (let i = 0; i < n; i++) { const big = i % every === 0, hgt = (r1 - r0 - 6) * (big ? 1 : .6); s += `<rect class="${big ? 'kf' : 'k'}" x="${f(-w / 2)}" y="${f(-(r1 - 6))}" width="${f(w)}" height="${f(hgt)}" rx="${f(w / 3)}" transform="rotate(${f(i * 360 / n)})" ${big ? '' : 'opacity=".6"'}/>`; }
+      return { svg: s, items: 0 };
+    },
+  },
+  cells: {
+    label: 'Cell wheel', from: 'blade-ring', h: [36, 80],
+    draw({ r0, r1, fold, rnd, lit }) {
+      const n = byFold(fold, rnd, [2, 3, 4].filter((k) => fold * k <= 48)), pitch = 360 / n, gap = Math.min(3, pitch * .1), on = lit >= 0 ? lit % n : -1, mid = (r0 + r1) / 2, gem = Math.min(14, (r1 - r0) * .22);
+      let s = '';
+      for (let i = 0; i < n; i++) {
+        const a = i * pitch;
+        s += `<path class="${i === on ? 'af' : 'cell'}" d="${sector(r0 + 2, r1 - 2, a - pitch / 2 + gap, a + pitch / 2 - gap)}"/>`;
+        s += `<path class="${i === on ? 'sf' : 'kf'}" opacity="${i === on ? 1 : .5}" transform="rotate(${f(a)})" d="M0 ${f(-mid + gem)}L${f(gem * .5)} ${f(-mid)}L0 ${f(-mid - gem)}L${f(-gem * .5)} ${f(-mid)}Z"/>`;
+      }
+      // T-headed spokes between the cells
+      const tw = Math.min(10, (r1 - r0) * .15);
+      for (let i = 0; i < n; i++) s += `<path class="kf" transform="rotate(${f(i * pitch + pitch / 2)})" d="M${f(-tw * .8)} ${f(-r0)}H${f(tw * .8)}L${f(tw * .45)} ${f(-r0 - 10)}V${f(-r1 + 18)}L${f(tw)} ${f(-r1 + 12)}V${f(-r1)}H${f(-tw)}V${f(-r1 + 12)}L${f(-tw * .45)} ${f(-r1 + 18)}V${f(-r0 - 10)}Z"/>`;
+      return { svg: s, items: n };
+    },
+  },
+  digits: {
+    label: 'Digit ring', from: 'blade-ring', h: [12, 20],
+    draw({ r0, r1, rnd }) {
+      const r = (r0 + r1) / 2, alpha = pick(rnd, ['0123456789', '0123456789ABCDEF', '01', 'ABCDEFGHJKLMNPRSTUVWXYZ', '0123456789-:']), n = Math.max(24, Math.floor(2 * Math.PI * r / 9));
+      let s = `<g ${spin(rnd)}>`, start = Math.floor(rnd() * alpha.length);
+      for (let k = 0; k < n; k++) s += `<text class="t dg" transform="rotate(${f(k * 360 / n)}) translate(0 ${f(-r + 3)})">${alpha[(start + k * (alpha === '01' ? 7 : 1)) % alpha.length]}</text>`;
+      return { svg: s + '</g>', items: 0 };
+    },
+  },
+  medallions: {
+    label: 'Medallion ring', from: 'blade-ring', h: [26, 48],
+    draw({ r0, r1, fold, rnd, lit }) {
+      const r = (r0 + r1) / 2, n = byFold(fold, rnd, [1, 2]), m = Math.min((r1 - r0) / 2, Math.PI * r / n * .8), on = lit >= 0 ? lit % n : -1;
+      let s = '';
+      for (let i = 0; i < n; i++) {
+        const a = i * 360 / n, [x, y] = pol(r, a);
+        s += `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(a)})"><circle class="${i === on ? 'af' : 'k'}" r="${f(m)}" ${i === on ? '' : 'fill="var(--fui-surface)"'}/><circle class="${i === on ? 'sf' : 'k'}" r="${f(m * .58)}" opacity=".8"/><path class="k" d="M0 ${f(-m)}V${f(-m * .58)}" opacity=".7"/><circle class="${i === on ? 'sf' : 'kf'}" r="${f(Math.max(1.6, m * .13))}"/></g>`;
+      }
+      return { svg: s, items: n };
+    },
+  },
+  segments: {
+    label: 'Arc segments', from: 'cyberpunk-dial', h: [5, 16],
+    draw({ r0, r1, fold, rnd }) {
+      const r = (r0 + r1) / 2, per = pick(rnd, [1, 2, 3]), pitch = 360 / fold, w = r1 - r0;
+      let s = `<g ${spin(rnd, .6)}>`;
+      for (let i = 0; i < fold; i++) {
+        let a = i * pitch + pitch * .06;
+        for (let j = 0; j < per; j++) {
+          const len = pitch * .88 / per * lerp(.45, .9, rnd()), heavy = (i + j) % 2 === 0;
+          s += `<path class="${heavy ? 'kh' : 'k'}" ${heavy ? `stroke-width="${f(Math.min(w, 8))}" opacity=".85"` : 'opacity=".6"'} d="${arcD(r, a, a + len)}"/>`;
+          a += pitch * .88 / per;
+        }
+      }
+      return { svg: s + '</g>', items: 0 };
+    },
+  },
+  sectors: {
+    label: 'Labelled plate', from: 'luopan', h: [28, 56],
+    draw({ r0, r1, fold, rnd, lit }) {
+      const opts = [8, 12, 16, 24].filter((k) => k % fold === 0 || fold % k === 0 && k >= fold), n = pick(rnd, opts.length ? opts : [fold * 2]);
+      const glyphs = n === 8 ? '☰☱☲☳☴☵☶☷' : null, labels = pick(rnd, ['num', 'deg', 'code']), on = lit >= 0 ? lit % n : -1, r = (r0 + r1) / 2;
+      let s = `<circle class="k" r="${f(r0)}"/><circle class="k" r="${f(r1)}"/>`;
+      for (let i = 0; i < n; i++) {
+        const a = i * 360 / n;
+        if (i === on) s += `<path class="af" opacity=".9" d="${sector(r0, r1, a - 180 / n, a + 180 / n)}"/>`;
+        s += `<path class="k" opacity=".6" d="${line(r0, r1, a + 180 / n)}"/>`;
+        const txt = glyphs ? glyphs[i] : labels === 'deg' ? String(Math.round(a)).padStart(3, '0') : labels === 'num' ? String(i + 1).padStart(2, '0') : String.fromCharCode(65 + (i % 26)) + (i >> 1);
+        s += `<text class="t ${glyphs ? 'big' : ''} ${i === on ? 'inv' : ''}" transform="rotate(${f(a)}) translate(0 ${f(-r + 3)})">${txt}</text>`;
+      }
+      return { svg: s, items: n };
+    },
+  },
+  scale: {
+    label: 'Degree scale', from: 'compass', h: [18, 28],
+    draw({ r0, r1, fold, rnd }) {
+      const step = 360 / (fold * pick(rnd, fold > 6 ? [1, 2] : [2, 3])), card = fold % 4 === 0 && rnd() < .7;
+      let s = `<circle class="k" r="${f(r1)}" opacity=".7"/>`;
+      for (let a = 0; a < 360; a += 5) s += `<path class="k" opacity="${a % step === 0 ? .9 : .4}" d="${line(r1, r1 - (a % step === 0 ? 7 : 3), a)}"/>`;
+      for (let a = 0; a < 360 - .01; a += step) {
+        const c = card && a % 90 === 0 ? 'NESW'[a / 90] : String(Math.round(a)).padStart(3, '0');
+        s += `<text class="t ${c.length === 1 ? 'big' : ''}" transform="rotate(${f(a)}) translate(0 ${f(-(r0 + r1 - 7) / 2 + 3)})">${c}</text>`;
+      }
+      return { svg: s, items: 0 };
+    },
+  },
+  nodes: {
+    label: 'Hex nodes', from: 'blade-ring', h: [18, 30],
+    draw({ r0, r1, fold, rnd }) {
+      const r = (r0 + r1) / 2, z = Math.min(12, (r1 - r0) / 2), off = rnd() < .5 ? 180 / fold : 0;
+      let s = `<circle class="k" r="${f(r)}" opacity=".45"/>`;
+      for (let i = 0; i < fold; i++) {
+        const [x, y] = pol(r, i * 360 / fold + off);
+        s += `<g transform="translate(${f(x)} ${f(y)})"><path class="k" fill="var(--fui-surface)" d="M0 ${-z}L${f(z * .866)} ${f(-z / 2)}V${f(z / 2)}L0 ${z}L${f(-z * .866)} ${f(z / 2)}V${f(-z / 2)}Z"/><circle class="kf" r="${f(z * .25)}"/></g>`;
+      }
+      return { svg: s, items: 0 };
+    },
+  },
+  chevrons: {
+    label: 'Chevron ring', from: 'chevrons', h: [12, 22],
+    draw({ r0, r1, fold, rnd }) {
+      const n = byFold(fold, rnd, [1, 2, 3]), inward = rnd() < .5, w = (r1 - r0) * .5, r = (r0 + r1) / 2;
+      let s = '';
+      for (let i = 0; i < n; i++) s += `<path class="kh" fill="none" transform="rotate(${f(i * 360 / n)}) translate(0 ${f(-r)})" d="M${f(-w)} ${f(inward ? -w / 2 : w / 2)}L0 ${f(inward ? w / 2 : -w / 2)}L${f(w)} ${f(inward ? -w / 2 : w / 2)}"/>`;
+      return { svg: s, items: 0 };
+    },
+  },
+  brackets: {
+    label: 'Bracket arcs', from: 'reticle', h: [10, 22],
+    draw({ r0, r1, fold, rnd }) {
+      const span = 360 / fold * lerp(.25, .6, rnd()), r = r1 - 2, off = rnd() < .5 ? 0 : 180 / fold;
+      let s = '';
+      for (let i = 0; i < fold; i++) {
+        const c = i * 360 / fold + off, a0 = c - span / 2, a1 = c + span / 2;
+        s += `<path class="kh" d="${arcD(r, a0, a1)}"/><path class="kh" d="${line(r, r0 + 2, a0)}${line(r, r0 + 2, a1)}"/>`;
+      }
+      return { svg: s, items: 0 };
+    },
+  },
+  lattice: {
+    label: 'Lattice band', from: 'karbandi', h: [26, 60],
+    draw({ r0, r1, fold, rnd }) {
+      const n = byFold(fold, rnd, [2, 3, 4].filter((k) => fold * k <= 48)), k = pick(rnd, [1, 2]);
+      let s = `<g ${spin(rnd, 1.6)}><circle class="k" r="${f(r0)}" opacity=".5"/><circle class="k" r="${f(r1)}" opacity=".5"/>`;
+      for (let i = 0; i < n; i++) { const a = i * 360 / n, b = (i + k) * 360 / n; s += `<path class="k" d="M${P(r0, a)}L${P(r1, (a + b) / 2)}L${P(r0, b)}"/><path class="k" opacity=".55" d="M${P(r1, a)}L${P(r0, (a + b) / 2)}L${P(r1, b)}"/>`; }
+      for (let i = 0; i < n; i++) s += `<circle class="kf" r="2.2" transform="rotate(${f(i * 360 / n)}) translate(0 ${f(-r1)})"/>`;
+      return { svg: s + '</g>', items: 0 };
+    },
+  },
+};
+
+/* ---------- cores: what sits in the middle ---------- */
+const cores = {
+  hex: {
+    label: 'Hex core', from: 'blade-ring',
+    draw({ r, lit, n2 }) {
+      const z = r * .72, H = (q) => `M0 ${f(-q)}L${f(q * .866)} ${f(-q / 2)}V${f(q / 2)}L0 ${f(q)}L${f(-q * .866)} ${f(q / 2)}V${f(-q / 2)}Z`;
+      return `<circle class="k" r="${f(r)}" opacity=".6"/><path class="kh" fill="var(--fui-surface)" d="${H(z)}"/><path class="k" opacity=".6" d="${H(z * .8)}"/><text class="t num" y="${f(z * .2)}" style="font-size:${f(z * .55)}px">${n2(Math.max(0, lit) + 1)}</text>`;
+    },
+  },
+  star: {
+    label: 'Karbandi star', from: 'karbandi',
+    draw({ r, fold, rnd, accent }) {
+      const n = fold * pick(rnd, fold > 8 ? [1] : [2, 1]), k = Math.max(2, Math.floor(n / 2) - pick(rnd, [1, 2])), R = r * .92, pts = Array.from({ length: n }, (_, i) => P(R, i * 360 / n));
+      let s = `<circle class="k" r="${f(R)}"/><g ${spin(rnd, 1.4)}>`;
+      for (let i = 0; i < n; i++) s += `<path class="k" d="M${pts[i]}L${pts[(i + k) % n]}"/>`;
+      const chord = 2 * R * Math.sin(k * Math.PI / n);
+      return s + `</g><circle class="${accent ? 'af' : 'kf'}" r="${f(Math.max(3, (R - chord / 2) * .45))}"/>`;
+    },
+  },
+  iris: {
+    label: 'Aperture', from: 'aperture',
+    draw({ r, fold, rnd, accent }) {
+      const n = pick(rnd, fold === 4 || fold === 8 ? [8] : fold === 12 ? [6, 12] : [6, 9]), open = r * lerp(.32, .55, rnd()), R = r * .95;
+      let s = `<circle class="kh" r="${f(R)}"/>`;
+      for (let i = 0; i < n; i++) { const a = i * 360 / n; s += `<path class="k" fill="var(--fui-surface)" fill-opacity=".001" d="M${P(open, a)}L${P(R, a + 360 / n * 1.6)}"/>`; }
+      const poly = Array.from({ length: n }, (_, i) => P(open, i * 360 / n + 180 / n)).join('L');
+      return s + `<path class="kh" d="M${poly}Z"/><circle class="${accent ? 'af' : 'kf'}" r="${f(Math.max(3, open * .18))}"/>`;
+    },
+  },
+  target: {
+    label: 'Crosshair', from: 'crosshair',
+    draw({ r, rnd, accent }) {
+      const g = r * lerp(.18, .32, rnd());
+      return `<circle class="k" r="${f(r)}"/><circle class="k" r="${f(r * .55)}" stroke-dasharray="2 4"/><path class="kh" d="M0 ${f(-r)}V${f(-g)}M0 ${f(g)}V${f(r)}M${f(-r)} 0H${f(-g)}M${f(g)} 0H${f(r)}"/><circle class="${accent ? 'af' : 'kf'}" r="${f(Math.max(2.5, g * .3))}"/>`;
+    },
+  },
+  readout: {
+    label: 'Readout', from: 'dial',
+    draw({ r, lit, n2, fold }) {
+      return `<circle class="kh" r="${f(r)}"/><circle class="k" r="${f(r * .86)}" opacity=".5"/><text class="t num" y="${f(r * .12)}" style="font-size:${f(r * .5)}px">${n2(Math.max(0, lit) + 1)}</text><text class="t cap" y="${f(r * .45)}" style="font-size:${f(Math.max(7, r * .13))}px">${fold}-FOLD</text>`;
+    },
+  },
+};
+
+/* ---------- ornaments: outside the last band ---------- */
+const ornaments = {
+  stems: {
+    label: 'Forked stems', from: 'blade-ring',
+    draw({ R, fold }) {
+      const axes = fold % 4 === 0 ? [0, 90, 180, 270] : [0, 120, 240];
+      return axes.map((a) => `<g transform="rotate(${a})"><path class="kh" d="M0 ${-R}V${-R - 34}M0 ${-R - 34}L-12 ${-R - 50}V${-R - 62}M0 ${-R - 34}L12 ${-R - 50}V${-R - 62}"/><path class="k" d="M-20 ${-R - 34}H20M-13 ${-R - 24}H13" opacity=".6"/><rect class="kf" x="-6" y="${-R - 76}" width="12" height="8"/></g>`).join('');
+    },
+  },
+  arms: {
+    label: 'Crosshair arms', from: 'crosshair',
+    draw({ R }) {
+      return [0, 90, 180, 270].map((a) => `<g transform="rotate(${a})"><path class="k" d="M0 ${-R - 8}V${-R - 70}"/><path class="kh" d="M-8 ${-R - 70}H8"/></g>`).join('');
+    },
+  },
+  dots: {
+    label: 'Dotted halo', from: 'blade-ring',
+    draw({ R }) { return `<circle class="k" r="${R + 40}" stroke-dasharray="1 9" opacity=".55"/>`; },
+  },
+  ticks: {
+    label: 'Outer ticks', from: 'heading-tape',
+    draw({ R, fold }) {
+      let s = ''; const n = fold * 6;
+      for (let i = 0; i < n; i++) s += `<path class="k" opacity="${i % 6 ? .4 : .9}" d="${line(R + 14, R + (i % 6 ? 22 : 32), i * 360 / n)}"/>`;
+      return s;
+    },
+  },
+};
+
+export const parts = { bands, cores, ornaments };
+/** Parts that can carry the one lit accent. */
+export const litable = ['cells', 'medallions', 'sectors', 'ticks', 'strokes'];

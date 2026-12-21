@@ -1,0 +1,186 @@
+/**
+ * The composer: lays out a whole screen for a context, from a seed.
+ *
+ *   const { html, plan } = compose('crt', 'NOSTROMO-3', { records, base: '../' });
+ *
+ * Macro structure lives here: each context names its references, its grid, which slot kinds it
+ * allows and what fills each slot. Micro structure comes from the forge (generated instruments)
+ * and from existing library components. Every screen obeys the macro rules in rules.js:
+ * one hero, a size hierarchy, one accent, one fold, chrome only on the edges.
+ */
+import { hash, rng } from '../core/seed.js';
+import { forgeSpec, FOLDS } from './forge.js';
+
+const pick = (r, a) => a[Math.floor(r() * a.length)];
+const n2 = (x) => String(x).padStart(2, '0');
+const n3 = (x) => String(x).padStart(3, '0');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const attrJSON = (o) => esc(JSON.stringify(o));
+
+/* ---------- slot makers: each returns a slot { id, role, kind, area, size, html, ... } ---------- */
+function forgeSlot(c, id, role, area, size, o = {}) {
+  const spec = forgeSpec(`${c.seed}:${id}`, { fold: c.fold, density: o.density ?? c.ctx.density, weights: o.weights ?? c.ctx.weights, ornaments: role === 'hero' ? 2 : 0 });
+  const html = `<fui-forge spec="${attrJSON(spec)}" value="${Math.floor(c.rnd() * 12)}" style="--fui-forge-size:${(size * 100).toFixed(1)}cqw" ${role === 'hero' ? '' : 'spin="false"'}></fui-forge>`;
+  return { id, role, kind: 'forge', area, size, spec, html: o.wrap ? o.wrap(html) : html };
+}
+const comp = (id, role, kind, area, size, html, extra = {}) => ({ id, role, kind, area, size, html, ...extra });
+const readout = (label, value, unit = '') => `<div class="fx-ro"><span>${esc(label)}</span><b>${esc(value)}</b>${unit ? `<i>${esc(unit)}</i>` : ''}</div>`;
+const bar = (c, left, right) => `<fui-tag>${esc(left)}</fui-tag><fui-tick-row count="${pick(c.rnd, [41, 61, 81])}" major="${pick(c.rnd, [5, 10])}"></fui-tick-row><span>${esc(right)}</span>`;
+const code = (c, pre) => `${pre}-${n2(1 + Math.floor(c.rnd() * 98))}`;
+const lines = (c, bank, n) => Array.from({ length: n }, () => pick(c.rnd, bank));
+const bars = (c, n) => `<div class="fx-bars">${Array.from({ length: n }, () => `<i style="--h:${(15 + c.rnd() * 85).toFixed(0)}%"></i>`).join('')}</div>`;
+
+/* ---------- the seven contexts ---------- */
+export const CONTEXTS = {
+  archive: {
+    name: 'Archive inspector', kind: 'Film', density: .4, folds: [4, 8], theme: 'ink', atmos: 'grain',
+    weights: { bands: { ticks: 4, scale: 3, brackets: 3, strokes: 2, cells: 0, lattice: 0, digits: 1, medallions: 0 }, cores: { target: 3, readout: 1, iris: 1, star: 0, hex: 0 } },
+    refs: [{ t: 'Blade Runner (1982): Deckard\u2019s Esper photo inspector', u: 'https://scifiinterfaces.com/2020/04/29/deckards-photo-inspector/', why: 'An image as the hero; grid, crosshair and coordinates to move and enhance inside it.' }],
+    note: 'Gallery inspector: one record\u2019s image under a measuring grid, the index to the left, a focus instrument and the headline figure to the right.',
+    allow: ['image', 'list', 'forge', 'sheet', 'chrome', 'readout'],
+    grid: { cols: '20cqw 1fr 22cqw', rows: 'auto 1fr auto', areas: '"bar bar bar" "list hero side" "foot foot foot"' },
+    build(c) {
+      const recs = (c.records || []).filter((r) => r.img), r = recs.length ? pick(c.rnd, recs) : null, z = 1 + Math.floor(c.rnd() * 8), x = Math.floor(c.rnd() * 900), y = Math.floor(c.rnd() * 900);
+      const box = `left:${(15 + c.rnd() * 45).toFixed(0)}%;top:${(15 + c.rnd() * 45).toFixed(0)}%`;
+      return [
+        comp('bar', 'chrome', 'chrome', 'bar', 0, bar(c, 'Archive · inspect', `${r?.code || 'REC'} · ${n2(recs.indexOf(r) + 1)} / ${n2(recs.length)}`), { edge: 'top' }),
+        comp('image', 'hero', 'image', 'hero', .48, `<div class="fx-img">${r ? `<img src="${esc(c.base + r.img)}" alt="${esc(r.title)}">` : ''}<div class="fx-grid"></div><fui-crosshair gap="14"></fui-crosshair><div class="fx-zoom" style="${box}"><span>ZM ${z}.0×</span></div><div class="fx-coord">X ${n3(x)} · Y ${n3(y)}</div></div>`, { accent: true }),
+        comp('list', 'list', 'list', 'list', .2, `<fui-index-list records="${attrJSON((c.records || []).slice(0, 8).map(({ code, title }) => ({ code, title })))}" index="${Math.max(0, (c.records || []).indexOf(r))}"></fui-index-list>`),
+        forgeSlot(c, 'focus', 'secondary', 'side', .17, { wrap: (h) => `<div class="fx-col">${h}${readout('Focus', `f/${(1.4 + c.rnd() * 6).toFixed(1)}`)}${r ? `<fui-record-sheet part="response" record="${attrJSON(r)}"></fui-record-sheet>` : ''}</div>` }),
+        comp('foot', 'chrome', 'chrome', 'foot', 0, `<fui-chevrons count="4" dir="left"></fui-chevrons><fui-heading-tape heading="${Math.floor(c.rnd() * 360)}"></fui-heading-tape><fui-chevrons count="4"></fui-chevrons>`, { edge: 'bottom' }),
+      ];
+    },
+  },
+  crt: {
+    name: 'CRT scan dashboard', kind: 'Film + game', density: .55, folds: [4, 8], theme: 'night', atmos: 'scan', crt: true,
+    weights: { bands: { strokes: 4, ticks: 4, segments: 3, rule: 3, digits: 2, cells: .5, medallions: 0, sectors: .5, lattice: 0, beads: 0, nodes: 0 }, cores: { readout: 3, target: 2, hex: 1, star: 0, iris: 0 } },
+    refs: [
+      { t: 'Alien (1979): the Nostromo\u2019s MU-TH-UR terminals', u: 'https://boingboing.net/2025/08/11/recreation-of-muthur-6000-computer-system-from-alien.html', why: 'Phosphor text, low resolution, data as blocks and lines.' },
+      { t: 'Alien: Isolation (2014): "lo-fi sci-fi" built from tube TVs and VHS', u: 'https://www.engadget.com/2014-10-07-alien-isolation-launch-interview.html', why: 'Scanlines, flicker and chunky readouts as the whole look.' },
+    ],
+    note: 'Monitoring wall on a tube screen: one big scan instrument, a log, bar graphs and a radar, everything glowing in one phosphor colour.',
+    allow: ['forge', 'log', 'bars', 'radar', 'readout', 'chrome'],
+    grid: { cols: '1fr 1.5fr 1fr', rows: 'auto 1fr 1fr auto', areas: '"bar bar bar" "log hero radar" "bars hero ro" "foot foot foot"' },
+    build(c) {
+      const bank = ['INTERFACE 2037 READY', 'SCAN SECTOR 0' + Math.floor(c.rnd() * 9), 'SIGNAL ACQUIRED', 'ATMOS NOMINAL', 'HULL TEMP STABLE', 'CREW 07 · LIFE SIGNS', 'ORBIT DECAY 0.0' + Math.floor(c.rnd() * 9), 'REROUTE AUX POWER', 'AWAIT SPECIAL ORDER', 'TRACKING · UNKNOWN', 'DATA TRANSFER 64%'];
+      return [
+        comp('bar', 'chrome', 'chrome', 'bar', 0, bar(c, code(c, 'MU'), `Uplink ${n2(Math.floor(c.rnd() * 99))}`), { edge: 'top' }),
+        forgeSlot(c, 'scan', 'hero', 'hero', .38, { wrap: (h) => `<div class="fx-center">${h}</div>` }),
+        comp('log', 'readout', 'log', 'log', .09, `<div class="fx-log">${lines(c, bank, 7).map((l, i) => `<p><span>${n2(i * 3 + 1)}:${n2(Math.floor(c.rnd() * 60))}</span> ${esc(l)}</p>`).join('')}<p class="cur">&gt; _</p></div>`),
+        comp('radar', 'secondary', 'radar', 'radar', .14, `<div class="fx-center"><fui-radar blips="${3 + Math.floor(c.rnd() * 8)}" seed="${esc(c.seed)}" style="--fui-radar-size:14cqw"></fui-radar></div>`),
+        comp('bars', 'readout', 'bars', 'bars', .09, `<div class="fx-col">${bars(c, 14)}${readout('Load', Math.floor(30 + c.rnd() * 60), '%')}</div>`),
+        comp('ro', 'readout', 'readout', 'ro', .09, `<div class="fx-col">${readout('Pressure', (0.8 + c.rnd()).toFixed(2), 'atm')}${readout('O₂', (19 + c.rnd() * 2).toFixed(1), '%')}${readout('Heading', n3(Math.floor(c.rnd() * 360)), '°')}</div>`),
+        comp('foot', 'chrome', 'chrome', 'foot', 0, `<fui-ticker items="${attrJSON(lines(c, bank, 5))}"></fui-ticker>`, { edge: 'bottom' }),
+      ];
+    },
+  },
+  visor: {
+    name: 'Scan visor', kind: 'Game', density: .45, folds: [6, 8, 12], theme: 'night', atmos: 'none',
+    weights: { bands: { brackets: 4, segments: 4, strokes: 3, chevrons: 2, ticks: 2, cells: .4, digits: 1, sectors: 0, lattice: .5, beads: 0, medallions: 0 }, cores: { target: 3, iris: 2, star: 1, hex: 0, readout: 0 } },
+    refs: [{ t: 'Metroid Prime (2002): the scan visor', u: 'https://www.sourcegaming.info/2017/06/28/holism-metroid-prime-and-the-scan-visor/', why: 'A lock-on reticle over the world, a progress ring while scanning, then a lore panel.' }],
+    note: 'First-person visor: the generated reticle locks the centre, scan progress on the right, what was learned on the left, the helmet\u2019s brackets frame it all.',
+    allow: ['forge', 'readout', 'progress', 'lore', 'chrome'],
+    grid: { cols: '24cqw 1fr 24cqw', rows: 'auto 1fr auto', areas: '"bar bar bar" "lore hero prog" "foot foot foot"' },
+    build(c) {
+      const obj = pick(c.rnd, ['Chozo lattice', 'Relic housing', 'Phazon vein', 'Survey drone', 'Glyph stone', 'Seed vault']), pct = .2 + c.rnd() * .75;
+      return [
+        comp('bar', 'chrome', 'chrome', 'bar', 0, `<fui-heading-tape heading="${Math.floor(c.rnd() * 360)}"></fui-heading-tape>`, { edge: 'top' }),
+        forgeSlot(c, 'lock', 'hero', 'hero', .44, { wrap: (h) => `<div class="fx-center">${h}<fui-bracket class="fx-helm"></fui-bracket></div>` }),
+        comp('lore', 'readout', 'lore', 'lore', .1, `<div class="fx-lore"><fui-tag>Scan · logged</fui-tag><h3>${esc(obj)}</h3><p>${esc(pick(c.rnd, ['Material resists standard analysis. Origin predates the station.', 'Energy signature matches archive entry. Pattern repeats on a six-fold axis.', 'Surface carries script in an unknown hand. Cross-reference pending.']))}</p></div>`),
+        comp('prog', 'secondary', 'progress', 'prog', .16, `<div class="fx-col"><fui-range-ring value="${pct.toFixed(2)}" style="--fui-dial-size:16cqw"></fui-range-ring>${readout('Scan', Math.round(pct * 100), '%')}</div>`),
+        comp('foot', 'chrome', 'chrome', 'foot', 0, bar(c, 'Visor · scan', `${code(c, 'OBJ')} · ${obj}`), { edge: 'bottom' }),
+      ];
+    },
+  },
+  cockpit: {
+    name: 'Flight HUD', kind: 'Film', density: .35, folds: [4, 8], theme: 'night', atmos: 'none',
+    weights: { bands: { scale: 4, ticks: 4, brackets: 3, rule: 3, segments: 2, cells: 0, digits: .5, medallions: 0, lattice: 0, beads: 0, sectors: 0 }, cores: { target: 4, readout: 1, iris: 0, star: 0, hex: 0 } },
+    refs: [
+      { t: 'Oblivion (2013): Bubbleship HUD by GMUNK and team', u: 'https://gmunk.com/OBLIVION-GFX', why: 'Clean white hairlines, sparse type, symmetrical gauges either side of a centre reticle.' },
+          ],
+    note: 'Pilot\u2019s HUD: the centre reticle is the hero, two matched gauges either side (speed, altitude), heading along the top.',
+    allow: ['forge', 'readout', 'chrome', 'pitch'],
+    grid: { cols: '1fr 1.6fr 1fr', rows: 'auto 1fr auto', areas: '"bar bar bar" "l hero r" "foot foot foot"' },
+    build(c) {
+      const spd = Math.floor(120 + c.rnd() * 600), alt = Math.floor(800 + c.rnd() * 9000);
+      return [
+        comp('bar', 'chrome', 'chrome', 'bar', 0, `<fui-heading-tape heading="${Math.floor(c.rnd() * 360)}"></fui-heading-tape>`, { edge: 'top' }),
+        forgeSlot(c, 'aim', 'hero', 'hero', .36, { wrap: (h) => `<div class="fx-center">${h}<fui-pitch-scale reveal value="${(c.rnd() * 6).toFixed(1)}" of="8" left="PIT" right="ROL" style="--fui-pitch-width:46cqw"></fui-pitch-scale></div>` }),
+        forgeSlot(c, 'spd', 'secondary', 'l', .16, { density: .5, wrap: (h) => `<div class="fx-col">${h}${readout('Speed', spd, 'kn')}</div>` }),
+        forgeSlot(c, 'alt', 'secondary', 'r', .16, { density: .5, wrap: (h) => `<div class="fx-col">${h}${readout('Altitude', alt, 'ft')}</div>` }),
+        comp('foot', 'chrome', 'chrome', 'foot', 0, `<fui-chevrons count="5"></fui-chevrons>${bar(c, code(c, 'TET'), `Fuel ${Math.floor(40 + c.rnd() * 60)}%`)}<fui-chevrons count="5" dir="left"></fui-chevrons>`, { edge: 'bottom' }),
+      ];
+    },
+  },
+  tactical: {
+    name: 'Tactical table', kind: 'Film + TV', density: .3, folds: [6, 12], theme: 'sodium', atmos: 'dust',
+    weights: { bands: { sectors: 3, nodes: 3, lattice: 2, rule: 4, scale: 2, ticks: 2, cells: 0, digits: 1, beads: 0, strokes: 1 }, cores: { star: 3, target: 1, hex: 1, iris: 0, readout: 0 } },
+    refs: [
+      { t: 'The Expanse (2015\u201322): ship ops and the tactical plot', u: 'https://www.hudsandguis.com/home/2021/theexpanse', why: 'A top-down plot with orbits, contacts and a list of ships.' },
+      { t: 'The Expanse: Razorback approach screens by Rhys Yorke', u: 'https://www.pushing-pixels.org/?p=18324', why: 'One large round plot; everything else is small and quiet.' },
+    ],
+    note: 'Map table from above: a wide, quiet plot is the hero, contacts listed beside it, a sweep for what is moving.',
+    allow: ['forge', 'radar', 'contacts', 'readout', 'chrome'],
+    grid: { cols: '22cqw 1fr 22cqw', rows: 'auto 1fr auto', areas: '"bar bar bar" "ro hero list" "foot foot foot"' },
+    build(c) {
+      const ships = ['Rocinante', 'Tachi', 'Canterbury', 'Agatha King', 'Razorback', 'Donnager', 'Pella', 'Behemoth'];
+      return [
+        comp('bar', 'chrome', 'chrome', 'bar', 0, bar(c, 'Plot · ops', `${code(c, 'SEC')} · T+${n2(Math.floor(c.rnd() * 24))}:${n2(Math.floor(c.rnd() * 60))}`), { edge: 'top' }),
+        forgeSlot(c, 'plot', 'hero', 'hero', .42, { wrap: (h) => `<div class="fx-center">${h}</div>` }),
+        comp('ro', 'secondary', 'radar', 'ro', .15, `<div class="fx-col"><fui-radar blips="${4 + Math.floor(c.rnd() * 10)}" seed="${esc(c.seed)}" style="--fui-radar-size:15cqw"></fui-radar>${readout('Contacts', n2(3 + Math.floor(c.rnd() * 12)))}${readout('Range', (c.rnd() * 9).toFixed(2), 'AU')}</div>`),
+        comp('list', 'readout', 'contacts', 'list', .1, `<ul class="fx-list">${lines(c, ships, 6).map((s, i) => `<li><span>${n2(i + 1)}</span>${esc(s)}<b>${(c.rnd() * 900).toFixed(0)}k</b></li>`).join('')}</ul>`),
+        comp('foot', 'chrome', 'chrome', 'foot', 0, `<fui-ticker items="${attrJSON(['Burn in ' + Math.floor(c.rnd() * 90) + 's', 'Torpedo lock clear', 'Comms window open', 'Ring gate transit queued'])}"></fui-ticker>`, { edge: 'bottom' }),
+      ];
+    },
+  },
+  wrist: {
+    name: 'Wrist device', kind: 'Everyday', density: .55, folds: [4, 12], theme: 'ink', atmos: 'none',
+    weights: { bands: { ticks: 4, scale: 2, strokes: 3, digits: 1, rule: 3, segments: 1, cells: .5, sectors: 1, lattice: 0, beads: 1, medallions: 1 }, cores: { readout: 4, hex: 1, target: 0, star: 0, iris: 0 } },
+    refs: [{ t: 'Smartwatch faces and complications (Apple Watch, Wear OS)', u: 'https://developer.apple.com/design/human-interface-guidelines/complications', why: 'One round face with the time, small rings around it for activity, weather and the next event.' }],
+    note: 'An everyday watch: the face is the hero, three complications sit below it at a quarter size or less, the day\u2019s readouts to the side.',
+    allow: ['forge', 'clock', 'readout', 'chrome'],
+    grid: { cols: '1fr 1.2fr 1fr', rows: 'auto 1fr auto auto', areas: '"bar bar bar" "l hero r" "c1 c2 c3" "foot foot foot"' },
+    build(c) {
+      const cx = (id, label, val, unit) => forgeSlot(c, id, 'readout', id, .07, { density: .3, wrap: (h) => `<div class="fx-col sm">${h}${readout(label, val, unit)}</div>` });
+      return [
+        comp('bar', 'chrome', 'chrome', 'bar', 0, bar(c, 'Today', pick(c.rnd, ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']) + ' ' + n2(1 + Math.floor(c.rnd() * 28))), { edge: 'top' }),
+        forgeSlot(c, 'face', 'hero', 'hero', .32, { wrap: (h) => `<div class="fx-center">${h}</div>` }),
+        comp('l', 'readout', 'clock', 'l', .07, `<div class="fx-col"><fui-clock tz="America/New_York" label="NYC"></fui-clock><fui-clock tz="Asia/Singapore" label="SIN"></fui-clock></div>`),
+        comp('r', 'readout', 'readout', 'r', .07, `<div class="fx-col">${readout('Next', pick(c.rnd, ['Studio crit', 'Lab sync', 'Thesis review', 'Coffee w/ M.']), n2(9 + Math.floor(c.rnd() * 9)) + ':00')}${readout('Weather', Math.floor(-2 + c.rnd() * 14), '°C')}</div>`),
+        cx('c1', 'Move', Math.floor(200 + c.rnd() * 500), 'kcal'), cx('c2', 'Steps', Math.floor(2 + c.rnd() * 12) + 'k'), cx('c3', 'Focus', Math.floor(c.rnd() * 5) + 'h'),
+        comp('foot', 'chrome', 'chrome', 'foot', 0, `<fui-tick-row count="61" major="5"></fui-tick-row>`, { edge: 'bottom' }),
+      ];
+    },
+  },
+  transit: {
+    name: 'Car dashboard', kind: 'Everyday', density: .45, folds: [4, 8, 12], theme: 'night', atmos: 'none',
+    weights: { bands: { strokes: 4, scale: 3, ticks: 4, rule: 3, segments: 2, brackets: 1, cells: 0, digits: 0, sectors: 0, lattice: 0, medallions: 0, beads: 1 }, cores: { readout: 5, hex: 1, target: 0, star: 0, iris: 0 } },
+    refs: [{ t: 'EV instrument clusters (Kia EV6 owner\u2019s manual)', u: 'https://www.kia.com/content/dam/kia2/in/en/content/ev6-manual/topics/chapter5_15.html', why: 'Everyday cousin of the cockpit: one big speed dial, a smaller energy gauge, the route in the middle, gear on the foot.' }],
+    note: 'A driver\u2019s cluster: speed is the hero on the left of centre, energy at half size on the right, the route and next turn between them, the gear on the foot.',
+    allow: ['forge', 'readout', 'route', 'chrome'],
+    grid: { cols: '1.25fr 1fr 1fr', rows: 'auto 1fr auto', areas: '"bar bar bar" "hero route energy" "foot foot foot"' },
+    build(c) {
+      const g = pick(c.rnd, ['P', 'R', 'N', 'D', 'D', 'D']);
+      return [
+        comp('bar', 'chrome', 'chrome', 'bar', 0, bar(c, 'Drive', `${Math.floor(c.rnd() * 30)}°C · ${n2(Math.floor(c.rnd() * 24))}:${n2(Math.floor(c.rnd() * 60))}`), { edge: 'top' }),
+        forgeSlot(c, 'speed', 'hero', 'hero', .32, { wrap: (h) => `<div class="fx-center">${h}${readout('km/h', Math.floor(c.rnd() * 130))}</div>` }),
+        comp('route', 'readout', 'route', 'route', .08, `<div class="fx-route"><fui-tag>Next</fui-tag><h3>${esc(pick(c.rnd, ['Turn right', 'Keep left', 'Exit 14', 'Merge']))}</h3><p>${(c.rnd() * 3).toFixed(1)} km · ${esc(pick(c.rnd, ['Broadway', 'Canal St', 'FDR Dr', 'Atlantic Ave']))}</p><fui-chevrons count="6"></fui-chevrons></div>`),
+        forgeSlot(c, 'energy', 'secondary', 'energy', .15, { density: .4, wrap: (h) => `<div class="fx-col">${h}${readout('Battery', Math.floor(20 + c.rnd() * 80), '%')}${readout('Range', Math.floor(40 + c.rnd() * 300), 'km')}</div>` }),
+        comp('foot', 'chrome', 'chrome', 'foot', 0, `<div class="fx-gear">${['P', 'R', 'N', 'D'].map((x) => `<b ${x === g ? 'class="on"' : ''}>${x}</b>`).join('')}</div><fui-tick-row count="41" major="5"></fui-tick-row>`, { edge: 'bottom' }),
+      ];
+    },
+  },
+};
+
+/** Compose one screen. Options: records (for the archive), base (path prefix to the library root, for images), fold. */
+export function compose(context, seed, o = {}) {
+  const ctx = CONTEXTS[context] || CONTEXTS.archive, rnd = rng(hash(`${context}|${seed}`));
+  const fold = FOLDS.includes(+o.fold) && ctx.folds.includes(+o.fold) ? +o.fold : pick(rnd, ctx.folds);
+  const c = { ctx, seed: String(seed), rnd, fold, records: o.records || [], base: o.base ?? '../' };
+  const slots = ctx.build(c);
+  const cols = ctx.grid.cols.replace(/([\d.]+)fr/g, 'minmax(0,$1fr)'), rows = ctx.grid.rows.replace(/([\d.]+)fr/g, 'minmax(0,$1fr)');
+  const html = `<div class="fx-screen fx-${context}${ctx.crt ? ' fx-crt' : ''}" style="grid-template-columns:${cols};grid-template-rows:${rows};grid-template-areas:${esc(ctx.grid.areas)}">`
+    + slots.map((s) => `<div class="fx-slot fx-${s.role}${s.role === 'hero' ? '' : ' fx-mute'}" data-slot="${s.id}" style="grid-area:${s.area}">${s.html}</div>`).join('') + '</div>';
+  const plan = { context, name: ctx.name, seed: String(seed), fold, theme: ctx.theme, atmos: ctx.atmos, allow: ctx.allow, slots: slots.map(({ html: _h, ...s }) => s) };
+  return { html, plan };
+}

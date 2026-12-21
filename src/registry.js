@@ -22,6 +22,7 @@ import { FuiHalo } from './objects/halo.js';
 import { FuiKarbandi } from './objects/karbandi.js';
 import { FuiEmblem } from './objects/emblem.js';
 import { FuiBladeRing } from './objects/blade-ring.js';
+import { FuiForge } from './objects/forge.js';
 import { FuiRelicReticle } from './instruments/relic-reticle.js';
 import { FuiReticle } from './instruments/reticle.js';
 import { FuiPitchScale } from './instruments/pitch-scale.js';
@@ -44,7 +45,7 @@ import { FuiAtmosphere } from './atmospheres/atmosphere.js';
 export const registry = [
   FuiTickRow, FuiBracket, FuiCrosshair, FuiChevrons, FuiTag, FuiFrame, FuiBadge,
   FuiReticle, FuiRelicReticle, FuiPitchScale, FuiDial, FuiClock, FuiGearedReticle, FuiCyberpunkDial, FuiSignalWheel, FuiRadar, FuiHeadingTape, FuiCompass, FuiLuopan, FuiBearingStack, FuiHelmDial, FuiRangeRing, FuiWingReticle,
-  FuiIris, FuiOrb, FuiAperture, FuiHalo, FuiKarbandi, FuiEmblem, FuiBladeRing,
+  FuiIris, FuiOrb, FuiAperture, FuiHalo, FuiKarbandi, FuiEmblem, FuiBladeRing, FuiForge,
   FuiRecordSheet, FuiCaption, FuiProofTile, FuiTicker, FuiIndexList, FuiAdjustPanel,
   FuiFragmentsLadder, FuiIrisRead, FuiArchiveHero, FuiHybrid,
   FuiAtmosphere,

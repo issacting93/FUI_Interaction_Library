@@ -74,5 +74,24 @@ const need = ['code', 'title', 'org', 'year', 'cat', 'big', 'bigL', 'line'];
 for (const r of recs) { const miss = need.filter((k) => !r[k]); if (miss.length) fail(`record ${r.code}: missing ${miss.join(', ')}`); }
 ok(`${recs.length} records have the fields the blocks read`);
 
+// 5. the generators obey their own rules over many seeds (micro rules need no DOM; macro rules read the plan)
+{
+  const { forgeSpec, reroll } = await import(pathToFileURL(join(root, 'src/gen/forge.js')));
+  const { compose, CONTEXTS } = await import(pathToFileURL(join(root, 'src/gen/compose.js')));
+  const { checkSpec, checkScreen } = await import(pathToFileURL(join(root, 'src/gen/rules.js')));
+  let specs = 0, screens = 0;
+  for (let i = 0; i < 300; i++) {
+    for (const sp of [forgeSpec('T' + i, { density: (i % 11) / 10 }), reroll(forgeSpec('T' + i), 'R' + i, { lock: [0] })]) {
+      specs++; for (const r of checkSpec(sp)) if (!r.pass) fail(`forge ${sp.seed}: ${r.id} ${r.rule} (${r.note})`);
+    }
+  }
+  const recs2 = JSON.parse(readFileSync(join(root, 'records/all.json'), 'utf8'));
+  for (const id of Object.keys(CONTEXTS)) for (let i = 0; i < 40; i++) {
+    const { html, plan } = compose(id, 'S' + i, { records: recs2 }); screens++;
+    for (const r of checkScreen(plan, html)) if (!r.pass) fail(`screen ${id}/S${i}: ${r.id} ${r.rule} (${r.note})`);
+  }
+  ok(`${specs} forged pieces and ${screens} screens pass the guardrails`);
+}
+
 if (failed) { console.error(`\n${failed} check(s) failed`); process.exit(1); }
 console.log('\nall checks passed');
