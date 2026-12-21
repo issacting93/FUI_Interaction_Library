@@ -16,11 +16,11 @@ export const RULES = [
   { id: 'R4', level: 'micro', rule: 'Band budget', text: 'At most ten bands. Density changes the gaps and the count, never the stroke weight.', from: 'halo, dial' },
   { id: 'R5', level: 'micro', rule: 'Clear centre', text: 'The core keeps at least 40 units of 400, so a number, an orb or an iris can sit there.', from: 'halo (centre stays clear for an object), relic-reticle around the orb' },
   // macro: what the six hand-made compositions have in common
-  { id: 'R6', level: 'macro', rule: 'One hero', text: 'Every screen has exactly one hero. It is the largest thing and sits on the screen\u2019s main axis.', from: 'compositions 01, 03, 05' },
-  { id: 'R7', level: 'macro', rule: 'Hierarchy', text: 'Secondary instruments are at most half the hero\u2019s size; readouts at most a quarter.', from: 'compositions 01, 02, 04' },
-  { id: 'R8', level: 'macro', rule: 'One accent per screen', text: 'Only the hero keeps the signal colour. Every other piece is muted to ink.', from: 'compositions (signal used once per screen)' },
-  { id: 'R9', level: 'macro', rule: 'One family', text: 'All generated pieces on a screen share one fold, so they read as one instrument set.', from: 'telemetry wall: same frame for every instrument' },
-  { id: 'R10', level: 'macro', rule: 'Chrome on the edges', text: 'Bars, tickers and tapes sit only on the top or bottom edge; the middle belongs to content.', from: 'every composition: bar on top, tape on the foot' },
+  { id: 'R6', level: 'macro', rule: 'One hero', text: 'Every screen has exactly one hero. It is the largest thing and sits on the screen\u2019s main axis.', from: 'compositions 01, 03, 05: one centred stack (reticle around orb; iris, aperture, pitch scale)' },
+  { id: 'R7', level: 'macro', rule: 'Hierarchy', text: 'Secondary instruments are at most half the hero\u2019s size; readouts at most a quarter.', from: 'compositions 01 (reticle 52% wide, orb 19%) and 05 (reticle 34%, secondaries 16-20%, about 0.6, rounded down to half)' },
+  { id: 'R8', level: 'macro', rule: 'One accent per screen', text: 'Only the hero keeps the signal colour. Every other piece is muted to ink.', from: 'stricter than the compositions on purpose: they use signal in a few small places (signal tag, last chevron, selected index row)' },
+  { id: 'R9', level: 'macro', rule: 'One family', text: 'All generated pieces on a screen share one fold, so they read as one instrument set.', from: 'telemetry wall (four identical frames) and proof wall (one container repeated)' },
+  { id: 'R10', level: 'macro', rule: 'Chrome on the edges', text: 'Bars, tickers and tapes sit only on the top or bottom edge; the middle belongs to content.', from: 'compositions 01, 02, 03: tag and tick-row bar on top, heading tape or chevrons on the foot' },
   { id: 'R11', level: 'macro', rule: 'Fits the context', text: 'A context only uses the slot kinds it allows (an archive inspector has an image and an index; a visor has no list).', from: 'the seven contexts' },
   // visual: the "our style" note in the library memory
   { id: 'R12', level: 'visual', rule: 'Tokens only', text: 'Colour comes from theme tokens (ink, surface, signal, line, dim). No hex colours, no gradients in generated markup.', from: 'tokens.css, blade-ring rewrite ("flat tokens, hairlines, one accent, quiet")' },
