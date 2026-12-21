@@ -495,6 +495,24 @@ Import: `src/objects/emblem.js`
 | `step` | number 0 to 5 | 0 | Which record: turns the ring 60° each step (when engaged). |
 | `spin` | boolean | true | Turn the collar slowly while engaged. |
 
+### `<fui-blade-ring>`
+
+A ring of 36 nib-shaped blades around an empty core, with four cardinal tabs, a lozenge ring and fine outer rings. Four-fold symmetric. One blade is lit in the signal colour and its number is read out in the centre; click a blade or use the arrow keys to move it.
+
+Import: `src/objects/blade-ring.js`
+
+```html
+<fui-blade-ring value="8"></fui-blade-ring>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | number 0 to 35 | 0 | Which blade is lit, 0 to 35. |
+| `count` | number 12 to 48 | 36 | Number of blades (a multiple of four keeps it symmetric). |
+| `label` | string | "BLADE" | Small caption under the number. |
+| `spin` | boolean | true | Turn the outer dashed ring very slowly. |
+| `auto` | boolean | false | Step round the blades on its own. |
+
 ## Blocks
 
 ### `<fui-record-sheet>`
