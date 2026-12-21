@@ -512,6 +512,42 @@ Import: `src/objects/blade-ring.js`
 | `spin` | boolean | true | Turn the digit rings slowly, in opposite directions. |
 | `auto` | boolean | false | Step round the cells on its own. |
 
+### `<fui-nib-dial>`
+
+The 36-blade nib dial at full detail, imported from its source SVG rather than redrawn: every path is kept and only the paint is mapped to the theme. One blade is lit; click a blade or use the arrow keys to move it.
+
+Import: `src/objects/nib-dial.js`
+
+```html
+<fui-nib-dial value="8"></fui-nib-dial>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | number 0 to 35 | 0 | Which blade is lit, 0 to 35, clockwise from the top. |
+| `label` | string | "BLADE" | Caption under the number. |
+| `readout` | boolean | true | Show the number in the core. |
+| `auto` | boolean | false | Step round the blades on its own. |
+
+### `<fui-forge>`
+
+A procedurally generated instrument: a core, concentric bands and outer ornaments drawn from parts of other library components (blade-ring cells, range-ring strokes, luopan plates, karbandi lattices and more), kept to one symmetry. The seed decides everything, so the same seed always gives the same piece. Arrow keys step the lit item.
+
+Import: `src/objects/forge.js`
+
+```html
+<fui-forge seed="ARC-07" fold="8"></fui-forge>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `seed` | string | "FORGE-01" | Any text. The same seed draws the same piece. |
+| `fold` | auto / 4 / 6 / 8 / 12 | "auto" | Symmetry. auto lets the seed choose. |
+| `density` | number 0 to 1 | 0.5 | How tightly the bands pack, 0 sparse to 1 dense. |
+| `value` | number 0 to 95 | 0 | Which item of the accent band is lit. |
+| `spin` | boolean | true | Turn the digit rings, segments and lattices slowly. |
+| `spec` | json | object | A full plan from forgeSpec() or reroll(); when set it is drawn instead of the seed. |
+
 ## Blocks
 
 ### `<fui-record-sheet>`

@@ -93,5 +93,19 @@ ok(`${recs.length} records have the fields the blocks read`);
   ok(`${specs} forged pieces and ${screens} screens pass the guardrails`);
 }
 
+// 6. imported art keeps its geometry and carries no paint of its own
+{
+  const { readdirSync } = await import('node:fs');
+  const files = readdirSync(join(root, 'src/art')).filter((f) => f.endsWith('.js'));
+  for (const f of files) {
+    const a = await import(pathToFileURL(join(root, 'src/art', f)));
+    if (/#[0-9a-f]{6}\b/i.test(a.markup.replace(/url\(#[^)]+\)/g, ''))) fail(`art ${f}: a hard-coded colour survived the import`);
+    if (/url\(#(?!__ID__)/.test(a.markup)) fail(`art ${f}: an id reference is not instance-safe`);
+    if (/gradient/i.test(a.markup)) fail(`art ${f}: a gradient reference survived`);
+    if (!a.viewBox || a.stats.elements < 1) fail(`art ${f}: empty`);
+  }
+  ok(`${files.length} imported art file(s) are token-only`);
+}
+
 if (failed) { console.error(`\n${failed} check(s) failed`); process.exit(1); }
 console.log('\nall checks passed');

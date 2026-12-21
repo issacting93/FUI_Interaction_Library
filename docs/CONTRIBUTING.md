@@ -25,3 +25,24 @@ The route from idea to library:
 - Events bubble and start with `fui-`.
 - No hard-coded facts in components. Project facts live in `records/projects.json`.
 - Do not add a dependency or a build step without a decision.
+
+## Bringing in a drawn SVG: import, do not redraw
+
+Detailed artwork loses its detail when it is redrawn in code. Keep the geometry and change only the paint:
+
+```
+node tools/import-svg.mjs path/to/source.svg my-art --accent=ff7a33
+```
+
+This writes `src/art/my-art.js`. Every path is kept. Light colours become ink (`currentColor`, three weights), dark colours become the surface, the colours you name with `--accent` become the signal colour, linear-gradient shapes become flat plates and their groups become numbered units (`.u[data-i]`) you can light or click, and glows are dropped (they belong to the atmosphere layer). `npm test` fails if a hard-coded colour survives.
+
+A component then wraps the art and adds behaviour on top, without touching the paths:
+
+```js
+import { art } from '../core/art.js';
+import * as ART from '../art/my-art.js';
+this.innerHTML = art(ART);                      // themed <svg>, ids unique per instance
+this.querySelectorAll('.u')[3].classList.add('on');
+```
+
+`fui-nib-dial` is the worked example. Redraw in code only when the piece is parametric (a count, a sweep, a value drives its shape), as in `fui-blade-ring`.

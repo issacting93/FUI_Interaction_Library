@@ -19,7 +19,8 @@
   "scripts": {
     "serve": "python3 -m http.server 8080",
     "test": "node tests/check.mjs",
-    "shots": "sh tools/shots.sh"
+    "shots": "sh tools/shots.sh",
+    "import-svg": "node tools/import-svg.mjs"
   },
   "keywords": ["web-components", "design-system", "fui", "hud", "theming"]
 }
