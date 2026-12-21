@@ -1,4 +1,16 @@
-import { setTheme } from '../src/index.js';
+import { setTheme } from '../src/core/theme.js';
+// only the components the contexts use
+import '../src/marks/tag.js';
+import '../src/marks/tick-row.js';
+import '../src/marks/chevrons.js';
+import '../src/marks/crosshair.js';
+import '../src/marks/bracket.js';
+import '../src/instruments/clock.js';
+import '../src/instruments/pitch-scale.js';
+import '../src/blocks/index-list.js';
+import '../src/blocks/record-sheet.js';
+import '../src/blocks/ticker.js';
+import '../src/atmospheres/atmosphere.js';
 import '../src/instruments/radar.js';
 import '../src/instruments/heading-tape.js';
 import '../src/instruments/range-ring.js';
@@ -28,7 +40,7 @@ function mount(host, id, seed, fold, theme) {
   host.innerHTML = html;
   host.setAttribute('data-fui-theme', theme || plan.theme);
   host.querySelector('fui-atmosphere')?.remove();
-  if (plan.atmos !== 'none') { const a = document.createElement('fui-atmosphere'); a.setAttribute('kind', plan.atmos); host.append(a); }
+  if (plan.atmos !== 'none') { const a = document.createElement('fui-atmosphere'); a.className = 'fx-mute'; a.setAttribute('kind', plan.atmos); host.append(a); }
   return { html, plan };
 }
 function showScreen() {
@@ -41,7 +53,7 @@ function showScreen() {
   $('#ctxRefs').innerHTML = c.refs.map((r) => `<li><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a><span>${esc(r.why)}</span></li>`).join('');
   $('#ctxSlots').innerHTML = plan.slots.map((s) => `<li><b>${esc(s.role)}</b> ${esc(s.kind)}${s.spec ? ` · ${s.spec.fold}-fold, ${s.spec.bands.length} bands` : ''}${s.size ? `<span>${Math.round(s.size * 100)}% wide</span>` : `<span>${esc(s.edge || '')}</span>`}</li>`).join('');
   checks($('#ctxRules'), $('#ctxScore'), checkScreen(plan, html));
-  history.replaceState(null, '', `?ctx=${ctx}&seed=${encodeURIComponent(seed)}${fold ? `&fold=${fold}` : ''}#screens`);
+  try { history.replaceState(null, '', `?ctx=${ctx}&seed=${encodeURIComponent(seed)}${fold ? `&fold=${fold}` : ''}#screens`); } catch { /* sandboxed frames refuse this */ }
   sheet(seed);
 }
 function sheet(seed) {
