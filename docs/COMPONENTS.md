@@ -497,21 +497,20 @@ Import: `src/objects/emblem.js`
 
 ### `<fui-blade-ring>`
 
-A ring of 36 nib-shaped blades around an empty core, with four cardinal tabs, a lozenge ring and fine outer rings. Four-fold symmetric. One blade is lit in the signal colour and its number is read out in the centre; click a blade or use the arrow keys to move it.
+A dense mechanical wheel in concentric bands: a hex core with a number, a ring of medallions, two rings of fine digits, a wheel of cells divided by T-headed spokes, and a beaded rim, with a forked stem at each cardinal point. Four-fold symmetric. One cell is lit; click a cell or use the arrow keys to move it.
 
 Import: `src/objects/blade-ring.js`
 
 ```html
-<fui-blade-ring value="8"></fui-blade-ring>
+<fui-blade-ring value="5"></fui-blade-ring>
 ```
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `value` | number 0 to 35 | 0 | Which blade is lit, 0 to 35. |
-| `count` | number 12 to 48 | 36 | Number of blades (a multiple of four keeps it symmetric). |
-| `label` | string | "BLADE" | Small caption under the number. |
-| `spin` | boolean | true | Turn the outer dashed ring very slowly. |
-| `auto` | boolean | false | Step round the blades on its own. |
+| `value` | number 0 to 47 | 0 | Which cell is lit, 0 based. |
+| `count` | number 12 to 48 | 24 | Number of cells (a multiple of four keeps it symmetric). |
+| `spin` | boolean | true | Turn the digit rings slowly, in opposite directions. |
+| `auto` | boolean | false | Step round the cells on its own. |
 
 ## Blocks
 
