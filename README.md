@@ -94,17 +94,17 @@ Full prop tables: [docs/COMPONENTS.md](docs/COMPONENTS.md).
 
 | Axis | Changes | Values |
 | --- | --- | --- |
-| Theme | Colour, type, stroke | `ink`, `night`, `sodium` |
+| Theme | Colour, type, stroke | `ink`, `night`, `sodium`, `gold` |
 | Atmosphere | Effect layers | rain, dust, grain, scan, sweep |
 | Variant | Structure of one component | `fui-iris` pattern: fibre, wisp, burst, stroma; `fui-orb` texture: glyph, emblem |
 
-A **preset** names a theme and atmospheres together (`noir`, `sodium-rain`, `golden-hour`, `hologram`, `ink`): `applyPreset(el, 'noir')`. See [docs/THEMING.md](docs/THEMING.md).
+A **preset** names a theme and atmospheres together (`noir`, `sodium-rain`, `golden-hour`, `gilt`, `hologram`, `ink`): `applyPreset(el, 'noir')`. See [docs/THEMING.md](docs/THEMING.md).
 
 ## Layout
 
 ```
 src/
-  tokens/       tokens.css, themes/{ink,night,sodium,all}.css, tokens.json
+  tokens/       tokens.css, themes/{ink,night,sodium,gold,all}.css, tokens.json
   core/         seed, theme, loop, quiet, scroll-stage, base (FuiElement)
   marks/ instruments/ objects/ blocks/ scenes/ atmospheres/
   presets.js  registry.js  index.js

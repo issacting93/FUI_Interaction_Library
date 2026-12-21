@@ -6,7 +6,7 @@ import { watchVisible } from '../core/svg.js';
 const CSS = `
 fui-karbandi{display:block;width:var(--fui-karbandi-size,min(80vw,460px));aspect-ratio:1;color:var(--fui-ink);cursor:crosshair}
 fui-karbandi svg{width:100%;height:100%;overflow:visible}
-fui-karbandi .c{stroke:var(--fui-signal);stroke-width:var(--fui-stroke-hair);opacity:.8}
+fui-karbandi .c{stroke:currentColor;stroke-width:var(--fui-stroke-hair);opacity:.75}
 fui-karbandi .o{fill:none;stroke:currentColor;stroke-width:var(--fui-stroke-hair);opacity:.4}
 fui-karbandi .p{fill:var(--fui-signal)}
 fui-karbandi .sh{fill:none;stroke:currentColor;stroke-width:var(--fui-stroke-regular)}

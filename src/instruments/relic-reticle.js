@@ -20,7 +20,7 @@ fui-relic-reticle .rl-ind{animation:fui-rl-pulse 1.15s ease-in-out infinite alte
 @media (prefers-reduced-motion:reduce){fui-relic-reticle .rl-ind{animation:none}fui-relic-reticle .g-rel{transition:none}}
 `;
 export class FuiRelicReticle extends FuiElement {
-  static meta = {
+  static meta = { drawn: 'imported',
     tag: 'fui-relic-reticle', category: 'instrument',
     summary: "Zac's Relic Telemetry Reticle HUD: scrolls, lobes, a notched frame, a gear-ringed reticle and a lens core, with live readouts. Quiet at rest (reticle and core only); scan() or reveal brings up the rest.",
     example: '<fui-relic-reticle code="ARC-01 · PSC" year="2025"></fui-relic-reticle>',

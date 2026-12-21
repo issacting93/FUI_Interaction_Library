@@ -1,0 +1,36 @@
+# Quality bar
+
+Every component is held to the same seven checks. `gallery/review.html` shows them all on one sheet, in any theme, so they can be compared side by side.
+
+1. Reads at 190px and at 600px: no detail collapses, nothing overflows its box.
+2. Has at least three line weights or tones, not one uniform hairline.
+3. One accent at most, used for the thing that is live.
+4. Symmetric where the form implies symmetry.
+5. Holds in every theme with no colour of its own.
+6. Does something: a value, a state or a pointer changes it.
+7. Drawn art is imported, not redrawn. Code draws only what a value reshapes.
+
+## Imported or drawn in code
+
+A component is **imported** when its look is artwork: the source SVG is kept path for path by `tools/import-svg.mjs` and only its paint is mapped to tokens (see CONTRIBUTING). It is **code-drawn** only when a prop changes its geometry, so no fixed drawing could serve.
+
+| Imported (art, `meta.drawn = 'imported'`) | Why |
+|---|---|
+| `fui-reticle`, `fui-relic-reticle` | pasted reticle artwork, layers revealed by state |
+| `fui-wing-reticle` | pasted visor artwork; wings slide, matrix pulses |
+| `fui-emblem` | the mech crest's source paths; layers fold and turn |
+| `fui-nib-dial` | the 36-blade dial; blades are lit and clicked |
+
+| Code-drawn | The value that reshapes it |
+|---|---|
+| `fui-tick-row`, `fui-chevrons`, `fui-frame`, `fui-badge` | count, size, sides, label length |
+| `fui-pitch-scale`, `fui-heading-tape`, `fui-compass`, `fui-luopan`, `fui-bearing-stack` | steps, heading, bearing arithmetic |
+| `fui-dial`, `fui-cyberpunk-dial`, `fui-geared-reticle`, `fui-range-ring`, `fui-signal-wheel`, `fui-radar`, `fui-helm-dial` | count, teeth, rings, value, sweep |
+| `fui-iris`, `fui-orb`, `fui-aperture`, `fui-halo`, `fui-karbandi` | seed, blades, divisions, noise |
+| `fui-blade-ring`, `fui-forge` | cell count, generated bands |
+
+## Audit, 21 December
+
+Fixed: `fui-geared-reticle` and `fui-dial` were one uniform hairline (check 2) and gained a heavy rim, a tone band, dotted inner ring and filled teeth or dividers. `fui-karbandi` drew every chord in the accent (check 3); chords are ink now and only the points keep the accent. `fui-caption` overflowed narrow boxes (check 1). `fui-nib-dial`'s readout now scales with the dial. `fui-wing-reticle` and `fui-emblem` were redraws (check 7) and are now imported.
+
+Open: `fui-blade-ring` overlaps `fui-nib-dial` and `fui-forge`; it stays because its cell count is a prop. `fui-proof-tile` is plain by design. `fui-index-list` and `fui-adjust-panel` need data or a target, so they show empty on the sheet.

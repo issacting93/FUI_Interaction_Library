@@ -29,9 +29,10 @@ export class FuiGearedReticle extends FuiElement {
   update() {
     const T = this.get('teeth'), svg = h('svg', { viewBox: '-200 -200 400 400', 'aria-hidden': 'true' });
     this._rings = [[170, 12, T], [128, 10, Math.max(8, T - 6)], [90, 8, Math.max(8, T - 12)]].map(([R, tooth, n]) => {
-      const g = h('g', {}, svg); h('circle', { r: R, class: 'g' }, g); h('circle', { r: R - tooth, class: 'g', opacity: .5 }, g);
+      const g = h('g', {}, svg); h('circle', { r: R, class: 'g', 'stroke-width': 1.8 }, g); h('circle', { r: R - tooth, class: 'g', opacity: .5 }, g); h('circle', { r: R - tooth / 2, class: 'g', 'stroke-width': tooth * .5, opacity: .1 }, g); h('circle', { r: R - tooth - 7, class: 'g', 'stroke-dasharray': '1 5', opacity: .6 }, g);
+      for (let i = 0; i < n; i += Math.max(1, Math.round(n / 6))) { const [bx, by] = pol(R - tooth / 2, i / n * 360); h('circle', { cx: bx, cy: by, r: tooth * .22, class: 't' }, g); }
       let d = ''; for (let i = 0; i < n; i++) { const a = i / n * 360, w = 180 / n * .5; const [x0, y0] = pol(R, a - w), [x1, y1] = pol(R + tooth, a - w * .6), [x2, y2] = pol(R + tooth, a + w * .6), [x3, y3] = pol(R, a + w); d += `M${x0} ${y0}L${x1} ${y1}L${x2} ${y2}L${x3} ${y3}`; }
-      h('path', { d, class: 'g' }, g); return g;
+      h('path', { d, class: 'g', fill: 'var(--fui-panel)', 'stroke-width': 1.2 }, g); return g;
     });
     const c = h('g', {}, svg); h('path', { d: 'M-60 0H-18M18 0H60M0 -60V-18M0 18V60', class: 'g', 'stroke-width': 1.4 }, c); h('circle', { r: 3, class: 't' }, c);
     h('path', { d: arc(60, -30, 30), class: 'hit' }, c); h('path', { d: arc(60, 150, 210), class: 'hit' }, c);

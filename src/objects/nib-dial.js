@@ -6,17 +6,18 @@ import * as ART from '../art/nib-dial.js';
 
 const BLADES = 36;
 const CSS = `
-fui-nib-dial{display:block;position:relative;width:var(--fui-nib-size,min(90vw,640px));aspect-ratio:1;color:var(--fui-ink);outline:none}
+fui-nib-dial{display:block;position:relative;width:var(--fui-nib-size,min(90vw,640px));aspect-ratio:1;color:var(--fui-ink);outline:none;container-type:inline-size}
 fui-nib-dial:focus-visible{outline:2px solid var(--fui-signal);outline-offset:6px}
 fui-nib-dial .u{cursor:pointer}
 fui-nib-dial .u:hover .pl{fill:var(--fui-line)}
 fui-nib-dial .u.on .pl{fill:var(--fui-signal)}
 fui-nib-dial .ro{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;pointer-events:none}
-fui-nib-dial .ro b{font:900 clamp(22px,calc(var(--fui-nib-size,640px)*.09),64px)/1 var(--fui-font-numeral)}
-fui-nib-dial .ro span{font:400 10px var(--fui-font-mono);letter-spacing:.2em;color:var(--fui-dim);margin-top:6px}
+fui-nib-dial .ro b{font:900 9cqw/1 var(--fui-font-numeral)}
+fui-nib-dial .ro span{font:400 max(1.5cqw,8px) var(--fui-font-mono);letter-spacing:.2em;color:var(--fui-dim);margin-top:1cqw}
+@container (max-width:340px){fui-nib-dial .ro span{display:none}}
 `;
 export class FuiNibDial extends FuiElement {
-  static meta = {
+  static meta = { drawn: 'imported',
     tag: 'fui-nib-dial', category: 'object',
     summary: 'The 36-blade nib dial at full detail, imported from its source SVG rather than redrawn: every path is kept and only the paint is mapped to the theme. One blade is lit; click a blade or use the arrow keys to move it.',
     example: '<fui-nib-dial value="8"></fui-nib-dial>',

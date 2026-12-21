@@ -367,7 +367,7 @@ Import: `src/instruments/range-ring.js`
 
 ### `<fui-wing-reticle>`
 
-A symmetrical winged visor HUD: crescent wings either side of a lens with a quiet dot matrix, a top crown and a bottom stem. The accent crescents and bars use the signal colour; everything else is ink. Close it and the wings slide in and dim.
+A symmetrical winged visor HUD at full detail, imported from its source SVG: crescent wings either side of a lens with a dot matrix, a top crown and a bottom stem. Accents use the signal colour. Close it and the wings slide in and dim.
 
 Import: `src/instruments/wing-reticle.js`
 
@@ -481,7 +481,7 @@ Import: `src/objects/karbandi.js`
 
 ### `<fui-emblem>`
 
-The mech crest: two antenna arms, side wing plates, a six-plate ringed bezel, an accent collar and a dark core. Drawn on a centre line and mirrored, so both sides are identical. Engaged, the arms fold down, the wings fade, the collar turns and the ring steps 60° per record.
+The mech crest at full detail, from its source paths rather than a redraw: mirrored antenna arms, angular wing brackets, a ticked ring, an accent collar and a core. Engaged, the arms fold down, the brackets fade, the collar turns and the ring steps 60° per record.
 
 Import: `src/objects/emblem.js`
 
@@ -491,7 +491,7 @@ Import: `src/objects/emblem.js`
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `engaged` | boolean | false | Fold the arms and wings in, ready to frame a reticle. |
+| `engaged` | boolean | false | Fold the arms and brackets in, ready to frame a reticle. |
 | `step` | number 0 to 5 | 0 | Which record: turns the ring 60° each step (when engaged). |
 | `spin` | boolean | true | Turn the collar slowly while engaged. |
 

@@ -9,7 +9,7 @@ fui-reticle:not([quiet=false]).fui-scan>svg>g>*:not(.core),fui-reticle:not([quie
 @media (prefers-reduced-motion:reduce){fui-reticle>svg>g>*{transition:none!important}}
 `;
 export class FuiReticle extends FuiElement {
-  static meta = {
+  static meta = { drawn: 'imported',
     tag: 'fui-reticle', category: 'instrument',
     summary: 'Circular reticle frame. Quiet at rest: only the ring, arcs and crosshair show until a scan or reveal.',
     example: '<fui-reticle quiet reveal style="--fui-reticle-width:420px"></fui-reticle>',

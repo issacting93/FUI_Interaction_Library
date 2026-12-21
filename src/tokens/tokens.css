@@ -17,6 +17,10 @@
   --fui-sodium-700: #1a130b;
   --fui-amber-400: #ffb347;
   --fui-teal-400: #4fe3d0;
+  --fui-umber-900: #0d0906;
+  --fui-umber-700: #3a2410;
+  --fui-gilt-300: #f4c582;
+  --fui-ember-500: #ff7a33;
 
   /* type roles: a theme can swap the face behind a role */
   --fui-font-display: "Chakra Petch", "Tektur", system-ui, sans-serif;

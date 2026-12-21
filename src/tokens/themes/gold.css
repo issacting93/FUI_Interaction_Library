@@ -1,0 +1,19 @@
+/* Gold: pale gilt lines on near-black umber with an ember signal. Read off the nib dial's source artwork. */
+[data-fui-theme="gold"] {
+  --fui-surface: var(--fui-umber-900);
+  --fui-panel: var(--fui-umber-700);
+  --fui-ink: var(--fui-gilt-300);
+  --fui-dim: rgba(244, 197, 130, .62);
+  --fui-line: rgba(244, 197, 130, .24);
+  --fui-signal: var(--fui-ember-500);
+  --fui-sclera: #2b1b0e;
+  --fui-iris-ground: #060403;
+  --fui-fibre: #ffe6b5;
+  --fui-hair: #ffe6b5;
+  --fui-glass-edge: #000000;
+  --fui-glass-shine: .9;
+  --fui-glass-chroma: .5;
+  --fui-grain-opacity: .12;
+  --fui-grain-blend: screen;
+  --fui-scanline-opacity: .08;
+}
