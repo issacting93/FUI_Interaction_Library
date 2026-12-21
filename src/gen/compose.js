@@ -3,7 +3,7 @@
  *
  *   const { html, plan } = compose('crt', 'NOSTROMO-3', { records, base: '../' });
  *
- * Macro structure lives here: each context names its references, its grid, which slot kinds it
+ * Macro structure lives here (eight contexts): each context names its references, its grid, which slot kinds it
  * allows and what fills each slot. Micro structure comes from the forge (generated instruments)
  * and from existing library components. Every screen obeys the macro rules in rules.js:
  * one hero, a size hierarchy, one accent, one fold, chrome only on the edges.
@@ -20,6 +20,7 @@ const attrJSON = (o) => esc(JSON.stringify(o));
 /* ---------- slot makers: each returns a slot { id, role, kind, area, size, html, ... } ---------- */
 function forgeSlot(c, id, role, area, size, o = {}) {
   const spec = forgeSpec(`${c.seed}:${id}`, { fold: c.fold, density: o.density ?? c.ctx.density, weights: o.weights ?? c.ctx.weights, ornaments: role === 'hero' ? 2 : 0 });
+  if (o.orn) spec.orn = o.orn;
   const html = `<fui-forge spec="${attrJSON(spec)}" value="${Math.floor(c.rnd() * 12)}" style="--fui-forge-size:${(size * 100).toFixed(1)}cqw" ${role === 'hero' ? '' : 'spin="false"'}></fui-forge>`;
   return { id, role, kind: 'forge', area, size, spec, html: o.wrap ? o.wrap(html) : html };
 }
@@ -30,7 +31,17 @@ const code = (c, pre) => `${pre}-${n2(1 + Math.floor(c.rnd() * 98))}`;
 const lines = (c, bank, n) => Array.from({ length: n }, () => pick(c.rnd, bank));
 const bars = (c, n) => `<div class="fx-bars">${Array.from({ length: n }, () => `<i style="--h:${(15 + c.rnd() * 85).toFixed(0)}%"></i>`).join('')}</div>`;
 
-/* ---------- the seven contexts ---------- */
+
+/* screen parts from the telemetry panel on the hud-scifi sheet */
+const box = (label, value, unit = '') => `<div class="fx-box"><span>${esc(label)}</span><b>${esc(value)}</b>${unit ? `<i>${esc(unit)}</i>` : ''}</div>`;
+const bracketRO = (label, value, unit = '') => `<div class="fx-brk"><span>${esc(label)}</span><b>${esc(value)}</b>${unit ? `<i>${esc(unit)}</i>` : ''}</div>`;
+const miniCompass = (deg) => `<svg class="fx-mini" viewBox="-30 -30 60 60" aria-hidden="true"><circle r="26" class="k" stroke-dasharray="1 3"/><circle r="20" class="k"/>${['N', 'E', 'S', 'W'].map((t, i) => `<text class="t" transform="rotate(${i * 90}) translate(0 -14) rotate(${-i * 90})">${t}</text>`).join('')}<path class="kh" transform="rotate(${deg})" d="M0 -9L4 5H-4Z"/></svg>`;
+const windDial = (deg) => `<svg class="fx-mini" viewBox="-30 -30 60 60" aria-hidden="true"><circle r="26" class="k"/><circle r="22" class="k" stroke-dasharray="1 3" opacity=".6"/><path class="kh" transform="rotate(${deg})" d="M0 0V-24"/><circle class="k" r="3" transform="rotate(${deg}) translate(0 -24)"/></svg>`;
+const ringGauge = (pct, label) => { const C = 2 * Math.PI * 20; return `<div class="fx-gauge"><svg class="fx-mini sm" viewBox="-26 -26 52 52" aria-hidden="true"><circle r="20" class="k" opacity=".3"/><circle r="20" class="kh" stroke-dasharray="${(C * pct).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90)"/><text class="t" y="3">${esc(label)}</text></svg></div>`; };
+const isoCube = () => `<svg class="fx-mini cube" viewBox="-50 -56 100 112" aria-hidden="true"><path class="k" d="M0 -50L43 -25V25L0 50L-43 25V-25Z"/><path class="k" opacity=".6" d="M0 0V50M0 0L43 -25M0 0L-43 -25"/><path class="k" opacity=".3" d="M0 -50V0M-43 25L0 0L43 25"/></svg>`;
+const panel = () => `<svg class="fx-panel" viewBox="0 0 1000 562" preserveAspectRatio="none" aria-hidden="true"><path class="k" d="M70 20H360L380 34H620L640 20H930L980 70V470L930 520H640L620 534H380L360 520H70L20 470V70Z"/><path class="k" opacity=".4" d="M80 30H355L375 44H625L645 30H920L970 75V465L920 510H80L30 465V75Z"/><path class="k" opacity=".5" d="M40 120V420M960 120V420"/>${[[70, 60], [930, 60], [70, 480], [930, 480], [250, 120], [750, 120], [250, 440], [750, 440]].map(([x, y]) => `<path class="k" opacity=".7" d="M${x - 5} ${y}H${x + 5}M${x} ${y - 5}V${y + 5}"/>`).join('')}</svg>`;
+
+/* ---------- the contexts ---------- */
 export const CONTEXTS = {
   archive: {
     name: 'Archive inspector', kind: 'Film', density: .4, folds: [4, 8], theme: 'ink', atmos: 'grain',
@@ -167,6 +178,25 @@ export const CONTEXTS = {
         comp('route', 'readout', 'route', 'route', .08, `<div class="fx-route"><fui-tag>Next</fui-tag><h3>${esc(pick(c.rnd, ['Turn right', 'Keep left', 'Exit 14', 'Merge']))}</h3><p>${(c.rnd() * 3).toFixed(1)} km · ${esc(pick(c.rnd, ['Broadway', 'Canal St', 'FDR Dr', 'Atlantic Ave']))}</p><fui-chevrons count="6"></fui-chevrons></div>`),
         forgeSlot(c, 'energy', 'secondary', 'energy', .15, { density: .4, wrap: (h) => `<div class="fx-col">${h}${readout('Battery', Math.floor(20 + c.rnd() * 80), '%')}${readout('Range', Math.floor(40 + c.rnd() * 300), 'km')}</div>` }),
         comp('foot', 'chrome', 'chrome', 'foot', 0, `<div class="fx-gear">${['P', 'R', 'N', 'D'].map((x) => `<b ${x === g ? 'class="on"' : ''}>${x}</b>`).join('')}</div><fui-tick-row count="41" major="5"></fui-tick-row>`, { edge: 'bottom' }),
+      ];
+    },
+  },
+  ground: {
+    name: 'Drone ground station', kind: 'Everyday + game', density: .3, folds: [4, 8], theme: 'night', atmos: 'none',
+    weights: { bands: { rule: 4, segments: 3, brackets: 3, ticks: 2, notches: 2, strokes: 1, cells: 0, digits: .5, sectors: 0, lattice: 0, beads: 0, medallions: 0, scale: 1, nodes: 1, chevrons: 1 }, cores: { target: 2, triarc: 3, hex: 0, star: 0, iris: 0, readout: 0 }, ornaments: { xarms: 3, arms: 1, dots: 1, ticks: 1, stems: 0 } },
+    refs: [{ t: 'Your HUD sheet (hud-scifi.svg): the drone telemetry panel', u: '', why: 'A chamfered console frame, boxed coordinates on top, speed and altitude in brackets either side, link and power gauges along the foot, one reticle in the middle.' }],
+    note: 'Pilot\u2019s ground station for a drone: the camera reticle is the hero inside a chamfered console, destination and timing boxed along the top, speed and altitude bracketed either side, link, fuel and engines on the foot.',
+    allow: ['forge', 'readout', 'gauge', 'chrome', 'frame'],
+    grid: { cols: '17cqw 1fr 17cqw', rows: 'auto 1fr auto', areas: '"top top top" "l hero r" "foot foot foot"' },
+    build(c) {
+      const lat = (c.rnd() * 160 - 80).toFixed(4), lon = (c.rnd() * 340 - 170).toFixed(4), hd = Math.floor(c.rnd() * 360), wd = Math.floor(c.rnd() * 360);
+      return [
+        comp('frame', 'decor', 'frame', '1 / 1 / -1 / -1', 0, panel()),
+        comp('top', 'chrome', 'chrome', 'top', 0, `<div class="fx-row">${box('Lat', lat)}${box('Long', lon)}</div><span class="fx-sp"></span><div class="fx-row">${box('Time to dest', `${n2(Math.floor(c.rnd() * 30))}:${n2(Math.floor(c.rnd() * 60))}.000`, 'min')}${box('Distance', (c.rnd() * 40000).toFixed(2), 'ft')}</div>`, { edge: 'top' }),
+        forgeSlot(c, 'cam', 'hero', 'hero', .36, { orn: ['xarms'], wrap: (h) => `<div class="fx-center">${h}</div>` }),
+        comp('l', 'readout', 'readout', 'l', .08, `<div class="fx-col"><div class="fx-pair">${miniCompass(hd)}<span>Heading ${n3(hd)}</span></div>${bracketRO('Ground speed', Math.floor(c.rnd() * 140), 'mph')}</div>`),
+        comp('r', 'readout', 'readout', 'r', .08, `<div class="fx-col"><div class="fx-pair">${windDial(wd)}<span>Wind ${Math.floor(c.rnd() * 40)} mph</span></div><div class="fx-row">${bracketRO('Altitude', Math.floor(200 + c.rnd() * 3000), 'ft')}${bracketRO('AGL', Math.floor(c.rnd() * 600), 'ft')}</div>${isoCube()}</div>`),
+        comp('foot', 'chrome', 'gauge', 'foot', 0, `<div class="fx-row">${box('Ping', Math.floor(8 + c.rnd() * 60), 'ms')}${box('Down', (c.rnd() * 300).toFixed(2), 'Mbps')}${box('Up', (c.rnd() * 40).toFixed(2), 'Mbps')}</div>${ringGauge(.2 + c.rnd() * .8, Math.floor(20 + c.rnd() * 80) + '%')}${bracketRO('Engine 01', Math.floor(6000 + c.rnd() * 1500))}${box('Motor rpm', Math.floor(6500 + c.rnd() * 1500))}${bracketRO('Engine 02', Math.floor(6000 + c.rnd() * 1500))}${ringGauge(.5 + c.rnd() * .5, '48V')}`, { edge: 'bottom' }),
       ];
     },
   },

@@ -18,12 +18,12 @@ const pickW = (rnd, w) => { const ks = Object.keys(w).filter((k) => w[k] > 0); l
 
 /** Default weights: how often each part is chosen. Contexts pass their own. */
 export const WEIGHTS = {
-  bands: { rule: 3, ticks: 3, strokes: 2, beads: 1.5, cells: 1.2, digits: 1.5, medallions: 1, segments: 2, sectors: 1, scale: 1.2, nodes: 1, chevrons: .8, brackets: 1.2, lattice: .8 },
-  cores: { hex: 1, star: 1, iris: 1, target: 1, readout: 1 },
-  ornaments: { stems: 1, arms: 1, dots: 1, ticks: 1 },
+  bands: { rule: 3, ticks: 3, strokes: 2, beads: 1.5, cells: 1.2, digits: 1.5, medallions: 1, segments: 2, sectors: 1, scale: 1.2, nodes: 1, chevrons: .8, brackets: 1.2, lattice: .8, notches: 1 },
+  cores: { hex: 1, star: 1, iris: 1, target: 1, readout: 1, triarc: 1 },
+  ornaments: { stems: 1, arms: 1, dots: 1, ticks: 1, xarms: 1 },
 };
 /** Parts that may appear at most this many times in one piece. */
-const CAP = { cells: 1, sectors: 1, lattice: 1, medallions: 1, digits: 2, scale: 1, nodes: 1, beads: 1, chevrons: 1 };
+const CAP = { notches: 1, cells: 1, sectors: 1, lattice: 1, medallions: 1, digits: 2, scale: 1, nodes: 1, beads: 1, chevrons: 1 };
 /** Parts that read well as the outermost band. */
 const RIMS = ['beads', 'ticks', 'strokes', 'scale', 'segments', 'brackets'];
 

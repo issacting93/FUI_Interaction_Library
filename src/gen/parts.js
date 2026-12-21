@@ -183,6 +183,18 @@ const bands = {
       return { svg: s, items: 0 };
     },
   },
+  notches: {
+    label: 'Notch bars', from: 'hud-scifi sheet (X-arm reticle)', h: [10, 20],
+    draw({ r0, r1, fold, rnd }) {
+      const r = (r0 + r1) / 2, w = (r1 - r0) * .55, gap = w * .55, off = rnd() < .5 ? 180 / fold : 0, pair = rnd() < .7;
+      let s = `<circle class="k" r="${f(r)}" opacity=".35" stroke-dasharray="1 5"/>`;
+      for (let i = 0; i < fold; i++) {
+        const a = i * 360 / fold + off;
+        s += `<g transform="rotate(${f(a)}) translate(0 ${f(-r)})">${pair ? `<rect class="kf" x="${f(-gap / 2 - w * .5)}" y="${f(-(r1 - r0) / 2)}" width="${f(w * .5)}" height="${f(r1 - r0)}"/><rect class="kf" x="${f(gap / 2)}" y="${f(-(r1 - r0) / 2)}" width="${f(w * .5)}" height="${f(r1 - r0)}"/>` : `<rect class="kf" x="${f(-w / 2)}" y="${f(-(r1 - r0) / 2)}" width="${f(w)}" height="${f(r1 - r0)}"/>`}</g>`;
+      }
+      return { svg: s, items: 0 };
+    },
+  },
   lattice: {
     label: 'Lattice band', from: 'karbandi', h: [26, 60],
     draw({ r0, r1, fold, rnd }) {
@@ -231,6 +243,15 @@ const cores = {
       return `<circle class="k" r="${f(r)}"/><circle class="k" r="${f(r * .55)}" stroke-dasharray="2 4"/><path class="kh" d="M0 ${f(-r)}V${f(-g)}M0 ${f(g)}V${f(r)}M${f(-r)} 0H${f(-g)}M${f(g)} 0H${f(r)}"/><circle class="${accent ? 'af' : 'kf'}" r="${f(Math.max(2.5, g * .3))}"/>`;
     },
   },
+  triarc: {
+    label: 'Tri-arc core', from: 'hud-scifi sheet (X-arm and gold reticles)',
+    draw({ r, fold, rnd, accent }) {
+      const n = fold % 3 === 0 ? 3 : 4, R = r * .62, w = r * .2, gap = 360 / n * lerp(.16, .3, rnd());
+      let s = `<circle class="k" r="${f(r)}"/><circle class="k" r="${f(r * .86)}" stroke-dasharray="1 4" opacity=".6"/>`;
+      for (let i = 0; i < n; i++) { const a0 = i * 360 / n + gap / 2, a1 = (i + 1) * 360 / n - gap / 2; s += `<path class="kh" stroke-width="${f(w)}" stroke-linecap="butt" d="${arcD(R, a0, a1)}"/>`; }
+      return s + `<circle class="${accent ? 'af' : 'kf'}" r="${f(r * .17)}"/>`;
+    },
+  },
   readout: {
     label: 'Readout', from: 'dial',
     draw({ r, lit, n2, fold }) {
@@ -252,6 +273,12 @@ const ornaments = {
     label: 'Crosshair arms', from: 'crosshair',
     draw({ R }) {
       return [0, 90, 180, 270].map((a) => `<g transform="rotate(${a})"><path class="k" d="M0 ${-R - 8}V${-R - 70}"/><path class="kh" d="M-8 ${-R - 70}H8"/></g>`).join('');
+    },
+  },
+  xarms: {
+    label: 'X arms', from: 'hud-scifi sheet (X-arm reticle)',
+    draw({ R }) {
+      return [45, 135, 225, 315].map((a) => `<g transform="rotate(${a})"><path class="kh" d="M0 ${-R + 30}V${-R - 80}"/><path class="k" d="M-6 ${-R - 80}L0 ${-R - 92}L6 ${-R - 80}" fill="none"/><path class="k" opacity=".5" d="M-14 ${-R - 20}H14"/></g>`).join('') + `<path class="k" opacity=".5" d="M${-R - 60} 0H${-R - 18}M${R + 18} 0H${R + 60}"/>`;
     },
   },
   dots: {

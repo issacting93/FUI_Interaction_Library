@@ -9,7 +9,7 @@ input[type=range]{accent-color:var(--fui-ink)}
 .dim{color:var(--fui-dim)}
 .fx-k{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--fui-dim);margin:16px 0 6px;display:flex;gap:8px}
 .fx-k:first-child{margin-top:0}
-.fx-tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:10px}
+.fx-tabs{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:10px}
 .fx-tabs button{text-align:left;padding:8px 10px;font-size:11px;letter-spacing:.06em;text-transform:none;display:flex;flex-direction:column;gap:2px}
 .fx-tabs button small{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--fui-dim)}
 .fx-tabs button[aria-selected=true]{border-color:var(--fui-ink);box-shadow:inset 0 -2px 0 var(--fui-signal)}
@@ -104,3 +104,32 @@ fui-forge{transition:none}
 .fx-gear{display:flex;gap:1.2cqw;font:600 max(10px,1.6cqw) var(--fui-font-display)}
 .fx-gear b{color:var(--fui-dim)}.fx-gear b.on{color:var(--fui-ink);border-bottom:2px solid currentColor}
 .fx-cockpit fui-pitch-scale{opacity:.5}
+
+/* drone ground station (from the HUD sheet's telemetry panel) */
+.fx-slot.fx-decor{pointer-events:none;z-index:0;overflow:visible}
+.fx-panel{position:absolute;inset:-.6cqw -1cqw;width:calc(100% + 2cqw);height:calc(100% + 1.2cqw)}
+.fx-panel .k,.fx-mini .k{fill:none;stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke}
+.fx-mini .kh{fill:none;stroke:currentColor;stroke-width:2;vector-effect:non-scaling-stroke}
+.fx-mini path.kh[d$="Z"]{fill:currentColor}
+.fx-mini .t{fill:currentColor;font:400 7px var(--fui-font-mono);text-anchor:middle;dominant-baseline:middle}
+.fx-mini{width:5cqw;height:5cqw;flex:none}.fx-mini.sm{width:3.6cqw;height:3.6cqw}.fx-mini.cube{width:8cqw;height:9cqw;align-self:center;opacity:.7}
+.fx-ground .fx-chrome{padding:0 3cqw;gap:1cqw;color:var(--fui-ink)}
+.fx-ground .fx-sp{flex:1}
+.fx-row{display:flex;gap:.8cqw;align-items:center}
+.fx-pair{display:flex;gap:.8cqw;align-items:center;color:var(--fui-dim)}
+.fx-box{display:grid;grid-template-columns:auto auto;gap:0 .5cqw;align-items:baseline}
+.fx-box span{grid-column:1/-1;color:var(--fui-dim);font-size:max(6px,.7cqw)}
+.fx-box b{border:1px solid var(--fui-line);padding:.2cqw .5cqw;font-weight:500;font-size:max(8px,1.1cqw);letter-spacing:.04em}
+.fx-box i{font-style:normal;color:var(--fui-dim);font-size:max(6px,.7cqw)}
+.fx-brk{position:relative;display:grid;justify-items:center;padding:.3cqw .9cqw}
+.fx-brk::before,.fx-brk::after{content:"";position:absolute;top:0;bottom:0;width:.5cqw;border:1px solid currentColor}
+.fx-brk::before{left:0;border-right:0}.fx-brk::after{right:0;border-left:0}
+.fx-brk span,.fx-brk i{color:var(--fui-dim);font-size:max(6px,.7cqw);font-style:normal}
+.fx-brk b{font:600 max(10px,1.8cqw)/1.1 var(--fui-font-display)}
+.fx-ground .fx-hero,.fx-ground .fx-readout,.fx-ground .fx-chrome{z-index:1}
+.fx-ground .fx-col{padding:0 1.4cqw}
+.fx-screen.fx-ground{padding:2.2cqw 3cqw 3cqw}
+.fx-ground .fx-chrome{padding:0 1cqw}
+.fx-ground .fx-slot[data-slot=r] .fx-row{gap:.4cqw}
+.fx-ground .fx-slot[data-slot=r] .fx-brk{padding:.3cqw .6cqw}
+.fx-mini.sm .t{font-size:11px;font-weight:500}

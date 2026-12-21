@@ -11,8 +11,8 @@ Framework-free web components for futuristic UI: marks, instruments, objects, bl
 
 `gallery/forge.html` generates new designs from the parts already here, in three layers:
 
-- **Contexts** (`src/gen/compose.js`): macro structure. Seven situations, each with references, a grid and the slot kinds it allows: Archive inspector (Blade Runner's Esper), CRT scan dashboard (Alien, Alien: Isolation), Scan visor (Metroid Prime), Flight HUD (Oblivion), Tactical table (The Expanse), Wrist device and Car dashboard (everyday). `compose('crt', 'NOS-04')` returns a screen and its plan.
-- **Forge** (`src/gen/forge.js`, `src/gen/parts.js`, `<fui-forge>`): micro structure. New radial instruments from 14 bands, 5 cores and 4 ornaments lifted from existing components (blade-ring, range-ring, luopan, karbandi, aperture, dial and others). `forgeSpec(seed)`, `reroll(spec, seed, { lock })`, `forgeSVG(spec)`.
+- **Contexts** (`src/gen/compose.js`): macro structure. Eight situations, each with references, a grid and the slot kinds it allows: Archive inspector (Blade Runner's Esper), CRT scan dashboard (Alien, Alien: Isolation), Scan visor (Metroid Prime), Flight HUD (Oblivion), Tactical table (The Expanse), Wrist device and Car dashboard (everyday), and Drone ground station (from a HUD sheet Zac sent). `compose('crt', 'NOS-04')` returns a screen and its plan.
+- **Forge** (`src/gen/forge.js`, `src/gen/parts.js`, `<fui-forge>`): micro structure. New radial instruments from 15 bands, 6 cores and 5 ornaments lifted from existing components (blade-ring, range-ring, luopan, karbandi, aperture, dial and others). `forgeSpec(seed)`, `reroll(spec, seed, { lock })`, `forgeSVG(spec)`.
 - **Rules** (`src/gen/rules.js`): 13 guardrails read off today's components and compositions (one fold, one accent, busy then quiet, one hero, size hierarchy, chrome on the edges, tokens only). `checkSpec` and `checkScreen` confirm every result; `npm test` runs them over many seeds.
 
 The same seed always gives the same design.

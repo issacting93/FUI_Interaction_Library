@@ -50,7 +50,7 @@ function showScreen() {
   const { html, plan } = mount($('#screenHost'), ctx, seed, fold, $('#sTheme').value);
   document.querySelectorAll('#ctxTabs button').forEach((b) => b.setAttribute('aria-selected', b.dataset.ctx === ctx));
   $('#ctxName').textContent = c.name; $('#ctxNote').textContent = c.note;
-  $('#ctxRefs').innerHTML = c.refs.map((r) => `<li><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a><span>${esc(r.why)}</span></li>`).join('');
+  $('#ctxRefs').innerHTML = c.refs.map((r) => `<li>${r.u ? `<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a>` : `<b>${esc(r.t)}</b>`}<span>${esc(r.why)}</span></li>`).join('');
   $('#ctxSlots').innerHTML = plan.slots.map((s) => `<li><b>${esc(s.role)}</b> ${esc(s.kind)}${s.spec ? ` · ${s.spec.fold}-fold, ${s.spec.bands.length} bands` : ''}${s.size ? `<span>${Math.round(s.size * 100)}% wide</span>` : `<span>${esc(s.edge || '')}</span>`}</li>`).join('');
   checks($('#ctxRules'), $('#ctxScore'), checkScreen(plan, html));
   try { history.replaceState(null, '', `?ctx=${ctx}&seed=${encodeURIComponent(seed)}${fold ? `&fold=${fold}` : ''}#screens`); } catch { /* sandboxed frames refuse this */ }
