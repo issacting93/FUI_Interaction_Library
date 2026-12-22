@@ -35,7 +35,7 @@ function show(tag, keep) {
     if (atmos !== 'none' && tag !== 'fui-atmosphere') { stage.style.position = 'relative'; const a = document.createElement('fui-atmosphere'); a.setAttribute('kind', atmos); stage.append(a); }
     if (preset) applyPreset(stage, preset);
     const ap = document.createElement('fui-adjust-panel'); ap.setAttribute('open', ''); $('panel').append(ap); ap.target = el;
-    const snip = () => { const c = el.cloneNode(false); c.removeAttribute('id'); c.removeAttribute('class'); $('snippet').textContent = c.outerHTML.replace(/=""/g, ''); };
+    const snip = () => { const c = el.cloneNode(false); for (const n of c.getAttributeNames()) if (!m.props[n] && n !== 'style') c.removeAttribute(n); $('snippet').textContent = c.outerHTML.replace(/=""/g, ''); };
     snip(); ap.addEventListener('fui-adjust', snip);
   }
   const file = { mark: 'marks', instrument: 'instruments', object: 'objects', block: 'blocks', scene: 'scenes', atmosphere: 'atmospheres' }[m.category];
