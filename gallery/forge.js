@@ -19,6 +19,7 @@ import '../src/objects/forge.js';
 import { forgeSpec, reroll, describe, forgeSVG } from '../src/gen/forge.js';
 import { compose, CONTEXTS } from '../src/gen/compose.js';
 import { RULES, checkSpec, checkScreen } from '../src/gen/rules.js';
+import { save } from './save.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -101,10 +102,10 @@ $('#fDen').addEventListener('change', () => newPiece($('#fSeed').value));
 $('#fDet').addEventListener('change', () => newPiece($('#fSeed').value));
 $('#fVars').addEventListener('click', (e) => { const b = e.target.closest('button[data-seed]'); if (b) { newPiece(b.dataset.seed); $('#forge').scrollIntoView({ behavior: 'smooth' }); } });
 $('#fTag').addEventListener('click', () => navigator.clipboard?.writeText(`<fui-forge spec='${JSON.stringify(spec)}'></fui-forge>`));
-$('#fSvg').addEventListener('click', () => {
-  const cs = getComputedStyle(piece), a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([forgeSVG(spec, { ink: cs.getPropertyValue('--fui-ink').trim(), signal: cs.getPropertyValue('--fui-signal').trim(), surface: cs.getPropertyValue('--fui-surface').trim(), signal2: cs.getPropertyValue('--fui-signal-2').trim(), signal3: cs.getPropertyValue('--fui-signal-3').trim() })], { type: 'image/svg+xml' }));
-  a.download = `forge-${spec.seed}.svg`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+$('#fSvg').addEventListener('click', async (e) => {
+  const cs = getComputedStyle(piece), btn = e.currentTarget, c = (n) => cs.getPropertyValue(`--fui-${n}`).trim();
+  const r = await save(`forge-${spec.seed}.svg`, forgeSVG(spec, { ink: c('ink'), signal: c('signal'), surface: c('surface'), signal2: c('signal-2'), signal3: c('signal-3') }), 'image/svg+xml');
+  btn.textContent = r === 'saved' ? 'Saved' : r; setTimeout(() => (btn.textContent = 'Download SVG'), 2000);
 });
 newPiece('FORGE-01');
 
