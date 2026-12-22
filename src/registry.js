@@ -29,6 +29,8 @@ import { FuiBladeRing } from './objects/blade-ring.js';
 import { FuiNibDial } from './objects/nib-dial.js';
 import { FuiForge } from './objects/forge.js';
 import { FuiGimbal } from './objects/gimbal.js';
+import { FuiEmblemFrame } from './objects/emblem-frame.js';
+import { FuiArchiveSettings } from './blocks/archive-settings.js';
 import { FuiBlueprint } from './objects/blueprint.js';
 import { FuiRelicReticle } from './instruments/relic-reticle.js';
 import { FuiReticle } from './instruments/reticle.js';
@@ -46,16 +48,16 @@ import { FuiAdjustPanel } from './blocks/adjust-panel.js';
 import { FuiFragmentsLadder } from './scenes/fragments-ladder.js';
 import { FuiIrisRead } from './scenes/iris-read.js';
 import { FuiArchiveHero } from './scenes/archive-hero.js';
-import { FuiGimbalArchive } from './scenes/gimbal-archive.js';
+import { FuiMemoryArchive } from './scenes/memory-archive.js';
 import { FuiHybrid } from './scenes/hybrid.js';
 import { FuiAtmosphere } from './atmospheres/atmosphere.js';
 
 export const registry = [
   FuiTickRow, FuiBracket, FuiCrosshair, FuiChevrons, FuiTag, FuiFrame, FuiBadge, FuiBezel,
   FuiReticle, FuiRelicReticle, FuiPitchScale, FuiDial, FuiClock, FuiGearedReticle, FuiCyberpunkDial, FuiSignalWheel, FuiRadar, FuiHeadingTape, FuiCompass, FuiLuopan, FuiBearingStack, FuiHelmDial, FuiRangeRing, FuiWingReticle, FuiKnob, FuiToggle, FuiKey,
-  FuiIris, FuiOrb, FuiAperture, FuiHalo, FuiKarbandi, FuiEmblem, FuiBladeRing, FuiNibDial, FuiForge, FuiGimbal, FuiBlueprint,
-  FuiRecordSheet, FuiCaption, FuiProofTile, FuiTicker, FuiIndexList, FuiAdjustPanel,
-  FuiFragmentsLadder, FuiIrisRead, FuiArchiveHero, FuiGimbalArchive, FuiHybrid,
+  FuiIris, FuiOrb, FuiAperture, FuiHalo, FuiKarbandi, FuiEmblem, FuiBladeRing, FuiNibDial, FuiForge, FuiGimbal, FuiBlueprint, FuiEmblemFrame,
+  FuiRecordSheet, FuiCaption, FuiProofTile, FuiTicker, FuiIndexList, FuiAdjustPanel, FuiArchiveSettings,
+  FuiFragmentsLadder, FuiIrisRead, FuiArchiveHero, FuiMemoryArchive, FuiHybrid,
   FuiAtmosphere,
 ];
 export const categories = ['mark', 'instrument', 'object', 'block', 'scene', 'atmosphere'];

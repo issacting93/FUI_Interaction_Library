@@ -2,8 +2,8 @@
 
 Framework-free web components for futuristic UI: marks, instruments, objects, blocks, scenes and atmospheres, themed with CSS variables. Built from the portfolio artifacts (HUD Forge kit, Memory orb, Memory Archive, Fragments ladder, Iris), so every piece here has been used in a real page.
 
-- 50 components, plain ES modules, no build step, no dependencies.
-- Five themes (Ink, Night ink, Sodium, Gold, Blueprint). A theme is one attribute.
+- 52 components, plain ES modules, no build step, no dependencies.
+- Six themes (Ink, Night ink, Sodium, Gold, Blueprint, Red). A theme is one attribute.
 - Use one small piece or a whole scene with the same three lines.
 - Every component describes itself (`meta`), so the gallery and the adjust panel build their controls automatically.
 
@@ -33,7 +33,6 @@ npm test             # static checks: themes, tokens, component meta, records
 ```html
 <fui-gimbal intro open><fui-orb seed="REL"></fui-orb></fui-gimbal>
 <fui-gimbal wire open data-fui-theme="blueprint"><img src="relic.jpg" alt=""></fui-gimbal>
-<fui-gimbal-archive src="records/heroes.json" intro></fui-gimbal-archive>
 ```
 
 | File | Job |
@@ -41,10 +40,38 @@ npm test             # static checks: themes, tokens, component meta, records
 | `src/objects/gimbal-motion.js` | The choreography as pure maths: three numbers in, one matrix per moving part out. Tested without a browser. |
 | `src/objects/gimbal-engine.js` | Draws a model in a given pose. Knows nothing about time or props. |
 | `src/objects/gimbal.js` | The element: props, dragging, loading, events. |
-| `src/scenes/gimbal-archive.js` | The Memory Archive built on it. |
 | `tools/bake-model.py` | Turns CAD parts (STL) into the model file. |
 
-`demos/gimbal.html` scrubs the opening frame by frame, `demos/gimbal-archive.html` is the full scene, and `demos/blueprints.html` has the iris core and gripper drawings with the metal knob, toggle, key and bezel.
+`demos/gimbal.html` scrubs the opening frame by frame, and `demos/blueprints.html` has the iris core and gripper drawings with the metal knob, toggle, key and bezel.
+
+## The Memory Archive
+
+`<fui-memory-archive>` is one page with parts you swap. Pick one of each slot, switch layers on or off, or name a preset.
+
+```html
+<fui-memory-archive src="records/all.json" filter="tier:hero" preset="six"></fui-memory-archive>
+<fui-memory-archive src="records/all.json" filter="tier:hero" frame="wreath" nav="dial" look="ink" hardware="off"></fui-memory-archive>
+```
+
+| Slot | Choices |
+| --- | --- |
+| `orb` | `glass` (the project's picture or clip), `glyph`, `emblem` |
+| `frame` | `gimbal`, `relic`, `reticle`, `halo`, `wreath`, `crown`, `housing`, `none` |
+| `nav` | `ring`, `orbs` (each record is an orb that docks in the core), `ladder` (scroll), `dial` (years) |
+| `look` | `white`, `ink`, `red` |
+
+Layers are `on` or `off`: `hardware`, `readouts`, `background`, `intro`, `list`, `fragments`. Presets: `gimbal`, `six`, `relic`, `halo`, `reticle`, `ladder`, `hybrid`, `wreath`, `crown`, `housing`, `bare`.
+
+`settings` shows the switchboard and `link` keeps the choices in the page address. Leave both off for visitors. `demos/memory-archive.html` has them on.
+
+| File | Job |
+| --- | --- |
+| `src/archive/options.js` | Every choice and preset, as data. The panel, the link and the tests read it. |
+| `src/archive/state.js` | The shared state: current record, ring turns, what is being read. |
+| `src/archive/frames.js`, `navs.js`, `layers.js` | One entry per part. Each loads its own code when it is switched on, and talks only to the state. |
+| `src/scenes/memory-archive.js` | Puts the parts together and lays them out. |
+
+To add a frame: name it in `options.js`, add its entry to `frames.js`, and run `npm test`.
 
 ## Use it
 
@@ -103,9 +130,9 @@ Each layer imports only from layers below it.
 | Core | Behaviour with no visuals | seed, shared animation loop, scroll stage, quiet states, theme helpers |
 | Marks | Static SVG shapes | `fui-tick-row`, `fui-bracket`, `fui-crosshair`, `fui-chevrons`, `fui-tag`, `fui-bezel` |
 | Instruments | Marks arranged to show a value | `fui-reticle`, `fui-pitch-scale`, `fui-dial`, `fui-clock`, `fui-knob`, `fui-toggle`, `fui-key` |
-| Objects | Rendered hero elements (canvas, WebGL) | `fui-iris`, `fui-orb`, `fui-gimbal`, `fui-blueprint` |
+| Objects | Rendered hero elements (canvas, WebGL) | `fui-iris`, `fui-orb`, `fui-gimbal`, `fui-blueprint`, `fui-emblem-frame` |
 | Blocks | Content layout | `fui-record-sheet`, `fui-caption`, `fui-proof-tile`, `fui-ticker`, `fui-index-list`, `fui-adjust-panel` |
-| Scenes | Complete compositions fed by records | `fui-iris-read`, `fui-fragments-ladder`, `fui-archive-hero`, `fui-gimbal-archive` |
+| Scenes | Complete compositions fed by records | `fui-iris-read`, `fui-fragments-ladder`, `fui-archive-hero`, `fui-memory-archive` |
 | Atmospheres | Effect layers over a scene | `fui-atmosphere` kinds: rain, dust, grain, scan, sweep |
 
 Full prop tables: [docs/COMPONENTS.md](docs/COMPONENTS.md).
@@ -114,7 +141,7 @@ Full prop tables: [docs/COMPONENTS.md](docs/COMPONENTS.md).
 
 | Axis | Changes | Values |
 | --- | --- | --- |
-| Theme | Colour, type, stroke | `ink`, `night`, `sodium`, `gold`, `blueprint` |
+| Theme | Colour, type, stroke | `ink`, `night`, `sodium`, `gold`, `blueprint`, `red` |
 | Atmosphere | Effect layers | rain, dust, grain, scan, sweep |
 | Variant | Structure of one component | `fui-iris` pattern: fibre, wisp, burst, stroma; `fui-orb` texture: glyph, emblem |
 
@@ -124,7 +151,7 @@ A **preset** names a theme and atmospheres together (`noir`, `sodium-rain`, `gol
 
 ```
 src/
-  tokens/       tokens.css, themes/{ink,night,sodium,gold,blueprint,all}.css, tokens.json
+  tokens/       tokens.css, themes/{ink,night,sodium,gold,blueprint,red,all}.css, tokens.json
   core/         seed, theme, loop, quiet, scroll-stage, base (FuiElement)
   marks/ instruments/ objects/ blocks/ scenes/ atmospheres/
   presets.js  registry.js  index.js

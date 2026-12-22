@@ -20,10 +20,10 @@ fui-atmosphere[kind=ink]{mix-blend-mode:multiply;background:radial-gradient(elli
 export class FuiAtmosphere extends FuiElement {
   static meta = {
     tag: 'fui-atmosphere', category: 'atmosphere',
-    summary: 'An effect layer over a scene: rain, dust, grain, scanlines or a sweep, or the ink wash (a vignette and inverted scan that multiply into the paper, with data-fui-ink to print photographs as greyscale ink). It reads the theme for colour and defines none of its own.',
+    summary: 'An effect layer over a scene: rain, dust, grain, scanlines, a sweep, slow contour lines, or the ink wash (a vignette and inverted scan that multiply into the paper, with data-fui-ink to print photographs as greyscale ink). It reads the theme for colour and defines none of its own.',
     example: '<div style="position:relative;height:260px;background:var(--fui-surface)"><fui-atmosphere kind="rain"></fui-atmosphere></div>',
     props: {
-      kind: { type: 'enum', options: ['rain', 'dust', 'grain', 'scan', 'sweep', 'ink'], default: 'grain', summary: 'Which effect.' },
+      kind: { type: 'enum', options: ['rain', 'dust', 'grain', 'scan', 'sweep', 'ink', 'contours'], default: 'grain', summary: 'Which effect.' },
       intensity: { type: 'number', min: .2, max: 2, step: .05, default: 1, summary: 'How strong.' },
     },
   };
@@ -31,10 +31,27 @@ export class FuiAtmosphere extends FuiElement {
   unmount() { this._off?.(); this._ro?.disconnect(); }
   propChanged(n) { if (!this.isConnected) return; if (n === 'kind') this._build(); this.style.setProperty('--fui-atmos-intensity', this.get('intensity')); }
   themeChanged() { this._c = null; }
+  /** Drifting contour lines and a turning ring of binary, drawn at about ten frames a second. */
+  _contours() {
+    const cv = document.createElement('canvas'); this.append(cv); const x = cv.getContext('2d'), r = rng(7), waves = Array.from({ length: 5 }, (_, i) => [i + 2, r() * 6.28, .5 + r()]), bits = Array.from({ length: 96 }, () => (r() > .5 ? '1' : '0')); let last = -1e9;
+    const draw = (ms) => {
+      if (ms - last < 95 && ms) return; last = ms; const d = Math.min(1.5, devicePixelRatio || 1), W = this.clientWidth, H = this.clientHeight, t = ms * .00006, I = this.get('intensity'); if (!W) return;
+      if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
+      this._c ||= tokens(this, { ink: 'ink', signal: 'signal' }); x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H); const cx = W / 2, cy = H * .46, R = Math.min(W, H) * .5;
+      for (let i = 0; i < 7; i++) {
+        x.strokeStyle = rgba(this._c.ink, (.07 + (i % 3 === 0 ? .1 : 0)) * I); x.lineWidth = 1; x.beginPath();
+        for (let j = 0; j <= 180; j++) { const a = j / 180 * Math.PI * 2; let w = 0; for (const [k, p, v] of waves) w += Math.sin(a * k + p + t * v * 6 + i * .35) / k; const q = R * (.78 + i * .06 + w * .16); x[j ? 'lineTo' : 'moveTo'](cx + Math.cos(a) * q, cy + Math.sin(a) * q); }
+        x.stroke();
+      }
+      x.fillStyle = rgba(this._c.ink, .2 * I); x.font = `${Math.max(11, R * .036)}px ui-monospace,monospace`; x.textAlign = 'center'; x.textBaseline = 'middle';
+      bits.forEach((b, i) => { const a = i / 96 * Math.PI * 2 + t; if (i % 24 < 5) return; x.save(); x.translate(cx + Math.cos(a) * R * 1.22, cy + Math.sin(a) * R * 1.22); x.rotate(a + Math.PI / 2); x.fillText(b, 0, 0); x.restore(); });
+    };
+    this._ro = new ResizeObserver(() => draw(0)); this._ro.observe(this); this._off = frame(draw);
+  }
   _build() {
     this._off?.(); this._ro?.disconnect(); this.innerHTML = ''; this.setAttribute('aria-hidden', 'true');
     this.style.setProperty('--fui-atmos-intensity', this.get('intensity'));
-    const k = this.get('kind'); if (k !== 'rain' && k !== 'dust') return;
+    const k = this.get('kind'); if (k === 'contours') { this._contours(); return; } if (k !== 'rain' && k !== 'dust') return;
     const cv = document.createElement('canvas'); this.append(cv); const x = cv.getContext('2d'); let W = 0, H = 0, ps = [];
     const size = () => { const d = Math.min(2, devicePixelRatio || 1); W = cv.width = Math.max(2, this.clientWidth * d); H = cv.height = Math.max(2, this.clientHeight * d); const n = Math.round(Math.min(k === 'rain' ? 320 : 120, W * H / 5200)); const r = rng(k === 'rain' ? 7 : 11); ps = []; for (let i = 0; i < n; i++) { const z = .25 + r() * .75; ps.push({ x: r() * W, y: r() * H, z, l: (10 + r() * 26) * z * d, v: (k === 'rain' ? 9 + r() * 10 : .2 + r() * .6) * z * d, ph: r() * 6 }); } };
     this._ro = new ResizeObserver(() => { size(); draw(0); }); this._ro.observe(this); size();

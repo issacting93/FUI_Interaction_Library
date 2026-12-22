@@ -473,7 +473,7 @@ Import: `src/objects/iris.js`
 
 ### `<fui-orb>`
 
-A glass sphere with a surface texture: seeded contour rings with a record code, or an engraved emblem. Drag to roll.
+A glass sphere with a surface texture: seeded contour rings with a record code, an engraved emblem, or a picture or clip. Drag to roll.
 
 Import: `src/objects/orb.js`
 
@@ -483,9 +483,12 @@ Import: `src/objects/orb.js`
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `texture` * | glyph / emblem | "glyph" | Surface texture. |
+| `texture` * | glyph / emblem / media | "glyph" | Surface texture. media shows a picture or clip through the glass, and falls back to glyph without one. |
 | `seed` * | string | "FUI" | Record code printed on the plate; also seeds the rings. |
 | `emblem` * | string | "" | URL of a white-on-transparent emblem image (texture="emblem"). |
+| `media` * | string | "" | Image URL (texture="media"). Also stands in while a clip loads. |
+| `video` * | string | "" | Clip URL (texture="media"). Plays silently; skipped under reduced motion. |
+| `invert` | boolean | false | Invert the picture, for dark footage on a light theme. |
 | `glass` | number 0 to 2.5 | 1 | Refraction strength. |
 | `spin` | number 0 to 8 | 1 | Slow turning. |
 | `follow` | number 0 to 2 | 1 | Cursor and scroll roll. 0 turns it off. |
@@ -649,6 +652,21 @@ Import: `src/objects/blueprint.js`
 | `amount` | number 0 to 1 | 0 | How far the part has moved. Parts with nothing to move ignore it. |
 | `notes` | boolean | true | Show dimensions and callouts. |
 
+### `<fui-emblem-frame>`
+
+Zac's line emblem wrapped round a clear centre: bent into a wreath, mirrored into a four-part crown, or standing straight as a housing.
+
+Import: `src/objects/emblem-frame.js`
+
+```html
+<fui-emblem-frame shape="wreath"></fui-emblem-frame>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `shape` | wreath / crown / housing | "wreath" | How the emblem is wrapped. |
+| `angle` | number -3600 to 3600 | 0 | Rotation in degrees. It turns smoothly to a new value. |
+
 ## Blocks
 
 ### `<fui-record-sheet>`
@@ -744,6 +762,21 @@ Import: `src/blocks/adjust-panel.js`
 | `open` | boolean | false | Start expanded. |
 | `label` | string | "Adjust" | Panel label. |
 
+### `<fui-archive-settings>`
+
+The switchboard for the Memory Archive: presets, one choice for each slot, a switch for each layer, and the link that gives the same page back.
+
+Import: `src/blocks/archive-settings.js`
+
+```html
+<fui-archive-settings open choices='{"preset":"wreath"}'></fui-archive-settings>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `choices` | json | object | The choices in force, as an object. |
+| `open` | boolean | false | Show the panel, not only its button. |
+
 ## Scenes
 
 ### `<fui-fragments-ladder>`
@@ -815,25 +848,36 @@ Import: `src/scenes/archive-hero.js`
 | `frame` | dial / reticle | "dial" | Instrument round the orb. A dial turns through records; a reticle frames the orb and the list and arrow keys step. |
 | `headline` | string | "If you'd indulge me, I'd like to design the future." | Opening line. |
 
-### `<fui-gimbal-archive>`
+### `<fui-memory-archive>`
 
-The Memory Archive with the 3D gimbal: it loads, spins up and opens onto a memory orb. Records ride its ring; changing record shuts it, turns the rings and opens it on the next.
+The Memory Archive as one page with parts you swap: an orb, the frame round it, a way to move between records, a look, and layers that switch on and off. Presets name the combinations.
 
-Import: `src/scenes/gimbal-archive.js`
+Import: `src/scenes/memory-archive.js`
 
 ```html
-<fui-gimbal-archive records="#projects" intro></fui-gimbal-archive>
+<fui-memory-archive records="#projects" preset="gimbal"></fui-memory-archive>
 ```
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `records` | json | [] | A JSON array, or a #selector of a JSON script. |
 | `src` | string | "" | URL of a records JSON file. |
-| `filter` | string | "" | key:value filter, for example tier:hero. |
-| `index` | number 0 to 99 | 0 | Current record. |
-| `intro` | boolean | false | Play the full opening on load. |
-| `wire` | boolean | false | Draw the gimbal as lines only. |
+| `filter` | string | "" | key:value filter for the records round the orb, for example tier:hero. The index always lists all of them. |
 | `base` | string | "" | Prefix for the records’ image and video paths. |
+| `index` | number 0 to 99 | 0 | Current record. |
+| `preset` | gimbal / six / relic / halo / reticle / ladder / hybrid / wreath / crown / housing / bare | "gimbal" | A named set of choices. See src/archive/options.js. |
+| `orb` |  / glass / glyph / emblem | "" | Surface of the orb. Empty follows the preset. |
+| `frame` |  / gimbal / relic / reticle / halo / wreath / crown / housing / none | "" | What stands round it. Empty follows the preset. |
+| `nav` |  / ring / orbs / ladder / dial | "" | How to move between records. Empty follows the preset. |
+| `look` |  / white / ink / red | "" | Colours. Empty follows the preset. |
+| `hardware` |  / on / off | "" | Metal border and knobs. Wide screens only. Empty follows the preset. |
+| `readouts` |  / on / off | "" | Title and record count. Empty follows the preset. |
+| `background` |  / on / off | "" | Contours and grain. Empty follows the preset. |
+| `intro` |  / on / off | "" | Play the opening. Empty follows the preset. |
+| `list` |  / on / off | "" | All projects, under the archive. Empty follows the preset. |
+| `fragments` |  / on / off | "" | The smaller projects on a ladder, under the archive. Empty follows the preset. |
+| `settings` | boolean | false | Show the settings panel. For designing, not for visitors. |
+| `link` | boolean | false | Read choices from the page address, and keep the address up to date. |
 
 ### `<fui-hybrid>`
 
@@ -858,7 +902,7 @@ Import: `src/scenes/hybrid.js`
 
 ### `<fui-atmosphere>`
 
-An effect layer over a scene: rain, dust, grain, scanlines or a sweep, or the ink wash (a vignette and inverted scan that multiply into the paper, with data-fui-ink to print photographs as greyscale ink). It reads the theme for colour and defines none of its own.
+An effect layer over a scene: rain, dust, grain, scanlines, a sweep, slow contour lines, or the ink wash (a vignette and inverted scan that multiply into the paper, with data-fui-ink to print photographs as greyscale ink). It reads the theme for colour and defines none of its own.
 
 Import: `src/atmospheres/atmosphere.js`
 
@@ -868,5 +912,5 @@ Import: `src/atmospheres/atmosphere.js`
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `kind` | rain / dust / grain / scan / sweep / ink | "grain" | Which effect. |
+| `kind` | rain / dust / grain / scan / sweep / ink / contours | "grain" | Which effect. |
 | `intensity` | number 0.2 to 2 | 1 | How strong. |

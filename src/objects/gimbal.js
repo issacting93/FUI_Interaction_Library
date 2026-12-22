@@ -61,12 +61,16 @@ export class FuiGimbal extends FuiElement {
 
   /** Ring position as drawn right now, for scenes that ride along with it. */
   get shownTurn() { return this._rho ?? 0; }
+  /** How open the core is, 0 to 1, and whether the rings have clicked home. */
+  get openness() { return this._o ?? 0; }
+  get home() { return Math.abs(this.get('turn') - this.shownTurn) < .03; }
   /** Pixels per millimetre, so a scene can seat things on the ring (see RING_RADIUS in gimbal-motion.js). */
   get pxPerMm() { return this._px || 1; }
   /** Shut the core, run change() behind it, then open again. Resolves when it is open. */
   async swap(change) {
-    const was = this.get('open'); this.open = false; await this._until(() => this._o === 0);
-    await change?.(); this.open = was; if (was) await this._until(() => this._o === 1);
+    if (!this._swaps) this._wasOpen = this.get('open'); this._swaps = (this._swaps || 0) + 1; // several may overlap: the last one opens it
+    this.open = false; await this._until(() => this._o === 0); await change?.();
+    if (--this._swaps) return; this.open = this._wasOpen; if (this._wasOpen) await this._until(() => this._o === 1);
   }
   _until(test) { if (still()) { this._settle(); return Promise.resolve(); } return new Promise((ok) => { const off = frame(() => { if (test() || !this.isConnected) { off(); ok(); } }); }); }
 

@@ -43,9 +43,11 @@ The 20 Blade Runner pages become the `presets` list instead of 20 files.
 | Memory Archive with fragments | `fui-archive-hero`, `fui-proof-tile`, `fui-ticker`, `fui-clock`, `fui-index-list`, `fui-fragments-ladder` |
 | Fragments ladder | `fui-fragments-ladder` |
 | Blade Runner variants | `fui-atmosphere` and `presets` |
-| Emblem wrap, emblem orb | `fui-orb texture="emblem"` |
+| Emblem wrap | `fui-memory-archive preset="wreath"`, `crown`, `housing`; `fui-emblem-frame` |
+| Emblem orb | `fui-orb texture="emblem"` |
+| Memory Archive: six-orb gimbal | `fui-memory-archive preset="six"` |
 | Fragments ladder: Iris | `fui-iris`, `fui-iris-read` |
-| Memory Archive: relic reticle (gimbal version) | `fui-gimbal`, `fui-gimbal-archive`, `fui-bezel`, `fui-knob`, `fui-toggle`, `fui-key` |
+| Memory Archive: relic reticle (gimbal version) | `fui-gimbal`, `fui-memory-archive`, `fui-bezel`, `fui-knob`, `fui-toggle`, `fui-key` |
 | Memory Archive: gyroscope opening | `demos/gimbal.html` |
 | Orbital Iris Core and Gripper Claw sheets | `fui-blueprint` |
 

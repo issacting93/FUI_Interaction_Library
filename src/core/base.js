@@ -95,4 +95,6 @@ export function filterRecords(list, filter) {
   const [k, v] = filter.split(':');
   return list.filter((r) => String(r[k]) === v);
 }
+/** Escape text for HTML. */
+export const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const pad = (n) => String(n).padStart(2, '0');

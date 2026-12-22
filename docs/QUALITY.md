@@ -20,6 +20,7 @@ A component is **imported** when its look is artwork: the source SVG is kept pat
 | `fui-wing-reticle` | pasted visor artwork; wings slide, matrix pulses |
 | `fui-emblem` | the mech crest's source paths; layers fold and turn |
 | `fui-nib-dial` | the 36-blade dial; blades are lit and clicked |
+| `fui-emblem-frame` | the emblem bent into a wreath, a crown and a housing |
 | `fui-blueprint` | the Orbital Iris Core and Gripper Claw sheets, path for path; blades, rods and jaws move |
 
 | Code-drawn | The value that reshapes it |

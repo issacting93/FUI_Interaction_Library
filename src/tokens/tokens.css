@@ -24,6 +24,10 @@
   --fui-sheet-900: #050505;
   --fui-sheet-700: #101012;
   --fui-white: #ffffff;
+  --fui-rust-900: #0f0a09;
+  --fui-rust-700: #1c100e;
+  --fui-red-300: #ff6a5a;
+  --fui-aqua-400: #36e8c8;
 
   /* type roles: a theme can swap the face behind a role */
   --fui-font-display: "Chakra Petch", "Tektur", system-ui, sans-serif;

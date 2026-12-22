@@ -107,6 +107,24 @@ ok(`${recs.length} records have the fields the blocks read`);
   ok(`${files.length} imported art file(s) are token-only`);
 }
 
+// 6b. the Memory Archive's choices and its shared state
+{
+  const o = await import(pathToFileURL(join(root, 'src/archive/options.js'))), { createArchive } = await import(pathToFileURL(join(root, 'src/archive/state.js')));
+  const { FRAMES } = await import(pathToFileURL(join(root, 'src/archive/frames.js'))), { NAVS } = await import(pathToFileURL(join(root, 'src/archive/navs.js')));
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  for (const [name, p] of Object.entries(o.ARCHIVES)) for (const k in p) if (!o.valid(k, p[k])) fail(`archive preset ${name}: ${k}=${p[k]} is not a choice`);
+  for (const k in o.SLOTS.frame.options) if (!FRAMES[k]) fail(`archive: no frame called ${k}`);
+  for (const k in o.SLOTS.nav.options) if (!NAVS[k]) fail(`archive: no navigation called ${k}`);
+  for (const k in o.SLOTS.look.options) if (!spec.themes.includes(o.LOOKS[k])) fail(`archive: look ${k} has no theme`);
+  let links = 0;
+  for (const preset in o.ARCHIVES) for (const key of o.KEYS) for (const v of o.SLOTS[key] ? Object.keys(o.SLOTS[key].options) : ['on', 'off']) { const c = o.resolve({ preset, [key]: v }); links++; if (!same(o.resolve(o.fromQuery(o.toQuery(c))), c)) fail(`archive: the link for ${preset} with ${key}=${v} does not give it back`); }
+  if (!same(o.resolve(o.fromQuery('?frame=nope&look=<b>')), o.resolve())) fail('archive: a bad link changed something');
+  const s = createArchive([{}, {}, {}, {}, {}, {}]), heard = []; s.on((w) => heard.push(w)); s.step(-1); if (s.at !== 5 || s.turn !== -1) fail('archive: stepping back from the first record goes the long way');
+  s.step(1); s.go(4); if (s.turn !== -2) fail('archive: a jump goes the long way'); s.go(4); s.read(); s.read(); s.close(); s.close();
+  if (heard.join() !== 'record,record,record,read,close') fail('archive: state says too much or too little: ' + heard);
+  ok(`${Object.keys(o.ARCHIVES).length} archive presets and ${links} links hold`);
+}
+
 // 7. the gimbal: its motion maths, its model, and no library behind it
 {
   const { gimbalPose, CUES } = await import(pathToFileURL(join(root, 'src/objects/gimbal-motion.js')));

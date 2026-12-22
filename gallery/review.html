@@ -33,7 +33,7 @@ h2{max-width:1400px;margin:28px auto 10px;padding:0 24px;font:600 16px var(--fui
 <script type="module">
 import { registry, categories, setTheme } from '../src/index.js';
 const th = document.getElementById('th'), q = new URLSearchParams(location.search);
-const list = ['ink', 'night', 'sodium', 'gold', 'blueprint']; th.innerHTML = list.map((t) => `<option>${t}</option>`).join(''); th.value = q.get('theme') || 'ink'; setTheme(th.value); th.onchange = () => setTheme(th.value);
+const list = ['ink', 'night', 'sodium', 'gold', 'blueprint', 'red']; th.innerHTML = list.map((t) => `<option>${t}</option>`).join(''); th.value = q.get('theme') || 'ink'; setTheme(th.value); th.onchange = () => setTheme(th.value);
 const skip = new Set(['scene', 'atmosphere']), m = document.getElementById('m');
 for (const cat of categories) { if (skip.has(cat)) continue;
   const items = registry.filter((c) => c.meta.category === cat); if (!items.length) continue;
