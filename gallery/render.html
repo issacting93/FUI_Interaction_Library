@@ -32,6 +32,12 @@ import '../src/index.js';
 import '../src/instruments/radar.js'; import '../src/instruments/heading-tape.js'; import '../src/instruments/range-ring.js'; import '../src/objects/forge.js'; import '../src/atmospheres/dress.js';
 import { compose } from '../src/gen/compose.js';
 const q = new URLSearchParams(location.search), out = document.getElementById('out'), film = q.get('finish') === 'film';
+if (q.has('cinema')) { // a cinema screen: drawn once at full size, finished as a picture, then shown for the capture
+  await import('../src/scenes/cinema.js'); const { toCanvas } = await import('../src/core/export.js');
+  document.documentElement.setAttribute('data-fui-theme', q.get('theme') || 'ember'); out.style.cssText = 'aspect-ratio:auto;height:100vh';
+  const c = document.createElement('fui-cinema'); c.setAttribute('lens', 'false'); c.setAttribute('layout', q.get('cinema') || 'triptych'); for (const k of ['seed', 'panels', 'gap']) if (q.get(k)) c.setAttribute(k, q.get(k)); c.style.width = `${Math.max(720, innerWidth)}px`; out.append(c);
+  await new Promise((r) => setTimeout(r, 400)); const cv = await toCanvas(c, { scale: devicePixelRatio, film }); cv.style.cssText = 'display:block;width:100vw;height:100vh'; out.replaceChildren(cv); document.documentElement.dataset.ready = '1'; await new Promise(() => {});
+}
 const records = await (await fetch('../records/all.json')).json().catch(() => []);
 const { html, plan } = compose(q.get('ctx') || 'visor', q.get('seed') || 'ARC-01', { records, base: new URL('../', import.meta.url).href, detail: q.get('detail') || 3, fold: q.get('fold') });
 const theme = q.get('theme') || plan.theme; document.documentElement.setAttribute('data-fui-theme', theme);

@@ -28,7 +28,12 @@ A component is **imported** when its look is artwork: the source SVG is kept pat
 | `fui-dial`, `fui-cyberpunk-dial`, `fui-geared-reticle`, `fui-range-ring`, `fui-signal-wheel`, `fui-radar`, `fui-helm-dial` | count, teeth, rings, value, sweep |
 | `fui-iris`, `fui-orb`, `fui-aperture`, `fui-halo`, `fui-karbandi` | seed, blades, divisions, noise |
 | `fui-blade-ring`, `fui-forge` | cell count, generated bands |
+| `fui-stencil`, `fui-rail`, `fui-node`, `fui-data-block`, `fui-bar-stack`, `fui-lattice` | text, box size, rows, value, spacing |
+| `fui-fan`, `fui-chrono`, `fui-constellation`, `fui-waveform` | span, value, points, samples |
+| `fui-holo`, `fui-eclipse`, `fui-rotor` | model, seed, angle, depth |
 | `fui-dress` | the size and place of the panels and hero it measures |
+
+In `fui-cinema` each plate has its own lead, so check 3 is read per plate.
 
 ## Audit, 21 December
 

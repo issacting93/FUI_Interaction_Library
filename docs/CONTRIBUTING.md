@@ -15,7 +15,7 @@ The route from idea to library:
 4. Extend `FuiElement`. Declare `static meta = { tag, category, summary, example, props }`. Each prop needs `type`, `default` and `summary`; numbers need `min`, `max`, `step`; enums need `options`. Set `heavy: true` on props that redraw an expensive texture.
 5. Draw with the shared loop (`frame()` from `core/loop.js`), pause when off screen (IntersectionObserver), and draw once and stay still under `reducedMotion`.
 6. `define(Class)` at the bottom of the file, add the import to `src/index.js` and the class to `src/registry.js`.
-7. `npm test`, then `node tools/gen-docs.mjs`, then look at it in the gallery in all three themes (`gallery/matrix.html`).
+7. `npm test`, then `node tools/gen-docs.mjs`, then look at it in the gallery in every theme (`gallery/matrix.html`).
 
 ## Rules that keep it consistent
 

@@ -29,6 +29,22 @@
   --fui-lemon-200: #ffe59a;
   --fui-verdigris-400: #6fc0ad;
   --fui-cream-100: #fff0cf;
+  --fui-char-900: #060202;
+  --fui-char-700: #1d0a06;
+  --fui-tangerine-400: #ff7038;
+  --fui-flame-300: #ffc247;
+  --fui-scarlet-500: #f0301f;
+  --fui-soot-900: #080302;
+  --fui-soot-700: #211206;
+  --fui-amber-500: #f3a034;
+  --fui-vermilion-500: #ff5527;
+  --fui-copper-500: #cc6420;
+  --fui-fog-900: #040607;
+  --fui-fog-700: #141a1c;
+  --fui-fog-400: #8fa0a6;
+  --fui-fog-100: #cedce0;
+  --fui-frost-200: #b4ecf5;
+  --fui-frost-50: #f4fbfc;
 
   /* type roles: a theme can swap the face behind a role */
   --fui-font-display: "Chakra Petch", "Tektur", system-ui, sans-serif;

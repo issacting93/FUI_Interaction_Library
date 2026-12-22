@@ -20,9 +20,12 @@ import './blocks/adjust-panel.js';
 import './scenes/fragments-ladder.js';
 import './scenes/iris-read.js';
 import './scenes/archive-hero.js';
+import './scenes/cinema.js'; // brings the cinematic marks, instruments, objects and the lens with it
 import './atmospheres/atmosphere.js';
 import './atmospheres/dress.js';
 
 export * from './core/index.js';
 export { presets, applyPreset } from './presets.js';
+export { cinema, rerollPanel, PLATE_KINDS } from './gen/cinema.js';
+export { toSVG, toCanvas } from './core/export.js';
 export { registry, categories } from './registry.js';

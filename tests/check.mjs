@@ -2,7 +2,9 @@
    1. every theme defines every semantic token
    2. every var(--fui-x) with no fallback is defined in tokens.css
    3. every component has well-formed meta and a unique tag
-   4. the records have the fields the blocks read */
+   4. the records have the fields the blocks read
+   5. the generators (forge, contexts, dressing, cinema) keep to their rules over many seeds
+   6. imported art is token-only */
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -108,6 +110,29 @@ ok(`${recs.length} records have the fields the blocks read`);
   for (const m of [{ w: 800, h: 500, hero: null, panels: [], bars: [] }]) if (/NaN|undefined/.test(drawDress(m, { seed: 'E', detail: 3 }))) fail('dress with nothing to fit: a coordinate is missing');
   ok(`${dressed} dressings are token-only and repeatable`);
   ok(`${specs} forged pieces and ${screens} screens pass the guardrails`);
+}
+
+// 5b. the cinema composer: every plate and layout, many seeds
+{
+  const { cinema, plate, PLATE_KINDS, rerollPanel } = await import(pathToFileURL(join(root, 'src/gen/cinema.js')));
+  const { textPath, textArc } = await import(pathToFileURL(join(root, 'src/gen/stroke-font.js')));
+  const { MODELS, holoModel } = await import(pathToFileURL(join(root, 'src/gen/holo-models.js')));
+  let plates = 0;
+  const look = (html, at) => {
+    if (/NaN|undefined|Infinity/.test(html)) fail(`${at}: a value is missing in the markup`);
+    if (/#[0-9a-f]{3,8}\b|rgb\(/i.test(html)) fail(`${at}: hard-coded colour`);
+    for (const [, t, a] of html.matchAll(/<(fui-[a-z-]+)([^>]*)>/g)) {
+      const C = registry.find((c) => c.meta.tag === t); if (!C) { fail(`${at}: ${t} is not in the registry`); continue; }
+      for (const [, k, v] of a.matchAll(/ ([a-z-]+)="([^"]*)"/g)) { if (k === 'style') continue; const p = C.meta.props[k]; if (!p) fail(`${at}: ${t} has no prop ${k}`); else if (p.type === 'enum' && !p.options.includes(v)) fail(`${at}: ${t} ${k}="${v}" is not an option`); else if (p.type === 'number' && !(+v >= p.min && +v <= p.max)) fail(`${at}: ${t} ${k}=${v} is outside ${p.min}..${p.max}`); }
+    }
+  };
+  for (const kind of Object.keys(PLATE_KINDS)) for (let i = 0; i < 60; i++) { const h = plate(kind, 'P' + i, { live: !!(i % 2) }); plates++; look(h, `plate ${kind}/P${i}`); if (h !== plate(kind, 'P' + i, { live: !!(i % 2) })) fail(`plate ${kind}/P${i}: the same seed gave two designs`); }
+  for (const layout of ['triptych', 'single', 'rotor']) for (let i = 0; i < 20; i++) { const a = cinema('C' + i, { layout }); look(a.html, `cinema ${layout}/C${i}`); if (cinema('C' + i, { layout, panels: a.plan.panels }).html !== a.html) fail(`cinema ${layout}/C${i}: its own plan gives another screen`); }
+  const a = cinema('X').plan, b = rerollPanel(a, 1, 'NEW', 'optics'); if (b.panels[0] !== a.panels[0] || b.panels[1].seed !== 'NEW' || b.panels[1].kind !== 'optics') fail('rerollPanel changed the wrong plate');
+  if (cinema('X', { panels: 'nothing' }).plan.panels.length !== 3) fail('an unknown plate name should fall back to the seed');
+  const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,:-_/+<>'; for (const g of glyphs) if (/NaN|undefined/.test(textPath(g) + textArc(g)) || !textPath(g)) fail(`stroke font: ${g} is broken`);
+  for (const name of Object.keys(MODELS)) for (const s of ['T1', 'T2', 'T3']) { const m = holoModel(name, s); if (!m.fill?.length) fail(`model ${name}: empty`); for (const [k, v] of Object.entries(m)) if (ArrayBuffer.isView(v) && !v.every(Number.isFinite)) fail(`model ${name}: ${k} has a bad number`); }
+  ok(`${plates} cinema plates and 60 screens are repeatable, token-only and use real props`);
 }
 
 // 6. imported art keeps its geometry and carries no paint of its own

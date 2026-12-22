@@ -14,6 +14,7 @@ h2{max-width:1400px;margin:28px auto 10px;padding:0 24px;font:600 16px var(--fui
 .grid{max-width:1400px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .cell{border:1px solid var(--fui-line);display:flex;flex-direction:column;min-height:270px}
 .cell .st{flex:1;display:grid;place-items:center;padding:14px;overflow:hidden;position:relative;height:230px}
+.cell .st>:is(fui-holo,fui-eclipse,fui-rotor){width:200px;max-width:100%}
 .cell .st>*{--fui-dial-size:190px;--fui-reticle-size:190px;--fui-radar-size:190px;--fui-aperture-size:190px;--fui-halo-size:190px;--fui-karbandi-size:190px;--fui-badge-size:130px;--fui-wing-size:200px;--fui-emblem-size:200px;--fui-blade-size:200px;--fui-nib-size:200px;--fui-iris-size:150px;--fui-orb-size:150px;--fui-relic-size:210px;--fui-reticle-width:230px;--fui-pitch-width:230px;--fui-forge-size:190px;max-width:100%}
 .cell .cap{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-top:1px solid var(--fui-line);letter-spacing:.12em;text-transform:uppercase}
 .cell .cap a{color:inherit;text-decoration:none}.cell .cap span{color:var(--fui-dim)}
@@ -33,7 +34,7 @@ h2{max-width:1400px;margin:28px auto 10px;padding:0 24px;font:600 16px var(--fui
 <script type="module">
 import { registry, categories, setTheme } from '../src/index.js';
 const th = document.getElementById('th'), q = new URLSearchParams(location.search);
-const list = ['ink', 'night', 'sodium', 'gold']; th.innerHTML = list.map((t) => `<option>${t}</option>`).join(''); th.value = q.get('theme') || 'ink'; setTheme(th.value); th.onchange = () => setTheme(th.value);
+const list = ['ink', 'night', 'sodium', 'gold', 'ember', 'brass', 'steel']; th.innerHTML = list.map((t) => `<option>${t}</option>`).join(''); th.value = q.get('theme') || 'ink'; setTheme(th.value); th.onchange = () => setTheme(th.value);
 const skip = new Set(['scene', 'atmosphere']), m = document.getElementById('m');
 for (const cat of categories) { if (skip.has(cat)) continue;
   const items = registry.filter((c) => c.meta.category === cat); if (!items.length) continue;

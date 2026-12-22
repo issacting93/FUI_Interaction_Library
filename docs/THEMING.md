@@ -51,7 +51,7 @@ Pieces that draw into a canvas call `tokens(el, {ink: 'ink', sclera: 'sclera'})`
 
 1. Copy `src/tokens/themes/ink.css` to `<name>.css` and change the values. Keep the selector `[data-fui-theme="<name>"]`.
 2. Add the name to `themes` in `src/tokens/tokens.json` and an `@import` to `themes/all.css`.
-3. Add it to `THEMES` in `gallery/gallery.js` and `gallery/matrix.html`.
+3. Add it to `THEMES` in `gallery/gallery.js` and `gallery/matrix.html`, and to the lists in `gallery/review.html` and `gallery/cinema.js`.
 4. `npm test` confirms every semantic token is defined.
 
 About 20 variables per theme. No component code changes.
