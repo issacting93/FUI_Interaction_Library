@@ -6,6 +6,7 @@ import { FuiChevrons } from './marks/chevrons.js';
 import { FuiTag } from './marks/tag.js';
 import { FuiFrame } from './marks/frame.js';
 import { FuiBadge } from './marks/badge.js';
+import { FuiBezel } from './marks/bezel.js';
 import { FuiGearedReticle } from './instruments/geared-reticle.js';
 import { FuiCyberpunkDial } from './instruments/cyberpunk-dial.js';
 import { FuiSignalWheel } from './instruments/signal-wheel.js';
@@ -17,6 +18,9 @@ import { FuiBearingStack } from './instruments/bearing-stack.js';
 import { FuiHelmDial } from './instruments/helm-dial.js';
 import { FuiRangeRing } from './instruments/range-ring.js';
 import { FuiWingReticle } from './instruments/wing-reticle.js';
+import { FuiKnob } from './instruments/knob.js';
+import { FuiToggle } from './instruments/toggle.js';
+import { FuiKey } from './instruments/key.js';
 import { FuiAperture } from './objects/aperture.js';
 import { FuiHalo } from './objects/halo.js';
 import { FuiKarbandi } from './objects/karbandi.js';
@@ -24,6 +28,8 @@ import { FuiEmblem } from './objects/emblem.js';
 import { FuiBladeRing } from './objects/blade-ring.js';
 import { FuiNibDial } from './objects/nib-dial.js';
 import { FuiForge } from './objects/forge.js';
+import { FuiGimbal } from './objects/gimbal.js';
+import { FuiBlueprint } from './objects/blueprint.js';
 import { FuiRelicReticle } from './instruments/relic-reticle.js';
 import { FuiReticle } from './instruments/reticle.js';
 import { FuiPitchScale } from './instruments/pitch-scale.js';
@@ -40,15 +46,16 @@ import { FuiAdjustPanel } from './blocks/adjust-panel.js';
 import { FuiFragmentsLadder } from './scenes/fragments-ladder.js';
 import { FuiIrisRead } from './scenes/iris-read.js';
 import { FuiArchiveHero } from './scenes/archive-hero.js';
+import { FuiGimbalArchive } from './scenes/gimbal-archive.js';
 import { FuiHybrid } from './scenes/hybrid.js';
 import { FuiAtmosphere } from './atmospheres/atmosphere.js';
 
 export const registry = [
-  FuiTickRow, FuiBracket, FuiCrosshair, FuiChevrons, FuiTag, FuiFrame, FuiBadge,
-  FuiReticle, FuiRelicReticle, FuiPitchScale, FuiDial, FuiClock, FuiGearedReticle, FuiCyberpunkDial, FuiSignalWheel, FuiRadar, FuiHeadingTape, FuiCompass, FuiLuopan, FuiBearingStack, FuiHelmDial, FuiRangeRing, FuiWingReticle,
-  FuiIris, FuiOrb, FuiAperture, FuiHalo, FuiKarbandi, FuiEmblem, FuiBladeRing, FuiNibDial, FuiForge,
+  FuiTickRow, FuiBracket, FuiCrosshair, FuiChevrons, FuiTag, FuiFrame, FuiBadge, FuiBezel,
+  FuiReticle, FuiRelicReticle, FuiPitchScale, FuiDial, FuiClock, FuiGearedReticle, FuiCyberpunkDial, FuiSignalWheel, FuiRadar, FuiHeadingTape, FuiCompass, FuiLuopan, FuiBearingStack, FuiHelmDial, FuiRangeRing, FuiWingReticle, FuiKnob, FuiToggle, FuiKey,
+  FuiIris, FuiOrb, FuiAperture, FuiHalo, FuiKarbandi, FuiEmblem, FuiBladeRing, FuiNibDial, FuiForge, FuiGimbal, FuiBlueprint,
   FuiRecordSheet, FuiCaption, FuiProofTile, FuiTicker, FuiIndexList, FuiAdjustPanel,
-  FuiFragmentsLadder, FuiIrisRead, FuiArchiveHero, FuiHybrid,
+  FuiFragmentsLadder, FuiIrisRead, FuiArchiveHero, FuiGimbalArchive, FuiHybrid,
   FuiAtmosphere,
 ];
 export const categories = ['mark', 'instrument', 'object', 'block', 'scene', 'atmosphere'];

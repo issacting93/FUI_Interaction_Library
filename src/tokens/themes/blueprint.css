@@ -1,0 +1,19 @@
+/* Blueprint: white line work on black, as on the technical sheets. */
+[data-fui-theme="blueprint"] {
+  --fui-surface: var(--fui-sheet-900);
+  --fui-panel: var(--fui-sheet-700);
+  --fui-ink: var(--fui-white);
+  --fui-dim: rgba(255, 255, 255, .64);
+  --fui-line: rgba(255, 255, 255, .24);
+  --fui-signal: var(--fui-coral-400);
+  --fui-sclera: #1b1b1e;
+  --fui-iris-ground: #000000;
+  --fui-fibre: #d4d4d8;
+  --fui-hair: #d4d4d8;
+  --fui-glass-edge: #000000;
+  --fui-glass-shine: .9;
+  --fui-glass-chroma: 0;
+  --fui-grain-opacity: .1;
+  --fui-grain-blend: screen;
+  --fui-scanline-opacity: 0;
+}

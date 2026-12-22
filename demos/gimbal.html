@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gimbal opening · FUI Interaction Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Doto:wght@900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../src/tokens/themes/all.css">
+<style>
+html,body{margin:0;background:var(--fui-surface);color:var(--fui-ink);font:400 16px/1.5 var(--fui-font-mono)}
+main{min-height:100svh;box-sizing:border-box;display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;gap:20px;padding:20px}
+fui-gimbal{--fui-gimbal-size:min(92vw,calc(100svh - 230px))}
+form{width:min(760px,100%);display:grid;grid-template-columns:auto 1fr auto;gap:12px 20px;align-items:center}
+h1{margin:0;font:600 24px/1.1 var(--fui-font-display)}#say{grid-column:1/4;margin:0;min-height:3em}
+input{width:100%;height:44px;accent-color:var(--fui-signal)}output{min-width:4em;text-align:right}
+</style>
+</head>
+<body>
+<main>
+  <fui-gimbal data-scene time="0"><img src="../assets/media/rel.jpg" alt="Cyber Reliquary"></fui-gimbal>
+  <form><h1 id="name"></h1><input id="t" type="range" min="0" max="7" step="0.01" value="0" aria-label="Seconds"><output id="s"></output><p id="say"></p><fui-key id="play" label="Play"></fui-key></form>
+</main>
+<script type="module" src="demo.js"></script>
+<script type="module">
+import { frame, still } from '../src/index.js';
+const CUES = [[0, 'Drawing', 'The outline inks itself on, clockwise from the top.'], [1.2, 'Solid', 'Shading fades in and the camera swings to the side.'], [2.2, 'Spin up', 'Three axes turn out of step.'], [4, 'Lock', 'The rings click into one plane, one after another.'], [4.9, 'Key', 'The arm rests on the centre port, then parks.'], [5.6, 'Open', 'The port flies past and the core parts like eyelids.'], [6.4, 'Memory', 'The static clears.']];
+const $ = (id) => document.getElementById(id), g = document.querySelector('fui-gimbal');
+let stop;
+const show = (t) => { g.time = t; $('t').value = t; $('s').textContent = t.toFixed(1) + ' s'; const c = CUES.findLast((q) => t >= q[0]); $('name').textContent = c[1]; $('say').textContent = c[2]; };
+const halt = () => { stop?.(); stop = null; };
+const play = () => { halt(); let t = 0, last; stop = frame((now) => { t = Math.min(7, t + (last ? Math.min(50, now - last) / 1000 : 0)); last = now; show(t); if (t >= 7) halt(); }); };
+$('t').addEventListener('input', () => { halt(); show(+$('t').value); });
+$('play').addEventListener('fui-press', play);
+document.querySelector('form').addEventListener('submit', (e) => e.preventDefault());
+if (still()) { g.time = -1; g.open = true; show(7); g.time = -1; } else g.addEventListener('fui-ready', play, { once: true });
+show(0);
+</script>
+</body>
+</html>

@@ -114,6 +114,21 @@ Import: `src/marks/badge.js`
 | `label` | string | "MEMORY ARCHIVE · FUI" | Text round the outer ring. |
 | `code` | string | "05" | Figure on the core plate. |
 
+### `<fui-bezel>`
+
+A machined metal border with chamfered corners, ribs and side bolts. The corners keep their shape at any size. Put a whole page or one panel inside.
+
+Import: `src/marks/bezel.js`
+
+```html
+<fui-bezel style="width:320px;height:200px"><p style="margin:12px">Content</p></fui-bezel>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `margin` | number 16 to 60 | 28 | Border thickness in px. |
+| `live` | boolean | true | Light the right-hand bolt in the signal colour. |
+
 ## Instruments
 
 ### `<fui-reticle>`
@@ -380,6 +395,55 @@ Import: `src/instruments/wing-reticle.js`
 | `open` | boolean | true | Wings out. Off slides them in and dims the accents. |
 | `pulse` | boolean | true | Slow ripple through the dot matrix. |
 
+### `<fui-knob>`
+
+A knurled metal knob that clicks between stops. Drag up or down, scroll, tap to step, or use the arrow keys.
+
+Import: `src/instruments/knob.js`
+
+```html
+<fui-knob label="Year" options='["2023","2024","2025","2026"]' value="3"></fui-knob>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | number 0 to 100 | 0 | Current stop, counted from 0. |
+| `stops` | number 2 to 101 | 8 | How many stops, when there are no named options. |
+| `options` | json | [] | Names for the stops, as a JSON array. |
+| `sweep` | number 60 to 340 | 270 | Degrees between the first and last stop. |
+| `label` | string | "Level" | Name shown under the knob and read aloud. |
+
+### `<fui-toggle>`
+
+A two-position ball switch. The ball rises and lights in the signal colour when it is on.
+
+Import: `src/instruments/toggle.js`
+
+```html
+<fui-toggle label="Power" on></fui-toggle>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `on` | boolean | false | Whether it is on. |
+| `label` | string | "Switch" | Name shown under the switch and read aloud. |
+
+### `<fui-key>`
+
+A metal push key with travel and a small lamp. Round keys keep their label for screen readers only.
+
+Import: `src/instruments/key.js`
+
+```html
+<fui-key label="Open record" lit></fui-key>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | string | "Go" | Text on the key. |
+| `lit` | boolean | false | Light the lamp. |
+| `shape` | bar / round | "bar" | Bar with a label, or a round key with only the lamp. |
+
 ## Objects
 
 ### `<fui-iris>`
@@ -548,6 +612,43 @@ Import: `src/objects/forge.js`
 | `spin` | boolean | true | Turn the digit rings, segments and lattices slowly. |
 | `spec` | json | object | A full plan from forgeSpec() or reroll(); when set it is drawn instead of the seed. |
 
+### `<fui-gimbal>`
+
+A 3D gyroscope whose core opens like an eye onto whatever you put inside: an orb, an iris, a picture. It draws itself, spins up and locks. Drag to spin it.
+
+Import: `src/objects/gimbal.js`
+
+```html
+<fui-gimbal open><fui-orb seed="REL"></fui-orb></fui-gimbal>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `open` | boolean | false | Open the core. Turning it off shuts it again. |
+| `intro` | boolean | false | Play the opening from a bare drawing when it first appears. |
+| `turn` | number -50 to 50 | 0 | Ring position in whole turns. The rings tumble to a new value and click home. |
+| `time` | number -1 to 7 | -1 | Scrub the opening by hand, in seconds. -1 lets it run. |
+| `solid` | number 0 to 1 | 1 | Shading strength. 0 leaves only the ink lines. |
+| `wire` | boolean | false | Lines only: no fill, no shading. White on black in the blueprint theme. |
+| `spin` | boolean | true | Let a pointer spin it. |
+| `src` | string | "" | URL of another model baked by tools/bake-model.py. Empty uses the built-in one. |
+
+### `<fui-blueprint>`
+
+Technical drawings of the Orbital Iris Core and the Gripper Claw, one part at a time. Several parts move: blades turn, rods extend, jaws close.
+
+Import: `src/objects/blueprint.js`
+
+```html
+<fui-blueprint part="blades" amount="0.5"></fui-blueprint>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `part` | housing / blades / bearing / actuator / actuator-ring / manifold / drive-section / piston-section / cutaway / gripper / pivot-section | "blades" | Which drawing to show. |
+| `amount` | number 0 to 1 | 0 | How far the part has moved. Parts with nothing to move ignore it. |
+| `notes` | boolean | true | Show dimensions and callouts. |
+
 ## Blocks
 
 ### `<fui-record-sheet>`
@@ -713,6 +814,26 @@ Import: `src/scenes/archive-hero.js`
 | `emblem` | string | "" | Emblem image URL for texture="emblem". |
 | `frame` | dial / reticle | "dial" | Instrument round the orb. A dial turns through records; a reticle frames the orb and the list and arrow keys step. |
 | `headline` | string | "If you'd indulge me, I'd like to design the future." | Opening line. |
+
+### `<fui-gimbal-archive>`
+
+The Memory Archive with the 3D gimbal: it loads, spins up and opens onto a memory orb. Records ride its ring; changing record shuts it, turns the rings and opens it on the next.
+
+Import: `src/scenes/gimbal-archive.js`
+
+```html
+<fui-gimbal-archive records="#projects" intro></fui-gimbal-archive>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `records` | json | [] | A JSON array, or a #selector of a JSON script. |
+| `src` | string | "" | URL of a records JSON file. |
+| `filter` | string | "" | key:value filter, for example tier:hero. |
+| `index` | number 0 to 99 | 0 | Current record. |
+| `intro` | boolean | false | Play the full opening on load. |
+| `wire` | boolean | false | Draw the gimbal as lines only. |
+| `base` | string | "" | Prefix for the records’ image and video paths. |
 
 ### `<fui-hybrid>`
 

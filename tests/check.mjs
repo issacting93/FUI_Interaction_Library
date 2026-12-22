@@ -107,5 +107,38 @@ ok(`${recs.length} records have the fields the blocks read`);
   ok(`${files.length} imported art file(s) are token-only`);
 }
 
+// 7. the gimbal: its motion maths, its model, and no library behind it
+{
+  const { gimbalPose, CUES } = await import(pathToFileURL(join(root, 'src/objects/gimbal-motion.js')));
+  const { turnDir } = await import(pathToFileURL(join(root, 'src/core/mat4.js')));
+  const model = JSON.parse(readFileSync(join(root, 'assets/models/gimbal.json'), 'utf8'));
+  const near = (a, b, e = 1e-3) => a.every((v, i) => Math.abs(v - b[i]) < e);
+  const home = gimbalPose({ t: CUES.ready });
+  if (!near(turnDir(home.groups.inner, [.57923, -.57358, .57923]), [0, -1, 0])) fail('gimbal: the inner ring does not face the viewer once locked');
+  if (!near(turnDir(home.groups.core, [.88565, -.2424, -.39606]), [0, -1, 0])) fail('gimbal: the centre port does not face the viewer once locked');
+  for (const g of ['outer', 'inner', 'core', 'shA', 'tr0']) if (!near(gimbalPose({ turn: 3 }).groups[g], home.groups[g])) fail(`gimbal: ${g} is not home after whole turns`);
+  if (!near(gimbalPose({ t: 0 }).groups.inner, [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1])) fail('gimbal: the opening does not start from the drawn pose');
+  if (near(gimbalPose({ open: 1 }).groups.shA, home.groups.shA)) fail('gimbal: the shells do not move when it opens');
+  for (const [part, group] of model.inst) { if (!model.geo[part]) fail(`gimbal model: no shape for ${part}`); if (!home.groups[group]) fail(`gimbal model: group ${group} never gets a pose`); }
+  ok(`gimbal locks, turns and opens; ${model.inst.length} parts all have a pose`);
+}
+
+// 8. blueprint parts: complete markup, no paint of their own, and `amount` changes exactly the parts that say they move
+{
+  const { PARTS } = await import(pathToFileURL(join(root, 'src/objects/blueprint-parts.js')));
+  for (const [name, p] of Object.entries(PARTS)) {
+    const a = p.draw(0), b = p.draw(1), both = a + b;
+    if (/NaN|undefined|null/.test(both)) fail(`blueprint ${name}: broken number in the drawing`);
+    if (/#[0-9a-f]{3,6}\b/i.test(both)) fail(`blueprint ${name}: a hard-coded colour survived`);
+    if (/url\(#(?!__ID__)/.test(both)) fail(`blueprint ${name}: an id reference is not instance-safe`);
+    if ((a !== b) !== !!p.moves) fail(`blueprint ${name}: "moves" does not match what amount does`);
+  }
+  ok(`${Object.keys(PARTS).length} blueprint parts are token-only`);
+}
+
+// 9. no component may pull in a package
+for (const f of walk(join(root, 'src')).filter((p) => p.endsWith('.js'))) for (const m of readFileSync(f, 'utf8').matchAll(/^\s*(?:import|export)[^'"]*from\s*['"]([^'"]+)/gm)) if (!m[1].startsWith('.')) fail(`${f.replace(root + '/', '')} imports the package ${m[1]}`);
+ok('no dependencies');
+
 if (failed) { console.error(`\n${failed} check(s) failed`); process.exit(1); }
 console.log('\nall checks passed');

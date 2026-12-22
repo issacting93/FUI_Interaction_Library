@@ -2,8 +2,8 @@
 
 Framework-free web components for futuristic UI: marks, instruments, objects, blocks, scenes and atmospheres, themed with CSS variables. Built from the portfolio artifacts (HUD Forge kit, Memory orb, Memory Archive, Fragments ladder, Iris), so every piece here has been used in a real page.
 
-- 21 components, plain ES modules, no build step, no dependencies.
-- Three themes (Ink, Night ink, Sodium). A theme is one attribute.
+- 50 components, plain ES modules, no build step, no dependencies.
+- Five themes (Ink, Night ink, Sodium, Gold, Blueprint). A theme is one attribute.
 - Use one small piece or a whole scene with the same three lines.
 - Every component describes itself (`meta`), so the gallery and the adjust panel build their controls automatically.
 
@@ -24,7 +24,27 @@ npm run serve        # then open http://localhost:8080/gallery/
 npm test             # static checks: themes, tokens, component meta, records
 ```
 
-`gallery/` has every component with live controls and a copy button. `gallery/matrix.html` shows each piece in each theme side by side. `demos/` has the three scenes as full pages.
+`gallery/` has every component with live controls and a copy button. `gallery/matrix.html` shows each piece in each theme side by side. `demos/` has the scenes as full pages.
+
+## The gimbal
+
+`<fui-gimbal>` is a 3D gyroscope that draws itself, spins up, locks and opens like an eye onto whatever is inside it. It is drawn with about 130 lines of plain WebGL, not a 3D library. `wire` leaves only the lines, which are white in the `blueprint` theme.
+
+```html
+<fui-gimbal intro open><fui-orb seed="REL"></fui-orb></fui-gimbal>
+<fui-gimbal wire open data-fui-theme="blueprint"><img src="relic.jpg" alt=""></fui-gimbal>
+<fui-gimbal-archive src="records/heroes.json" intro></fui-gimbal-archive>
+```
+
+| File | Job |
+| --- | --- |
+| `src/objects/gimbal-motion.js` | The choreography as pure maths: three numbers in, one matrix per moving part out. Tested without a browser. |
+| `src/objects/gimbal-engine.js` | Draws a model in a given pose. Knows nothing about time or props. |
+| `src/objects/gimbal.js` | The element: props, dragging, loading, events. |
+| `src/scenes/gimbal-archive.js` | The Memory Archive built on it. |
+| `tools/bake-model.py` | Turns CAD parts (STL) into the model file. |
+
+`demos/gimbal.html` scrubs the opening frame by frame, `demos/gimbal-archive.html` is the full scene, and `demos/blueprints.html` has the iris core and gripper drawings with the metal knob, toggle, key and bezel.
 
 ## Use it
 
@@ -81,11 +101,11 @@ Each layer imports only from layers below it.
 | --- | --- | --- |
 | Tokens and themes | Colour, type, stroke, motion, texture as CSS variables | `tokens.css`, `themes/ink.css` |
 | Core | Behaviour with no visuals | seed, shared animation loop, scroll stage, quiet states, theme helpers |
-| Marks | Static SVG shapes | `fui-tick-row`, `fui-bracket`, `fui-crosshair`, `fui-chevrons`, `fui-tag` |
-| Instruments | Marks arranged to show a value | `fui-reticle`, `fui-pitch-scale`, `fui-dial`, `fui-clock` |
-| Objects | Rendered hero elements (canvas, WebGL) | `fui-iris`, `fui-orb` |
+| Marks | Static SVG shapes | `fui-tick-row`, `fui-bracket`, `fui-crosshair`, `fui-chevrons`, `fui-tag`, `fui-bezel` |
+| Instruments | Marks arranged to show a value | `fui-reticle`, `fui-pitch-scale`, `fui-dial`, `fui-clock`, `fui-knob`, `fui-toggle`, `fui-key` |
+| Objects | Rendered hero elements (canvas, WebGL) | `fui-iris`, `fui-orb`, `fui-gimbal`, `fui-blueprint` |
 | Blocks | Content layout | `fui-record-sheet`, `fui-caption`, `fui-proof-tile`, `fui-ticker`, `fui-index-list`, `fui-adjust-panel` |
-| Scenes | Complete compositions fed by records | `fui-iris-read`, `fui-fragments-ladder`, `fui-archive-hero` |
+| Scenes | Complete compositions fed by records | `fui-iris-read`, `fui-fragments-ladder`, `fui-archive-hero`, `fui-gimbal-archive` |
 | Atmospheres | Effect layers over a scene | `fui-atmosphere` kinds: rain, dust, grain, scan, sweep |
 
 Full prop tables: [docs/COMPONENTS.md](docs/COMPONENTS.md).
@@ -94,24 +114,24 @@ Full prop tables: [docs/COMPONENTS.md](docs/COMPONENTS.md).
 
 | Axis | Changes | Values |
 | --- | --- | --- |
-| Theme | Colour, type, stroke | `ink`, `night`, `sodium`, `gold` |
+| Theme | Colour, type, stroke | `ink`, `night`, `sodium`, `gold`, `blueprint` |
 | Atmosphere | Effect layers | rain, dust, grain, scan, sweep |
 | Variant | Structure of one component | `fui-iris` pattern: fibre, wisp, burst, stroma; `fui-orb` texture: glyph, emblem |
 
-A **preset** names a theme and atmospheres together (`noir`, `sodium-rain`, `golden-hour`, `gilt`, `hologram`, `ink`): `applyPreset(el, 'noir')`. See [docs/THEMING.md](docs/THEMING.md).
+A **preset** names a theme and atmospheres together (`noir`, `sodium-rain`, `golden-hour`, `gilt`, `hologram`, `ink`, `blueprint`): `applyPreset(el, 'noir')`. See [docs/THEMING.md](docs/THEMING.md).
 
 ## Layout
 
 ```
 src/
-  tokens/       tokens.css, themes/{ink,night,sodium,gold,all}.css, tokens.json
+  tokens/       tokens.css, themes/{ink,night,sodium,gold,blueprint,all}.css, tokens.json
   core/         seed, theme, loop, quiet, scroll-stage, base (FuiElement)
   marks/ instruments/ objects/ blocks/ scenes/ atmospheres/
   presets.js  registry.js  index.js
 records/        projects.json, the single source of project facts
 gallery/        live docs, playground and style matrix
-demos/          the three scenes as pages
-assets/         emblem.png
+demos/          the scenes as pages, plus the gimbal and blueprint sheets
+assets/         emblem.png, media/, models/gimbal.json
 docs/           THEMING, CONTRIBUTING, ADOPTING, COMPONENTS
 tests/ tools/   static checks, doc generator, screenshot script
 ```

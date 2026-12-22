@@ -2,8 +2,8 @@ import '../src/index.js';
 import { registry, categories, presets, applyPreset, setTheme } from '../src/index.js';
 
 const $ = (id) => document.getElementById(id);
-const THEMES = ['ink', 'night', 'sodium', 'gold'], ATMOS = ['none', 'rain', 'dust', 'grain', 'scan', 'sweep'];
-const DEMOS = { 'fui-iris-read': 'iris-read', 'fui-fragments-ladder': 'fragments-ladder', 'fui-archive-hero': 'archive-hero', 'fui-hybrid': 'hybrid', 'fui-relic-reticle': 'relic-reticle' };
+const THEMES = ['ink', 'night', 'sodium', 'gold', 'blueprint'], ATMOS = ['none', 'rain', 'dust', 'grain', 'scan', 'sweep'];
+const DEMOS = { 'fui-iris-read': 'iris-read', 'fui-fragments-ladder': 'fragments-ladder', 'fui-archive-hero': 'archive-hero', 'fui-hybrid': 'hybrid', 'fui-gimbal-archive': 'gimbal-archive', 'fui-relic-reticle': 'relic-reticle' };
 const fill = (sel, list) => (sel.innerHTML += list.map((v) => `<option>${v}</option>`).join(''));
 fill($('theme'), THEMES); fill($('atmos'), ATMOS); fill($('preset'), Object.keys(presets));
 

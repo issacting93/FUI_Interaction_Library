@@ -9,6 +9,7 @@ export const presets = {
   noir: { theme: 'night', atmospheres: ['rain', 'grain', 'scan'], summary: 'Night ink with rain and film grain.' },
   'sodium-rain': { theme: 'sodium', atmospheres: ['rain', 'grain', 'scan'], summary: 'Amber instruments through rain.' },
   'golden-hour': { theme: 'sodium', atmospheres: ['dust', 'sweep'], summary: 'Warm dust and a slow sweep.' },
+  blueprint: { theme: 'blueprint', atmospheres: ['grain'], summary: 'White line work on black, as on a technical sheet.' },
   gilt: { theme: 'gold', atmospheres: ['dust', 'grain'], summary: 'Gilt lines on umber with drifting dust.' },
   hologram: { theme: 'night', atmospheres: ['scan', 'sweep'], summary: 'Scanlines and a sweeping band.' },
 };

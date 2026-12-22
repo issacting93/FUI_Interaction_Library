@@ -45,6 +45,9 @@ The 20 Blade Runner pages become the `presets` list instead of 20 files.
 | Blade Runner variants | `fui-atmosphere` and `presets` |
 | Emblem wrap, emblem orb | `fui-orb texture="emblem"` |
 | Fragments ladder: Iris | `fui-iris`, `fui-iris-read` |
+| Memory Archive: relic reticle (gimbal version) | `fui-gimbal`, `fui-gimbal-archive`, `fui-bezel`, `fui-knob`, `fui-toggle`, `fui-key` |
+| Memory Archive: gyroscope opening | `demos/gimbal.html` |
+| Orbital Iris Core and Gripper Claw sheets | `fui-blueprint` |
 
 ## Ported from the artifacts
 

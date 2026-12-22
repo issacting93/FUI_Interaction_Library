@@ -20,6 +20,7 @@ A component is **imported** when its look is artwork: the source SVG is kept pat
 | `fui-wing-reticle` | pasted visor artwork; wings slide, matrix pulses |
 | `fui-emblem` | the mech crest's source paths; layers fold and turn |
 | `fui-nib-dial` | the 36-blade dial; blades are lit and clicked |
+| `fui-blueprint` | the Orbital Iris Core and Gripper Claw sheets, path for path; blades, rods and jaws move |
 
 | Code-drawn | The value that reshapes it |
 |---|---|
@@ -28,6 +29,8 @@ A component is **imported** when its look is artwork: the source SVG is kept pat
 | `fui-dial`, `fui-cyberpunk-dial`, `fui-geared-reticle`, `fui-range-ring`, `fui-signal-wheel`, `fui-radar`, `fui-helm-dial` | count, teeth, rings, value, sweep |
 | `fui-iris`, `fui-orb`, `fui-aperture`, `fui-halo`, `fui-karbandi` | seed, blades, divisions, noise |
 | `fui-blade-ring`, `fui-forge` | cell count, generated bands |
+| `fui-gimbal` | clock, turns and openness pose a baked CAD model |
+| `fui-bezel`, `fui-knob`, `fui-toggle`, `fui-key` | box size, stop, state |
 
 ## Audit, 21 December
 

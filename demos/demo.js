@@ -6,7 +6,7 @@ const q = new URLSearchParams(location.search), root = document.documentElement;
 if (q.get('theme')) setTheme(q.get('theme'));
 else if (!root.hasAttribute('data-fui-theme')) setTheme('ink');
 const scene = document.querySelector('[data-scene]');
-for (const k of ['pattern', 'object', 'texture']) if (q.get(k)) scene.setAttribute(k, q.get(k));
+for (const k of ['pattern', 'object', 'texture', 'wire']) if (q.get(k)) scene.setAttribute(k, q.get(k));
 if (q.get('adjust') === '0') scene.removeAttribute('adjust');
 const pre = q.get('preset');
 if (pre && presets[pre]) {
