@@ -13,11 +13,13 @@ export const LAYERS = { hardware: 'Hardware', readouts: 'Readouts', background: 
 export const LOOKS = { white: 'blueprint', ink: 'ink', red: 'red' };
 
 const quiet = { hardware: 'off', background: 'off' };
-/** Named sets of choices. Anything a preset leaves out comes from `gimbal`, the default. */
+/** The preset a page opens with when none is named. */
+export const DEFAULT = 'relic';
+/** Named sets of choices. Anything a preset leaves out comes from `gimbal`. */
 export const ARCHIVES = {
   gimbal: { orb: 'glass', frame: 'gimbal', nav: 'ring', look: 'white', hardware: 'on', readouts: 'on', background: 'on', intro: 'on', list: 'on', fragments: 'off' },
   six: { nav: 'orbs' },
-  relic: { frame: 'relic', look: 'red' },
+  relic: { frame: 'relic', look: 'red', hardware: 'off' },
   halo: { frame: 'halo', look: 'ink' },
   reticle: { orb: 'glyph', frame: 'reticle', look: 'ink', ...quiet },
   ladder: { orb: 'glyph', frame: 'reticle', nav: 'ladder', look: 'ink', ...quiet },
@@ -30,16 +32,16 @@ export const ARCHIVES = {
 export const KEYS = [...Object.keys(SLOTS), ...Object.keys(LAYERS)];
 export const valid = (key, v) => (key === 'preset' ? v in ARCHIVES : key in SLOTS ? v in SLOTS[key].options : key in LAYERS && (v === 'on' || v === 'off'));
 
-/** Fill in every choice: the default, then the preset, then what was set by hand. Unknown values are ignored. */
+/** Fill in every choice: the base, then the preset, then what was set by hand. Unknown values are ignored. */
 export function resolve(given = {}) {
-  const preset = valid('preset', given.preset) ? given.preset : 'gimbal', out = { ...ARCHIVES.gimbal, ...ARCHIVES[preset], preset };
+  const preset = valid('preset', given.preset) ? given.preset : DEFAULT, out = { ...ARCHIVES.gimbal, ...ARCHIVES[preset], preset };
   for (const k of KEYS) if (valid(k, given[k])) out[k] = given[k];
   return out;
 }
 /** The shortest link that gives these choices back: the preset, then only what differs from it. */
 export function toQuery(choices) {
   const base = resolve({ preset: choices.preset }), q = new URLSearchParams();
-  if (choices.preset !== 'gimbal') q.set('preset', choices.preset);
+  if (choices.preset !== DEFAULT) q.set('preset', choices.preset);
   for (const k of KEYS) if (choices[k] !== base[k]) q.set(k, choices[k]);
   return q.toString();
 }

@@ -1,7 +1,7 @@
 import { FuiElement, define, injectCSS, loadRecords, filterRecords, pad, esc } from '../core/base.js';
 import { frame, still } from '../core/loop.js';
 import { createArchive } from '../archive/state.js';
-import { SLOTS, LAYERS, ARCHIVES, LOOKS, KEYS, resolve, toQuery, fromQuery } from '../archive/options.js';
+import { SLOTS, LAYERS, ARCHIVES, DEFAULT, LOOKS, KEYS, resolve, toQuery, fromQuery } from '../archive/options.js';
 import { mountFrame } from '../archive/frames.js';
 import { NAVS } from '../archive/navs.js';
 import { LAYER_PARTS } from '../archive/layers.js';
@@ -95,7 +95,7 @@ export class FuiMemoryArchive extends FuiElement {
       filter: { type: 'string', default: '', summary: 'key:value filter for the records round the orb, for example tier:hero. The index always lists all of them.' },
       base: { type: 'string', default: '', summary: 'Prefix for the records’ image and video paths.' },
       index: { type: 'number', min: 0, max: 99, step: 1, default: 0, summary: 'Current record.' },
-      preset: { type: 'enum', options: Object.keys(ARCHIVES), default: 'gimbal', summary: 'A named set of choices. See src/archive/options.js.' },
+      preset: { type: 'enum', options: Object.keys(ARCHIVES), default: DEFAULT, summary: 'A named set of choices. See src/archive/options.js.' },
       orb: slot('orb', 'Surface of the orb.'), frame: slot('frame', 'What stands round it.'), nav: slot('nav', 'How to move between records.'), look: slot('look', 'Colours.'),
       hardware: layer('Metal border and knobs. Wide screens only.'), readouts: layer('Title and record count.'), background: layer('Contours and grain.'), intro: layer('Play the opening.'), list: layer('All projects, under the archive.'), fragments: layer('The smaller projects on a ladder, under the archive.'),
       settings: { type: 'boolean', default: false, summary: 'Show the settings panel. For designing, not for visitors.' },

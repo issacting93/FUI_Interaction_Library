@@ -60,7 +60,7 @@ npm test             # static checks: themes, tokens, component meta, records
 | `nav` | `ring`, `orbs` (each record is an orb that docks in the core), `ladder` (scroll), `dial` (years) |
 | `look` | `white`, `ink`, `red` |
 
-Layers are `on` or `off`: `hardware`, `readouts`, `background`, `intro`, `list`, `fragments`. Presets: `gimbal`, `six`, `relic`, `halo`, `reticle`, `ladder`, `hybrid`, `wreath`, `crown`, `housing`, `bare`.
+Layers are `on` or `off`: `hardware`, `readouts`, `background`, `intro`, `list`, `fragments`. Presets: `relic` (the default), `gimbal`, `six`, `halo`, `reticle`, `ladder`, `hybrid`, `wreath`, `crown`, `housing`, `bare`.
 
 `settings` shows the switchboard and `link` keeps the choices in the page address. Leave both off for visitors. `demos/memory-archive.html` has them on.
 

@@ -865,7 +865,7 @@ Import: `src/scenes/memory-archive.js`
 | `filter` | string | "" | key:value filter for the records round the orb, for example tier:hero. The index always lists all of them. |
 | `base` | string | "" | Prefix for the records’ image and video paths. |
 | `index` | number 0 to 99 | 0 | Current record. |
-| `preset` | gimbal / six / relic / halo / reticle / ladder / hybrid / wreath / crown / housing / bare | "gimbal" | A named set of choices. See src/archive/options.js. |
+| `preset` | gimbal / six / relic / halo / reticle / ladder / hybrid / wreath / crown / housing / bare | "relic" | A named set of choices. See src/archive/options.js. |
 | `orb` |  / glass / glyph / emblem | "" | Surface of the orb. Empty follows the preset. |
 | `frame` |  / gimbal / relic / reticle / halo / wreath / crown / housing / none | "" | What stands round it. Empty follows the preset. |
 | `nav` |  / ring / orbs / ladder / dial | "" | How to move between records. Empty follows the preset. |
