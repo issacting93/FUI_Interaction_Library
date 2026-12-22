@@ -135,6 +135,18 @@ ok(`${recs.length} records have the fields the blocks read`);
   ok(`${plates} cinema plates and 60 screens are repeatable, token-only and use real props`);
 }
 
+// 5c. gear trains mesh: where two wheels touch, a tooth must face a gap, before and after turning
+{
+  const { planets, gearPath } = await import(pathToFileURL(join(root, 'src/gen/gear.js'))); let n = 0;
+  const off = (x) => Math.abs(x - Math.round(x) ) , half = (x) => Math.abs(off(x) - .5);
+  for (let T = 8; T <= 48; T++) for (const k of [2, 3]) {
+    const ring = T * Math.max(k, Math.ceil((k === 2 ? 44 : 60) / T)), z = Math.max(5, Math.round(ring * .19)), sun = ring - 2 * z, g = planets(ring, sun, 4); n++;
+    if (/NaN/.test(gearPath(z, 60))) fail(`gear ${z}: a coordinate is missing`);
+    for (const s of [0, 13.7, 201]) { const t = g.turn(s); for (const p of g.at) { const a = (p.a - t.sun) * sun / 360, b = (p.a + 180 - p.turn - t.planet) * z / 360, c = (p.a - p.turn - t.planet) * z / 360, d = (p.a - g.ring - t.ring) * ring / 360; if (half(a + b) > 1e-6 || half(c - d) > 1e-6) fail(`gears ${ring}/${z}/${sun}: teeth collide at ${p.a.toFixed(0)} degrees`); } }
+  }
+  ok(`${n} gear trains mesh`);
+}
+
 // 6. imported art keeps its geometry and carries no paint of its own
 {
   const { readdirSync } = await import('node:fs');

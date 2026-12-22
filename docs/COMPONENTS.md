@@ -321,7 +321,7 @@ Import: `src/instruments/clock.js`
 
 ### `<fui-geared-reticle>`
 
-Three counter-rotating gear rings round a crosshair. Each ring turns by the ratio of its teeth, so the pattern drifts and realigns. Lock it to stop and show the signal mark.
+A crosshair inside a working gear train: a toothed ring, four planet wheels and a sun gear that mesh and turn at their true ratios. Click or set locked to stop it; four pawls drop into the rim.
 
 Import: `src/instruments/geared-reticle.js`
 
@@ -331,13 +331,13 @@ Import: `src/instruments/geared-reticle.js`
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `teeth` | number 8 to 48 | 24 | Teeth on the outer ring. The inner rings have fewer. |
+| `teeth` | number 8 to 48 | 24 | Teeth on the outer rim. The wheels inside follow it. |
 | `speed` | number 0 to 4 | 1 | Turning speed. 0 stops it. |
-| `locked` | boolean | false | Stop and show the lock mark. |
+| `locked` | boolean | false | Stop and drop the pawls. |
 
 ### `<fui-cyberpunk-dial>`
 
-A multi-ring dial: each ring turns at its own rate, with a readout of the value in degrees. Set value to take it over from the auto-rotation. An occasional glitch nudges one ring.
+A heading dial built from rings of solid slabs, cells, codes, combs and rails, each turning at its own rate around a large readout. The pointer reads the outer scale. Set value to take it over from the auto-rotation.
 
 Import: `src/instruments/cyberpunk-dial.js`
 
@@ -349,12 +349,12 @@ Import: `src/instruments/cyberpunk-dial.js`
 | --- | --- | --- | --- |
 | `rings` | number 2 to 6 | 4 | Number of rings. |
 | `value` | number -1 to 360 | -1 | Heading in degrees. -1 keeps the auto-rotation. |
-| `glitch` | boolean | true | Occasional one-frame offset on a ring. |
+| `glitch` | boolean | true | Occasional short offset on two rings and the readout. |
 | `seed` | string | "FUI" | Seeds the ring patterns. |
 
 ### `<fui-signal-wheel>`
 
-A draggable wheel that reads two things at once: the angle is polarity (-1 to 1), the distance from the centre is likelihood (0 to 1). Fires fui-input while you drag. Arrow keys nudge it.
+A draggable wheel that reads two things at once: the angle is polarity (-1 to 1), the distance from the centre is likelihood (0 to 1). A field of dots swells around the marker and the rim fills with the polarity. Fires fui-input while you drag. Arrow keys nudge it.
 
 Import: `src/instruments/signal-wheel.js`
 
@@ -369,7 +369,7 @@ Import: `src/instruments/signal-wheel.js`
 
 ### `<fui-radar>`
 
-A rotating radar: range rings, a sweep with a fading trail, and blips that light as the sweep passes and fade after.
+A plan position radar: terrain contours under range rings, a sweep with a smooth fading trail, and tracked contacts that flare as it passes. The nearest contacts carry a leader and a code.
 
 Import: `src/instruments/radar.js`
 
@@ -381,7 +381,7 @@ Import: `src/instruments/radar.js`
 | --- | --- | --- | --- |
 | `blips` | number 0 to 40 | 8 | Number of targets. |
 | `speed` | number 0 to 4 | 1 | Sweep speed. 0 stops it. |
-| `seed` | string | "FUI" | Where the targets sit. |
+| `seed` | string | "FUI" | Where the targets and the terrain sit. |
 
 ### `<fui-heading-tape>`
 

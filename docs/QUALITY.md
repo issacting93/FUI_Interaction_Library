@@ -33,6 +33,8 @@ A component is **imported** when its look is artwork: the source SVG is kept pat
 | `fui-holo`, `fui-eclipse`, `fui-rotor` | model, seed, angle, depth |
 | `fui-dress` | the size and place of the panels and hero it measures |
 
+22 December: `fui-geared-reticle`, `fui-cyberpunk-dial`, `fui-radar` and `fui-signal-wheel` were redrawn on `FuiPlot` with mass, stroke lettering and a simpler drawing below 250px.
+
 In `fui-cinema` each plate has its own lead, so check 3 is read per plate.
 
 ## Audit, 21 December
