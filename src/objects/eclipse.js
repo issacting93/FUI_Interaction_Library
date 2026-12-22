@@ -32,7 +32,7 @@ export class FuiEclipse extends FuiElement {
     x.putImageData(im, 0, 0); return cv;
   }
   paint(time) {
-    const w = this.offsetWidth; if (!w) return; const d = this.pixelRatio || Math.min(3, Math.max(1.5, devicePixelRatio || 1)), W = Math.round(w * d), cv = this.firstChild; if (cv.width !== W) cv.width = cv.height = W;
+    const w = this.offsetWidth; if (!w) return; const d = this.pixelRatio || Math.min(3, Math.max(1.5, devicePixelRatio || 1)), W = Math.round(w * d), cv = this.firstChild; if (cv.width !== W || cv.height !== W) cv.width = cv.height = W;
     const x = cv.getContext('2d'), c = (this._tk = time && this._tk || tokens(this, { ink: 'ink', hot: 'signal-3', deep: 'signal-2', sf: 'surface' })), S = W / 1000, r = seed(this.get('seed')), v = this.get('value'), n = this.get('rays');
     x.setTransform(S, 0, 0, S, W / 2, W / 2); x.clearRect(-500, -500, 1000, 1000);
     const glow = x.createRadialGradient(0, 0, 60, 0, 0, 330); glow.addColorStop(0, rgba(c.ink, .34)); glow.addColorStop(.5, rgba(c.deep, .1)); glow.addColorStop(1, rgba(c.deep, 0)); x.fillStyle = glow; x.fillRect(-500, -500, 1000, 1000);
@@ -43,7 +43,7 @@ export class FuiEclipse extends FuiElement {
     for (let i = 0; i < 180; i++) { const a = i * TAU / 180, L = i % 15 ? 6 : 16; x.beginPath(); x.moveTo(480 * Math.cos(a), 480 * Math.sin(a)); x.lineTo((480 + L) * Math.cos(a), (480 + L) * Math.sin(a)); x.lineWidth = i % 15 ? 1.2 : 2.6; x.strokeStyle = rgba(c.ink, i % 15 ? .4 : .9); x.stroke(); }
     // dark body with two crescents; the phase slides the mask that shapes them
     x.beginPath(); x.arc(0, 0, 222, 0, TAU); x.fillStyle = rgba(c.sf, .94); x.fill();
-    const layer = (this._l ||= document.createElement('canvas')); if (layer.width !== W) layer.width = layer.height = W; const y = layer.getContext('2d');
+    const layer = (this._l ||= document.createElement('canvas')); if (layer.width !== W || layer.height !== W) layer.width = layer.height = W; const y = layer.getContext('2d');
     for (const q of [-1, 1]) {
       y.setTransform(1, 0, 0, 1, 0, 0); y.clearRect(0, 0, W, W); y.setTransform(S, 0, 0, S, W / 2, W / 2); y.rotate(.5 * q + (q > 0 ? .3 : -.1)); const R = q > 0 ? 205 : 168, off = q * (26 + v * 150), lg = y.createLinearGradient(q * R, -R, q * R * .2, R);
       lg.addColorStop(0, rgba(c.deep, .2)); lg.addColorStop(.4, rgba(c.hot, 1)); lg.addColorStop(.62, rgba(c.ink, .95)); lg.addColorStop(1, rgba(c.deep, 0)); y.fillStyle = lg; y.beginPath(); y.arc(0, 0, R, 0, TAU); y.fill(); y.globalCompositeOperation = 'destination-out'; y.beginPath(); y.arc(-off, q * -14, R * 1.01, 0, TAU); y.fill();
