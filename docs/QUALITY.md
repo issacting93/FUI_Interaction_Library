@@ -4,7 +4,7 @@ Every component is held to the same seven checks. `gallery/review.html` shows th
 
 1. Reads at 190px and at 600px: no detail collapses, nothing overflows its box.
 2. Has at least three line weights or tones, not one uniform hairline.
-3. One accent at most, used for the thing that is live.
+3. One lead accent (`signal`) at most, used for the thing that is live. Support accents (`signal-2`, `signal-3`) only from detail 2: readings and leaders, limits and status lights.
 4. Symmetric where the form implies symmetry.
 5. Holds in every theme with no colour of its own.
 6. Does something: a value, a state or a pointer changes it.
@@ -28,6 +28,7 @@ A component is **imported** when its look is artwork: the source SVG is kept pat
 | `fui-dial`, `fui-cyberpunk-dial`, `fui-geared-reticle`, `fui-range-ring`, `fui-signal-wheel`, `fui-radar`, `fui-helm-dial` | count, teeth, rings, value, sweep |
 | `fui-iris`, `fui-orb`, `fui-aperture`, `fui-halo`, `fui-karbandi` | seed, blades, divisions, noise |
 | `fui-blade-ring`, `fui-forge` | cell count, generated bands |
+| `fui-dress` | the size and place of the panels and hero it measures |
 
 ## Audit, 21 December
 

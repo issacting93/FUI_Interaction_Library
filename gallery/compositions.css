@@ -88,3 +88,31 @@ select:focus-visible,a:focus-visible{outline:2px solid var(--fui-signal);outline
 .s6 fui-caption{width:100%;align-items:flex-start}
 .s6 fui-caption h3{padding:0;font-size:9cqw}
 .s6 fui-caption p{padding:0;font-size:3.2cqw}
+
+/* ---------- detail: plates, modules and the dressing (fui-dress) ---------- */
+.screen .bar{z-index:7}
+.mods{letter-spacing:.12em;text-transform:uppercase;container-type:inline-size;width:100%;display:grid;gap:8px}
+.mods .fx-mod .fx-mh{font-size:max(7px,4.2cqw)}
+.mods .fx-meters>div{font-size:max(7px,4cqw)}
+.mods .fx-grow{height:max(48px,30cqw);max-height:none;flex:none}
+body[data-detail="1"] .mods{display:none}
+.p{z-index:3}.p fui-record-sheet,.p fui-record-sheet *,.p fui-index-list,.p fui-caption,.p fui-caption *{max-width:none;background:transparent}
+.s1 .p{width:20cqw;display:grid;gap:1.4cqw;align-content:start;padding-top:14px}
+.s1 .tl{left:3cqw;top:10%}.s1 .tr{right:3cqw;top:10%}.s1 .bl{left:3cqw;bottom:6%}.s1 .br{right:3cqw;bottom:6%;width:20cqw}
+.s1 .p fui-record-sheet,.s1 .p fui-caption{position:static;width:auto;inset:auto}
+.s1 .tr fui-record-sheet{justify-self:end}
+.s1 fui-relic-reticle{--fui-relic-size:44cqw;top:47%}.s1 fui-orb{--fui-orb-size:16cqw;top:47%}
+.s1 .tape{left:27cqw;right:27cqw;bottom:1.6cqw}
+.s1 .idx fui-index-list button{min-height:0;padding:4px}
+.s2 .inst{--fui-dial-size:15cqw;--fui-radar-size:15cqw;--fui-compass-size:15cqw}
+body[data-detail="1"] .s2 .inst{--fui-dial-size:20cqw;--fui-radar-size:20cqw;--fui-compass-size:20cqw}
+.s3 .p{width:18cqw;display:grid;gap:1.4cqw;padding-top:14px}.s3 .l{top:14%}.s3 .r{top:14%}
+.s3 .r .mods{text-align:left}
+.s3 fui-pitch-scale{--fui-pitch-width:50cqw}
+.s3 .note{left:50%;transform:translateX(-50%);bottom:3%;text-align:center;max-width:36cqw;background:var(--fui-surface);padding:2px 10px;margin:0;z-index:3}
+.s3 .stamp{right:3cqw;bottom:5%}
+.s4 .hero fui-halo{--fui-halo-size:min(26cqw,100%)}.s4 .hero fui-orb{--fui-orb-size:12cqw}
+.s5 .p{padding-top:14px}.s5 .l{top:12%;width:18cqw}.s5 .r{top:12%;width:18cqw;display:grid;gap:2cqw}
+.s5 fui-badge{--fui-badge-size:18cqw}.s5 fui-signal-wheel{--fui-dial-size:18cqw}.s5 fui-karbandi{--fui-karbandi-size:15cqw;justify-self:center}
+.s5 fui-geared-reticle{--fui-reticle-size:36cqw}.s5 fui-chevrons{top:2%}
+.s6 .eye fui-dress{inset:0 -12cqw}

@@ -80,16 +80,33 @@ ok(`${recs.length} records have the fields the blocks read`);
   const { compose, CONTEXTS } = await import(pathToFileURL(join(root, 'src/gen/compose.js')));
   const { checkSpec, checkScreen } = await import(pathToFileURL(join(root, 'src/gen/rules.js')));
   let specs = 0, screens = 0;
-  for (let i = 0; i < 300; i++) {
-    for (const sp of [forgeSpec('T' + i, { density: (i % 11) / 10 }), reroll(forgeSpec('T' + i), 'R' + i, { lock: [0] })]) {
-      specs++; for (const r of checkSpec(sp)) if (!r.pass) fail(`forge ${sp.seed}: ${r.id} ${r.rule} (${r.note})`);
+  for (const detail of [1, 2, 3]) for (let i = 0; i < 300; i++) {
+    for (const sp of [forgeSpec('T' + i, { density: (i % 11) / 10, detail }), reroll(forgeSpec('T' + i, { detail }), 'R' + i, { lock: [0] })]) {
+      specs++; for (const r of checkSpec(sp)) if (!r.pass) fail(`forge ${sp.seed} detail ${detail}: ${r.id} ${r.rule} (${r.note})`);
     }
   }
   const recs2 = JSON.parse(readFileSync(join(root, 'records/all.json'), 'utf8'));
-  for (const id of Object.keys(CONTEXTS)) for (let i = 0; i < 40; i++) {
-    const { html, plan } = compose(id, 'S' + i, { records: recs2 }); screens++;
-    for (const r of checkScreen(plan, html)) if (!r.pass) fail(`screen ${id}/S${i}: ${r.id} ${r.rule} (${r.note})`);
+  for (const detail of [1, 2, 3]) for (const id of Object.keys(CONTEXTS)) for (let i = 0; i < 40; i++) {
+    const { html, plan } = compose(id, 'S' + i, { records: recs2, detail }); screens++;
+    if (/NaN|undefined/.test(html)) fail(`screen ${id}/S${i} detail ${detail}: a value is missing in the markup`);
+    if (compose(id, 'S' + i, { records: recs2, detail }).html !== html) fail(`screen ${id}/S${i} detail ${detail}: the same seed gave two designs`);
+    for (const r of checkScreen(plan, html)) if (!r.pass) fail(`screen ${id}/S${i} detail ${detail}: ${r.id} ${r.rule} (${r.note})`);
   }
+  // the dressing: tokens only, repeatable, never the lead accent (that belongs to the hero)
+  const { drawDress } = await import(pathToFileURL(join(root, 'src/gen/dress.js')));
+  const dressCSS = readFileSync(join(root, 'src/atmospheres/dress.js'), 'utf8');
+  if (/var\(--fui-signal\)/.test(dressCSS)) fail('fui-dress uses the lead accent');
+  let dressed = 0;
+  for (const [w, h] of [[1600, 900], [900, 600], [390, 760], [120, 80]]) for (const round of [true, false]) for (const detail of [1, 2, 3]) for (let i = 0; i < 10; i++) {
+    const m = { w, h, hero: { x: w * .35, y: h * .3, w: w * .3, h: h * .4, round }, panels: [{ x: w * .02, y: h * .1, w: w * .22, h: h * .8, label: 'A' }, { x: w * .76, y: h * .1, w: w * .22, h: h * .8, label: 'B' }], bars: [{ x: 0, y: 0, w, h: h * .05 }] };
+    const s = drawDress(m, { seed: 'D' + i, detail }), at = `dress ${w}x${h} D${i} detail ${detail}`; dressed++;
+    if (/NaN|undefined|Infinity/.test(s)) fail(`${at}: a coordinate is missing`);
+    if (/#[0-9a-f]{3,8}\b|gradient/i.test(s)) fail(`${at}: hard-coded paint`);
+    if (s !== drawDress(m, { seed: 'D' + i, detail })) fail(`${at}: the same seed gave two drawings`);
+    if (detail === 1 && s) fail(`${at}: detail 1 must draw nothing`);
+  }
+  for (const m of [{ w: 800, h: 500, hero: null, panels: [], bars: [] }]) if (/NaN|undefined/.test(drawDress(m, { seed: 'E', detail: 3 }))) fail('dress with nothing to fit: a coordinate is missing');
+  ok(`${dressed} dressings are token-only and repeatable`);
   ok(`${specs} forged pieces and ${screens} screens pass the guardrails`);
 }
 

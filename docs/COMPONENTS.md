@@ -544,6 +544,7 @@ Import: `src/objects/forge.js`
 | `seed` | string | "FORGE-01" | Any text. The same seed draws the same piece. |
 | `fold` | auto / 4 / 6 / 8 / 12 | "auto" | Symmetry. auto lets the seed choose. |
 | `density` | number 0 to 1 | 0.5 | How tightly the bands pack, 0 sparse to 1 dense. |
+| `detail` | number 1 to 3 | 1 | 1 hairlines only, 2 adds tone, weight and a second accent, 3 packs more bands in. |
 | `value` | number 0 to 95 | 0 | Which item of the accent band is lit. |
 | `spin` | boolean | true | Turn the digit rings, segments and lattices slowly. |
 | `spec` | json | object | A full plan from forgeSpec() or reroll(); when set it is drawn instead of the seed. |
@@ -749,3 +750,19 @@ Import: `src/atmospheres/atmosphere.js`
 | --- | --- | --- | --- |
 | `kind` | rain / dust / grain / scan / sweep / ink | "grain" | Which effect. |
 | `intensity` | number 0.2 to 2 | 1 | How strong. |
+
+### `<fui-dress>`
+
+The structure behind a screen. It measures its siblings and draws to fit them: a toned plate with heavy corners behind every [data-fui-panel], a beaded trace and capsules round the [data-fui-hero], leaders from each panel to the hero, and field detail only where there is empty room. Mark top and bottom bars with data-fui-bar. Detail 1 draws nothing.
+
+Import: `src/atmospheres/dress.js`
+
+```html
+<div style="position:relative;height:300px;background:var(--fui-surface)"><fui-dress seed="ARC-01"></fui-dress><div data-fui-hero="round" style="position:absolute;left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%)"></div><div data-fui-panel="Log" style="position:absolute;left:12px;top:70px;width:110px;height:160px"></div></div>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `seed` | string | "DRESS-01" | Any text. The same seed and layout draw the same dressing. |
+| `detail` | number 1 to 3 | 3 | 1 off, 2 plates, trace and leaders, 3 adds field detail in the empty areas. |
+| `pad` | number 0 to 40 | 0 | Extra room in px between a panel and its plate. |

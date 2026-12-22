@@ -8,6 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Doto:wght@900&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital@1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../src/tokens/themes/all.css">
 <link rel="stylesheet" href="compositions.css">
+<link rel="stylesheet" href="modules.css">
 <link rel="stylesheet" href="forge.css">
 </head>
 <body>
@@ -31,7 +32,8 @@
     <button id="sRoll" class="pri">Reroll</button>
     <label>Fold <select id="sFold"><option value="">auto</option></select></label>
     <label>Theme <select id="sTheme"><option value="">context</option><option>ink</option><option>night</option><option>sodium</option><option>gold</option></select></label>
-    <span class="grow"></span><button id="sLink">Copy link</button>
+    <label>Detail <select id="sDetail"><option value="1">1 · quiet</option><option value="2">2 · plates</option><option value="3" selected>3 · full</option></select></label>
+    <span class="grow"></span><button id="sImage">Render image</button><button id="sLink">Copy link</button>
   </div>
   <div class="fx-stage">
     <div class="fx-host" id="screenHost" data-atmos></div>
@@ -53,6 +55,7 @@
     <button id="fNew" class="pri">New piece</button><button id="fRoll">Reroll unlocked</button>
     <label>Fold <select id="fFold"><option value="">auto</option><option>4</option><option>6</option><option>8</option><option>12</option></select></label>
     <label>Density <input id="fDen" type="range" min="0" max="1" step=".05" value=".5"></label>
+    <label>Detail <select id="fDet"><option>1</option><option>2</option><option selected>3</option></select></label>
     <span class="grow"></span><button id="fTag">Copy tag</button><button id="fSvg">Download SVG</button>
   </div>
   <div class="fx-stage">

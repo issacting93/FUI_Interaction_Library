@@ -2,8 +2,8 @@
 
 Framework-free web components for futuristic UI: marks, instruments, objects, blocks, scenes and atmospheres, themed with CSS variables. Built from the portfolio artifacts (HUD Forge kit, Memory orb, Memory Archive, Fragments ladder, Iris), so every piece here has been used in a real page.
 
-- 21 components, plain ES modules, no build step, no dependencies.
-- Three themes (Ink, Night ink, Sodium). A theme is one attribute.
+- 44 components, plain ES modules, no build step, no dependencies.
+- Four themes (Ink, Night ink, Sodium, Gold). A theme is one attribute.
 - Use one small piece or a whole scene with the same three lines.
 - Every component describes itself (`meta`), so the gallery and the adjust panel build their controls automatically.
 
@@ -12,10 +12,33 @@ Framework-free web components for futuristic UI: marks, instruments, objects, bl
 `gallery/forge.html` generates new designs from the parts already here, in three layers:
 
 - **Contexts** (`src/gen/compose.js`): macro structure. Eight situations, each with references, a grid and the slot kinds it allows: Archive inspector (Blade Runner's Esper), CRT scan dashboard (Alien, Alien: Isolation), Scan visor (Metroid Prime), Flight HUD (Oblivion), Tactical table (The Expanse), Wrist device and Car dashboard (everyday), and Drone ground station (from a HUD sheet Zac sent). `compose('crt', 'NOS-04')` returns a screen and its plan.
-- **Forge** (`src/gen/forge.js`, `src/gen/parts.js`, `<fui-forge>`): micro structure. New radial instruments from 15 bands, 6 cores and 5 ornaments lifted from existing components (blade-ring, range-ring, luopan, karbandi, aperture, dial and others). `forgeSpec(seed)`, `reroll(spec, seed, { lock })`, `forgeSVG(spec)`.
-- **Rules** (`src/gen/rules.js`): 13 guardrails read off today's components and compositions (one fold, one accent, busy then quiet, one hero, size hierarchy, chrome on the edges, tokens only). `checkSpec` and `checkScreen` confirm every result; `npm test` runs them over many seeds.
+- **Forge** (`src/gen/forge.js`, `src/gen/parts.js`, `<fui-forge>`): micro structure. New radial instruments from 20 bands, 8 cores and 7 ornaments lifted from existing components (blade-ring, range-ring, luopan, karbandi, aperture, dial and others). `forgeSpec(seed)`, `reroll(spec, seed, { lock })`, `forgeSVG(spec)`.
+- **Rules** (`src/gen/rules.js`): 14 guardrails read off today's components and compositions (one fold, ranked accents, tone and weight, busy then quiet, one hero, size hierarchy, chrome on the edges, tokens only). `checkSpec` and `checkScreen` confirm every result; `npm test` runs them over many seeds.
+
+- **Dressing** (`src/gen/dress.js`, `<fui-dress>`): the structure behind a screen. It measures the panels and the hero, then draws plates, a beaded trace, leaders and field detail that fit them. It works on hand-made layouts too: mark the parts with `data-fui-hero`, `data-fui-panel="Label"` and `data-fui-bar`.
+- **Data modules** (`src/gen/modules.js`): sparkline, meters, spectrum, cell map, tape and table, for filling a panel. Their CSS is `gallery/modules.css`.
 
 The same seed always gives the same design.
+
+### Detail
+
+`detail` sets how much is drawn. The data on a screen stays the same at every level.
+
+| Detail | What you get |
+| --- | --- |
+| 1 | Hairlines, one accent, no backdrop. The original look, and the default for `<fui-forge>`. |
+| 2 | Bands with mass, panel plates, leaders, data modules, ranked accents. |
+| 3 | Tighter bands, and field detail where the screen is empty. The default for `compose()`. |
+
+### Save a screen as an image
+
+```sh
+npm run render -- --ctx=visor --seed=ARC-01                  # 3840 x 2160 PNG in renders/
+npm run render -- --all --seed=ARC-01 --finish=film          # all eight, with the film finish
+npm run render -- --ctx=crt --detail=2 --theme=gold --scale=3
+```
+
+`--finish=film` adds colour fringing toward the edges, a soft bloom, softer corners and grain. `--fringe=0` turns the fringing off. It needs Chrome or Chromium; set `CHROME=/path/to/chrome` if it is not found. The Render image button on the forge page opens the same view.
 
 ## Try it
 

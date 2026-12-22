@@ -42,6 +42,7 @@ import { FuiIrisRead } from './scenes/iris-read.js';
 import { FuiArchiveHero } from './scenes/archive-hero.js';
 import { FuiHybrid } from './scenes/hybrid.js';
 import { FuiAtmosphere } from './atmospheres/atmosphere.js';
+import { FuiDress } from './atmospheres/dress.js';
 
 export const registry = [
   FuiTickRow, FuiBracket, FuiCrosshair, FuiChevrons, FuiTag, FuiFrame, FuiBadge,
@@ -49,6 +50,6 @@ export const registry = [
   FuiIris, FuiOrb, FuiAperture, FuiHalo, FuiKarbandi, FuiEmblem, FuiBladeRing, FuiNibDial, FuiForge,
   FuiRecordSheet, FuiCaption, FuiProofTile, FuiTicker, FuiIndexList, FuiAdjustPanel,
   FuiFragmentsLadder, FuiIrisRead, FuiArchiveHero, FuiHybrid,
-  FuiAtmosphere,
+  FuiAtmosphere, FuiDress,
 ];
 export const categories = ['mark', 'instrument', 'object', 'block', 'scene', 'atmosphere'];

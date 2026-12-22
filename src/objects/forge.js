@@ -12,7 +12,7 @@ fui-forge .k{stroke-width:var(--fui-stroke-hair)}
 fui-forge .kh{stroke-width:var(--fui-stroke-regular)}
 fui-forge .ak{stroke-width:var(--fui-stroke-heavy)}
 /* hairlines stay hairlines at any size; a part that sets its own stroke-width keeps it in drawing units */
-fui-forge :is(.k,.kh,.ak,.cell){vector-effect:non-scaling-stroke}
+fui-forge :is(.k,.kh,.ak,.bk,.cell){vector-effect:non-scaling-stroke}
 fui-forge [stroke-width]{vector-effect:none}
 fui-forge .sp{transform-box:view-box;transform-origin:0 0;animation:fui-forge-spin var(--d,180s) linear infinite var(--dir,normal)}
 fui-forge[spin=false] .sp{animation:none}
@@ -28,6 +28,7 @@ export class FuiForge extends FuiElement {
       seed: { type: 'string', default: 'FORGE-01', summary: 'Any text. The same seed draws the same piece.' },
       fold: { type: 'enum', options: ['auto', '4', '6', '8', '12'], default: 'auto', summary: 'Symmetry. auto lets the seed choose.' },
       density: { type: 'number', min: 0, max: 1, step: .05, default: .5, summary: 'How tightly the bands pack, 0 sparse to 1 dense.' },
+      detail: { type: 'number', min: 1, max: 3, step: 1, default: 1, summary: '1 hairlines only, 2 adds tone, weight and a second accent, 3 packs more bands in.' },
       value: { type: 'number', min: 0, max: 95, step: 1, default: 0, summary: 'Which item of the accent band is lit.' },
       spin: { type: 'boolean', default: true, summary: 'Turn the digit rings, segments and lattices slowly.' },
       spec: { type: 'json', default: null, summary: 'A full plan from forgeSpec() or reroll(); when set it is drawn instead of the seed.' },
@@ -39,7 +40,7 @@ export class FuiForge extends FuiElement {
   }
   propChanged() { this.invalidate(); }
   /** The plan being drawn (from spec, or from seed/fold/density). */
-  get plan() { return this.get('spec') || forgeSpec(this.get('seed'), { fold: this.get('fold'), density: this.get('density') }); }
+  get plan() { return this.get('spec') || forgeSpec(this.get('seed'), { fold: this.get('fold'), density: this.get('density'), detail: this.get('detail') }); }
   update() {
     const spec = this.plan, { svg, items } = drawForge(spec, { value: this.get('value') });
     this._items = items; this._spec = spec;

@@ -21,6 +21,7 @@ import './scenes/fragments-ladder.js';
 import './scenes/iris-read.js';
 import './scenes/archive-hero.js';
 import './atmospheres/atmosphere.js';
+import './atmospheres/dress.js';
 
 export * from './core/index.js';
 export { presets, applyPreset } from './presets.js';

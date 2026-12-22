@@ -33,7 +33,10 @@ Semantic tokens every theme must define (`src/tokens/tokens.json`, enforced by `
 | --- | --- |
 | `surface`, `panel` | page and card backgrounds |
 | `ink`, `dim`, `line` | text and line art, quiet text, hairlines |
-| `signal` | the one accent colour |
+| `signal` | the lead accent: the one live thing, on the hero only |
+| `signal-2` | the support accent: current readings, and leaders from panels to the hero |
+| `signal-3` | the third accent: limits and status lights |
+| `plate` | how strongly a toned plate shows behind a panel (0 to 1, used as an opacity) |
 | `sclera`, `iris-ground`, `fibre`, `hair` | the eye: white of the eye, iris background, strands inside the iris, strands beyond it |
 | `glass-edge`, `glass-shine`, `glass-chroma` | the glass sphere: rim colour, highlight strength, colour fringing (0 is greyscale) |
 | `grain-opacity`, `grain-blend`, `scanline-opacity` | texture layers |
