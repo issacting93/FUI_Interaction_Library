@@ -4,7 +4,7 @@ import { tokens, rgba } from '../core/theme.js';
 import { watchVisible, TAU } from '../core/svg.js';
 import { seed } from '../core/seed.js';
 
-const CSS = `fui-eclipse{display:block;width:var(--fui-eclipse-size,min(80vw,420px));aspect-ratio:1}fui-eclipse canvas{display:block;width:100%;height:100%}`;
+const CSS = `fui-eclipse{display:block;position:relative;width:var(--fui-eclipse-size,min(80vw,420px));aspect-ratio:1}fui-eclipse canvas{position:absolute;inset:0;width:100%;height:100%}`;
 export class FuiEclipse extends FuiElement {
   static meta = {
     tag: 'fui-eclipse', category: 'object',
