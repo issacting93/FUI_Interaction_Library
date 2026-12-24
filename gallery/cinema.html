@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-fui-theme="ember">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FUI Interaction Library · Cinema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../src/tokens/themes/all.css">
+<link rel="stylesheet" href="compositions.css">
+<link rel="stylesheet" href="forge.css">
+<link rel="stylesheet" href="cinema.css">
+</head>
+<body>
+<header>
+  <b>FUI · Cinema</b><span class="grow"></span>
+  <a href="index.html" data-home>Components</a><a href="forge.html">Forge</a><a href="compositions.html">Compositions</a>
+</header>
+<main class="st">
+  <h1>Cinema</h1>
+  <p class="lead">Film-title screens built from library parts. Reroll the whole screen, or lock the plates you like and change the rest. The same seed always gives the same design.</p>
+  <div class="bar">
+    <label>Look <select id="look"></select></label>
+    <label>Layout <select id="layout"><option value="triptych">Three plates</option><option value="single">One plate</option><option value="rotor">Rotor</option></select></label>
+    <label>Seed <input id="seed" spellcheck="false" maxlength="24"></label>
+    <button id="roll" class="pri" type="button">Reroll</button>
+    <label id="gapL">Gap <input id="gap" type="range" min="0" max="120" step="8" value="0"></label>
+    <label><input id="live" type="checkbox"> Motion</label>
+    <label><input id="film" type="checkbox" checked> Film finish</label>
+  </div>
+  <div class="view" id="view"></div>
+  <div class="pls" id="plates"></div>
+  <div class="bar">
+    <button id="png" class="pri" type="button">Save PNG</button>
+    <label>Size <select id="scale"><option value="1">1x</option><option value="2" selected>2x (4K wide)</option><option value="3">3x</option></select></label>
+    <button id="svg" type="button">Save SVG</button>
+    <button id="tag" type="button">Copy tag</button>
+    <span id="say" role="status"></span>
+  </div>
+  <h2>Starting points</h2>
+  <p>The first three follow your references. Pick one to open it above.</p>
+  <div class="grid3" id="starts"></div>
+  <h2>The new parts</h2>
+  <p>Each one also works alone. Open a part to change its controls and copy its tag.</p>
+  <div class="parts" id="parts"></div>
+</main>
+<script type="module" src="cinema.js"></script>
+</body>
+</html>
