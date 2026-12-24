@@ -784,6 +784,105 @@ Import: `src/objects/memory-rotor.js`
 
 \* Redraws the texture, so the adjust panel applies it when you release the slider.
 
+### `<fui-armoured-rotor>`
+
+The deep rotor rebuilt in hard-surface armour plate, as bone or gilded metal. Rings turn at their own speeds and the hub steps its number on a tap.
+
+Import: `src/objects/armoured-rotor.js`
+
+```html
+<fui-armoured-rotor></fui-armoured-rotor>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `view` | front / angle / side / close | "front" | Where the camera stands. |
+| `finish` | bone / gilded | "bone" | White ceramic plate, or gilt openwork with violet inlay. |
+| `count` | number 0 to 99 | 55 | The number on the hub. |
+| `spin` | number 0 to 5 | 1 | How fast the rings turn. |
+| `spread` | number 0 to 1 | 0 | Pull the layers apart along the axis. |
+| `ground` | none / studio | "none" | None lets the page show through; studio adds the lit backdrop it was designed on. |
+| `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
+| `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
+| `zoom` | number 0.6 to 3 | 1 | Size in its box. |
+| `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
+
+\* Redraws the texture, so the adjust panel applies it when you release the slider.
+
+### `<fui-brass-rotor>`
+
+A champagne-gold horological rotor: fourteen black-backed clamps, a gear band, glass ring, numeral dials and a tourbillon centre. It unlocks, moves on one place and locks. Tap a clamp to hold it open.
+
+Import: `src/objects/brass-rotor.js`
+
+```html
+<fui-brass-rotor></fui-brass-rotor>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `view` | front / angle / side / close | "front" | Where the camera stands. |
+| `run` | boolean | true | Index by itself. |
+| `spread` | number 0 to 1 | 0 | Pull the layers apart along the axis. |
+| `sound` | boolean | false | Ticks and clunks. A browser plays them only after a click on the page. |
+| `ground` | none / studio | "none" | None lets the page show through; studio adds the lit backdrop it was designed on. |
+| `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
+| `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
+| `zoom` | number 0.6 to 3 | 1 | Size in its box. |
+| `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
+
+\* Redraws the texture, so the adjust panel applies it when you release the slider.
+
+### `<fui-clockwork-orb>`
+
+Memory orb in steampunk clockwork: fourteen records on a brass wheel of gears, walnut and dial rows. Tap a record and the machine unlocks, turns, locks and loads it into the orb. Tap the orb to look inside.
+
+Import: `src/objects/clockwork-orb.js`
+
+```html
+<fui-clockwork-orb></fui-clockwork-orb>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `view` | front / angle / side / orb | "front" | Where the camera stands. |
+| `record` | string | "REL" | Code of the record inside the orb, from records/all.json. |
+| `run` | boolean | false | Load the next record every few seconds. |
+| `spread` | number 0 to 1 | 0 | Pull the layers apart along the axis. |
+| `sound` | boolean | false | Ticks and clunks. A browser plays them only after a click on the page. |
+| `ground` | none / studio | "none" | None lets the page show through; studio adds the lit backdrop it was designed on. |
+| `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
+| `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
+| `zoom` | number 0.6 to 3 | 1 | Size in its box. |
+| `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
+
+\* Redraws the texture, so the adjust panel applies it when you release the slider.
+
+### `<fui-hex-orb>`
+
+The memory orb in a cleaner, Arcane-like style: black veined marble, pale gold tracery, a floating triangle, blades that part as it unlocks and needles that close over the orb.
+
+Import: `src/objects/hex-orb.js`
+
+```html
+<fui-hex-orb></fui-hex-orb>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `view` | front / angle / side / orb | "front" | Where the camera stands. |
+| `record` | string | "REL" | Code of the record inside the orb, from records/all.json. |
+| `run` | boolean | false | Load the next record every few seconds. |
+| `spread` | number 0 to 1 | 0 | Pull the layers apart along the axis. |
+| `sound` | boolean | false | Ticks and clunks. A browser plays them only after a click on the page. |
+| `ground` | none / studio | "none" | None lets the page show through; studio adds the lit backdrop it was designed on. |
+| `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
+| `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
+| `zoom` | number 0.6 to 3 | 1 | Size in its box. |
+| `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
+
+\* Redraws the texture, so the adjust panel applies it when you release the slider.
+
 ### `<fui-forge-gimbal>`
 
 A mechanical iris built from two Forge dials: eight pistons push rockers, the rockers turn a cam ring, and its slots swing twelve shutter blades. Tap and it closes, indexes the ring and opens on the next of six library pieces. Two finishes, and it comes apart.
