@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One value · FUI Interaction Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../src/tokens/themes/all.css">
+<link rel="stylesheet" href="one-value.css">
+</head>
+<body data-fui-theme="night">
+<main id="screen">
+  <section class="side">
+    <figure><fui-dial look="blade"></fui-dial><figcaption>dial</figcaption></figure>
+    <figure><fui-radar></fui-radar><figcaption>radar</figcaption></figure>
+  </section>
+  <section class="hero">
+    <fui-reticle reveal></fui-reticle>
+    <fui-eye view="core" rank="hero"></fui-eye>
+  </section>
+  <section class="side">
+    <figure><fui-spine></fui-spine><figcaption>spine</figcaption></figure>
+    <figure><fui-data-ladder></fui-data-ladder><figcaption>data-ladder</figcaption></figure>
+  </section>
+  <fui-heading-tape></fui-heading-tape>
+  <form class="desk">
+    <label class="value"><span>Value</span><input id="value" type="range" min="0" max="1" step="0.01"><output id="out"></output></label>
+    <fieldset id="state"><legend>State</legend></fieldset>
+    <label><span>Theme</span><select id="theme"></select></label>
+    <label class="check"><input id="run" type="checkbox"><span>Sweep by itself</span></label>
+  </form>
+</main>
+<script type="module" src="one-value.js"></script>
+</body>
+</html>

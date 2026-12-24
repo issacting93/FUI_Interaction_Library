@@ -2,10 +2,51 @@
 
 Framework-free web components for futuristic UI: marks, instruments, objects, blocks, scenes and atmospheres, themed with CSS variables. Built from the portfolio artifacts (HUD Forge kit, Memory orb, Memory Archive, Fragments ladder, the 3D hero pieces), so every piece here has been used in a real page.
 
-- 68 components, plain ES modules, no build step, nothing to install. The ten 3D machines use a copy of three.js kept in `src/vendor/`, loaded only when one of them comes on screen.
+- 68 components, plain ES modules, no build step, nothing to install to use it. The fourteen 3D machines use a copy of three.js kept in `src/vendor/`, loaded only when one of them comes on screen.
 - Seven themes (Ink, Night ink, Sodium, Gold, Ember, Brass, Steel). A theme is one attribute.
 - Use one small piece or a whole scene with the same three lines.
 - Every component describes itself (`meta`), so the gallery and the adjust panel build their controls automatically.
+- Every component answers to the same controls, so any of them can stand in for another.
+
+## The same controls on every piece
+
+```html
+<fui-radar value=".7" state="alert" rank="hero"></fui-radar>
+<fui-spine value=".7" state="locked"></fui-spine>
+```
+
+| Control | Values | What it does |
+| --- | --- | --- |
+| `value` | 0 to 1 | The number the piece shows. Each one keeps its own unit too (degrees, a notch, a level), and the two move together |
+| `state` | idle, reading, locked, alert | idle fades the accents, alert turns them to the theme's alert colour |
+| `intensity` | 0 to 1 | How strongly the accents show |
+| `rank` | hero, support, quiet | How much weight it has on a screen. Use one hero |
+
+`seed` and `detail` mean the same thing wherever a piece has them. Whatever a person does arrives as one event:
+
+```js
+dial.addEventListener('fui-change', (e) => { spine.value = e.detail.value; });
+```
+
+`demos/one-value.html` drives seven pieces, 3D ones included, from one number.
+
+## Pick by job
+
+`jobs` in `src/registry.js` groups the pieces by what they are for, and the gallery and [docs/COMPONENTS.md](docs/COMPONENTS.md) follow it.
+
+| Job | Some of the pieces |
+| --- | --- |
+| Read a value | `fui-radar`, `fui-range-ring`, `fui-compass`, `fui-heading-tape`, `fui-waveform`, `fui-data-ladder` |
+| Point at something | `fui-reticle`, `fui-geared-reticle`, `fui-crosshair`, `fui-helm-dial` |
+| Choose | `fui-dial`, `fui-index-list`, `fui-badge`, `fui-constellation` |
+| Frame content | `fui-frame`, `fui-caption`, `fui-tag`, `fui-record-sheet`, `fui-stencil` |
+| Set the mood | `fui-atmosphere`, `fui-lattice`, `fui-dress`, `fui-lens` |
+| Be the hero | the 3D machines, `fui-orb`, `fui-aperture`, `fui-eclipse` |
+| Whole screens | `fui-iris-read`, `fui-archive-hero`, `fui-cinema` |
+
+### One dial, five looks
+
+`<fui-dial look="ring | strata | blade | nib | forge">` replaces five separate dials. Turning, tapping, keys and events are the same in all of them. The old tags still work.
 
 ## Machines: the 3D pieces
 
@@ -27,9 +68,15 @@ Framework-free web components for futuristic UI: marks, instruments, objects, bl
 | `fui-winged-relic` | A sculpture grown from a flat drawing | `finish`, `fold`, `relief` |
 | `fui-living-relic` | The relic as hinged armour over a beating heart | `mood`, `skin`, `curl` |
 | `fui-aquarium` | A koi, half flesh and half projection | `flesh`, `open`, `knock()` |
+| `fui-armoured-rotor` | The deep rotor in armour plate | `spread`, `count`, `advance()` |
+| `fui-brass-rotor` | A gold clockwork rotor | `spread` |
+| `fui-clockwork-orb` | The memory orb inside clockwork | `record` |
+| `fui-hex-orb` | The memory orb in a hexagonal frame | `record` |
+
+`value` works on all of them too.
 
 - Drag, arrow keys and pinch turn and zoom every one; Enter does what a tap does. `yaw`, `pitch` and `zoom` set the view.
-- They keep their own materials and light. Seven sit on your page with a clear background (`ground="studio"` brings the backdrop back); the rotor, the Forge gimbal and the aquarium keep their own dark rooms.
+- They keep their own bone, steel and brass. Their lights and orange accents follow the theme and `state`; `tint="own"` keeps the original colours. Most sit on your page with a clear background (`ground="studio"` brings the backdrop back); the memory rotor, the Forge gimbal and the aquarium keep their own dark rooms.
 - All of them share one WebGL context. Until a piece has loaded, and where there is no WebGL, it shows a still from `assets/posters/`. `detail="poster"` keeps it there, for pages that show many.
 - Size each with `--fui-<name>-size`. How they are built: [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md#adding-a-3d-machine).
 
@@ -58,7 +105,7 @@ npm run render -- --cinema=rotor --theme=steel --seed=R7 --finish=film
 `gallery/forge.html` generates new designs from the parts already here, in three layers:
 
 - **Contexts** (`src/gen/compose.js`): macro structure. Eight situations, each with references, a grid and the slot kinds it allows: Archive inspector (Blade Runner's Esper), CRT scan dashboard (Alien, Alien: Isolation), Scan visor (Metroid Prime), Flight HUD (Oblivion), Tactical table (The Expanse), Wrist device and Car dashboard (everyday), and Drone ground station (from a HUD sheet Zac sent). `compose('crt', 'NOS-04')` returns a screen and its plan.
-- **Forge** (`src/gen/forge.js`, `src/gen/parts.js`, `<fui-forge>`): micro structure. New radial instruments from 20 bands, 8 cores and 7 ornaments lifted from existing components (blade-ring, range-ring, luopan, karbandi, aperture, dial and others). `forgeSpec(seed)`, `reroll(spec, seed, { lock })`, `forgeSVG(spec)`.
+- **Forge** (`src/gen/forge.js`, `src/gen/parts.js`, `<fui-dial look="forge">`): micro structure. New radial instruments from 20 bands, 8 cores and 7 ornaments lifted from existing components (blade-ring, range-ring, luopan, karbandi, aperture, dial and others). `forgeSpec(seed)`, `reroll(spec, seed, { lock })`, `forgeSVG(spec)`.
 - **Rules** (`src/gen/rules.js`): 14 guardrails read off today's components and compositions (one fold, ranked accents, tone and weight, busy then quiet, one hero, size hierarchy, chrome on the edges, tokens only). `checkSpec` and `checkScreen` confirm every result; `npm test` runs them over many seeds.
 
 - **Dressing** (`src/gen/dress.js`, `<fui-dress>`): the structure behind a screen. It measures the panels and the hero, then draws plates, a beaded trace, leaders and field detail that fit them. It works on hand-made layouts too: mark the parts with `data-fui-hero`, `data-fui-panel="Label"` and `data-fui-bar`.
@@ -72,7 +119,7 @@ The same seed always gives the same design.
 
 | Detail | What you get |
 | --- | --- |
-| 1 | Hairlines, one accent, no backdrop. The original look, and the default for `<fui-forge>`. |
+| 1 | Hairlines, one accent, no backdrop. The original look, and the default for `<fui-dial look="forge">`. |
 | 2 | Bands with mass, panel plates, leaders, data modules, ranked accents. |
 | 3 | Tighter bands, and field detail where the screen is empty. The default for `compose()`. |
 
@@ -91,9 +138,13 @@ npm run render -- --ctx=crt --detail=2 --theme=gold --scale=3
 ```sh
 npm run serve        # then open http://localhost:8080/gallery/
 npm test             # static checks: themes, tokens, component meta, records
+npm install && npx playwright install chromium   # once, for the next line
+npm run test:browser # draws every piece, tries its controls, opens every page
 ```
 
-`gallery/` has every component with live controls and a copy button. `gallery/matrix.html` shows each piece in each theme side by side. `demos/` has the three scenes as full pages.
+Both kinds of test run on every pull request.
+
+`gallery/` opens on a wall of every piece, with search, a filter for each job, and one theme, state and value for all of them. Open a piece to see it alone, in a screen, or at each rank, change its controls and copy the tag. `gallery/matrix.html` shows each piece in each theme side by side. `demos/` has the scenes as full pages.
 
 ## Use it
 
@@ -165,7 +216,7 @@ Full prop tables: [docs/COMPONENTS.md](docs/COMPONENTS.md).
 | --- | --- | --- |
 | Theme | Colour, type, stroke | `ink`, `night`, `sodium`, `gold`, `ember`, `brass`, `steel` |
 | Atmosphere | Effect layers | rain, dust, grain, scan, sweep |
-| Variant | Structure of one component | `fui-eye` view: whole, head, core; `fui-orb` texture: glyph, emblem |
+| Variant | Structure of one component | `fui-dial` look; `fui-eye` view: whole, head, core; `fui-orb` texture: glyph, emblem |
 
 A **preset** names a theme and atmospheres together (`noir`, `sodium-rain`, `golden-hour`, `gilt`, `hologram`, `furnace`, `brassworks`, `cold-steel`, `ink`): `applyPreset(el, 'noir')`. See [docs/THEMING.md](docs/THEMING.md).
 
@@ -174,17 +225,18 @@ A **preset** names a theme and atmospheres together (`noir`, `sodium-rain`, `gol
 ```
 src/
   tokens/       tokens.css, themes/{ink,night,sodium,gold,ember,brass,steel,all}.css, tokens.json
-  core/         seed, theme, loop, quiet, scroll-stage, base (FuiElement)
+  core/         seed, theme, loop, quiet, scroll-stage, base (FuiElement), contract (the shared controls)
   marks/ instruments/ objects/ blocks/ scenes/ atmospheres/
   three/        the 3D machines: shared kit and film pass, one folder each
   vendor/       three.js 0.160 (MIT) and clipper (Boost), kept as files
   presets.js  registry.js  index.js
 records/        projects.json, the single source of project facts
 gallery/        live docs, playground and style matrix
-demos/          the three scenes as pages
+demos/          the scenes as pages, and one-value.html
 assets/         emblem.png, media, posters for the 3D machines
 docs/           THEMING, CONTRIBUTING, ADOPTING, COMPONENTS
-tests/ tools/   static checks, doc generator, screenshot script
+tests/          check.mjs (static), browser.mjs, and looks/, a picture of every piece
+tools/          doc generator, SVG import, screenshot scripts
 ```
 
 ## Notes

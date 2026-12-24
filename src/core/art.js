@@ -10,6 +10,7 @@ const CSS = `
 let uid = 0;
 /** Returns an <svg> string for imported art; ids are made unique per instance. */
 export function art({ viewBox, markup }, label = '') {
-  injectCSS('art', CSS); const id = 'fa' + (++uid) + '-';
+  injectCSS('art', CSS);
+  const id = 'fa' + ++uid + '-';
   return `<svg class="fui-art" viewBox="${viewBox}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${markup.replaceAll('__ID__', id)}</svg>`;
 }

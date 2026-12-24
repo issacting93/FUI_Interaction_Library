@@ -19,16 +19,16 @@ A component is **imported** when its look is artwork: the source SVG is kept pat
 | `fui-reticle`, `fui-relic-reticle` | pasted reticle artwork, layers revealed by state |
 | `fui-wing-reticle` | pasted visor artwork; wings slide, matrix pulses |
 | `fui-emblem` | the mech crest's source paths; layers fold and turn |
-| `fui-nib-dial` | the 36-blade dial; blades are lit and clicked |
+| `fui-dial look="nib"` | the 36-blade dial; blades are lit and clicked |
 
 | Code-drawn | The value that reshapes it |
 |---|---|
 | `fui-tick-row`, `fui-chevrons`, `fui-frame`, `fui-badge` | count, size, sides, label length |
 | `fui-pitch-scale`, `fui-heading-tape`, `fui-compass`, `fui-luopan`, `fui-bearing-stack` | steps, heading, bearing arithmetic |
-| `fui-dial`, `fui-cyberpunk-dial`, `fui-geared-reticle`, `fui-range-ring`, `fui-signal-wheel`, `fui-radar`, `fui-helm-dial` | count, teeth, rings, value, sweep |
-| `fui-eye`, `fui-spine`, `fui-plated-disc`, `fui-data-ladder`, `fui-reliquary`, `fui-memory-rotor`, `fui-forge-gimbal`, `fui-winged-relic`, `fui-living-relic`, `fui-aquarium` | progress, seals, level, pose, light. Check 5 does not apply: they keep their own materials |
+| `fui-dial` (ring, strata), `fui-geared-reticle`, `fui-range-ring`, `fui-signal-wheel`, `fui-radar`, `fui-helm-dial` | count, teeth, rings, value, sweep |
+| `fui-eye`, `fui-spine`, `fui-plated-disc`, `fui-data-ladder`, `fui-reliquary`, `fui-memory-rotor`, `fui-forge-gimbal`, `fui-winged-relic`, `fui-living-relic`, `fui-aquarium`, `fui-armoured-rotor`, `fui-brass-rotor`, `fui-clockwork-orb`, `fui-hex-orb` | progress, seals, level, pose, light. Check 5 does not apply: they keep their own materials |
 | `fui-orb`, `fui-aperture`, `fui-halo`, `fui-karbandi` | seed, blades, divisions, noise |
-| `fui-blade-ring`, `fui-forge` | cell count, generated bands |
+| `fui-dial` (blade, forge) | cell count, generated bands |
 | `fui-stencil`, `fui-rail`, `fui-node`, `fui-data-block`, `fui-bar-stack`, `fui-lattice` | text, box size, rows, value, spacing |
 | `fui-fan`, `fui-chrono`, `fui-constellation`, `fui-waveform` | span, value, points, samples |
 | `fui-holo`, `fui-eclipse`, `fui-rotor` | model, seed, angle, depth |
@@ -42,4 +42,6 @@ In `fui-cinema` each plate has its own lead, so check 3 is read per plate.
 
 Fixed: `fui-geared-reticle` and `fui-dial` were one uniform hairline (check 2) and gained a heavy rim, a tone band, dotted inner ring and filled teeth or dividers. `fui-karbandi` drew every chord in the accent (check 3); chords are ink now and only the points keep the accent. `fui-caption` overflowed narrow boxes (check 1). `fui-nib-dial`'s readout now scales with the dial. `fui-wing-reticle` and `fui-emblem` were redraws (check 7) and are now imported.
 
-Open: `fui-blade-ring` overlaps `fui-nib-dial` and `fui-forge`; it stays because its cell count is a prop. `fui-proof-tile` is plain by design. `fui-index-list` and `fui-adjust-panel` need data or a target, so they show empty on the sheet.
+24 December: the five overlapping dials became the looks of one `fui-dial`. Which looks stay is still to be chosen. `tests/looks/` now holds a picture of every piece, compared on every pull request.
+
+Open: `fui-proof-tile` is plain by design. `fui-index-list` and `fui-adjust-panel` need data or a target, so they show empty on the sheet.

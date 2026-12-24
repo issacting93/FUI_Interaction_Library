@@ -4,156 +4,20 @@ Generated from each component's `meta` by `node tools/gen-docs.mjs`. Do not edit
 
 Every prop is an attribute and a JavaScript property. Booleans are on when the attribute is present (`quiet="false"` turns a default-on prop off).
 
-## Marks
-
-### `<fui-tick-row>`
-
-A row of ticks with a taller tick every few steps, like a ruler.
-
-Import: `src/marks/tick-row.js`
-
-```html
-<fui-tick-row count="41" major="5"></fui-tick-row>
-```
+## On every piece
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `count` | number 3 to 121 | 41 | Number of ticks. |
-| `major` | number 1 to 20 | 5 | Every nth tick is tall. |
-| `vertical` | boolean | false | Draw top to bottom. |
+| `value` | number 0 to 1 | | The number the piece shows. Each piece below says what its value moves. |
+| `state` | idle / reading / locked / alert | "reading" | idle fades the accents, reading is normal, locked holds, alert turns them to the alert colour. |
+| `intensity` | number 0 to 1 | 1 | How strongly the accents show. 0 leaves only the ink. |
+| `rank` | hero / support / quiet | "support" | hero draws heavier lines, support is normal, quiet is thin, pale and still. Use one hero on a screen. |
 
-### `<fui-bracket>`
+Whatever a person does to a piece arrives as one event, `fui-change`, with `value` and `state` in its detail.
 
-Four corner brackets around whatever you put inside it.
+## Read a value
 
-Import: `src/marks/bracket.js`
-
-```html
-<fui-bracket style="width:220px;height:120px;--fui-bracket-size:18px"></fui-bracket>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `signal` | boolean | false | Draw the corners in the signal colour. |
-
-### `<fui-crosshair>`
-
-Crosshair with a gap in the middle and an optional ring.
-
-Import: `src/marks/crosshair.js`
-
-```html
-<fui-crosshair gap="18" ring></fui-crosshair>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `gap` | number 0 to 60 | 18 | Empty space at the centre. |
-| `ring` | boolean | false | Add a signal-coloured ring. |
-
-### `<fui-chevrons>`
-
-A rail of chevrons pointing one way; the last one is in the signal colour.
-
-Import: `src/marks/chevrons.js`
-
-```html
-<fui-chevrons count="6"></fui-chevrons>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `count` | number 1 to 16 | 6 | Number of chevrons. |
-| `dir` | right / left | "right" | Direction. |
-
-### `<fui-tag>`
-
-A small boxed label in spaced capitals.
-
-Import: `src/marks/tag.js`
-
-```html
-<fui-tag>Iris · ink</fui-tag>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `signal` | boolean | false | Use the signal colour. |
-
-### `<fui-frame>`
-
-A container frame: chamfered corner brackets, a hairline edge, tick marks along the top and a label tab. The corners draw on at load. Wrap any content in it.
-
-Import: `src/marks/frame.js`
-
-```html
-<fui-frame label="TELEMETRY · 02" style="width:280px;height:180px"><p style="margin:0">Content</p></fui-frame>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `label` | string | "" | Text on the tab at the top left. Empty hides the tab. |
-| `draw` | boolean | true | Draw the corners on at load. |
-| `glow` | boolean | false | A faint signal-colour glow on the corners. |
-| `size` | number 12 to 120 | 36 | Corner length in px. |
-
-### `<fui-badge>`
-
-An insignia: a lettered outer ring, a segmented bezel, a plate and a core that pulses. Click it and the layers lift into an exploded isometric stack with a callout for each; click again to close.
-
-Import: `src/marks/badge.js`
-
-```html
-<fui-badge label="MEMORY ARCHIVE · FUI" code="05"></fui-badge>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `open` | boolean | false | Show the exploded stack. |
-| `sides` | number 3 to 12 | 6 | Sides of the plate. |
-| `label` | string | "MEMORY ARCHIVE · FUI" | Text round the outer ring. |
-| `code` | string | "05" | Figure on the core plate. |
-
-### `<fui-stencil>`
-
-Poster-size display type drawn as vector strokes: squared letters, slashed zero, cut corners. Fits its box, needs no font file. ghost leaves the last letters unlit, slice lets scan gaps through.
-
-Import: `src/marks/stencil.js`
-
-```html
-<fui-stencil text="V.01" style="width:min(80vw,420px);height:130px"></fui-stencil>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `text` | string | "V.01" | What it says. Capitals, figures and common signs. |
-| `weight` | number 0.02 to 0.3 | 0.13 | Stroke thickness, as a share of the letter height. |
-| `cut` | number 0 to 2 | 0.7 | How much is cut off each corner. |
-| `wide` | number 0.6 to 2 | 1.1 | Letter width. |
-| `ghost` | number 0 to 8 | 0 | How many letters at the end are unlit. |
-| `slice` | number 0 to 4 | 0 | Thin horizontal gaps cut through the letters. |
-| `tone` | ink / dim / signal / signal-2 / signal-3 | "ink" | Which colour it is lit in. |
-| `align` | start / middle / end | "start" | Where it sits in the box. |
-
-### `<fui-rail>`
-
-A long instrument edge: a hairline with bright runs, hollow couplings, ticks and ring nodes at its ends. Use it to frame a panel or to divide two. Long side sets the direction.
-
-Import: `src/marks/rail.js`
-
-```html
-<fui-rail seed="A7" ends="both" ticks labels style="width:min(84vw,640px);height:44px"></fui-rail>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `seed` | string | "RAIL" | Places the runs and couplings. |
-| `ends` | none / start / end / both | "none" | Which ends carry a ring node. |
-| `ticks` | boolean | false | Fine divisions along one side. |
-| `labels` | boolean | false | Small codes above the line. |
-| `density` | number 0 to 1 | 0.5 | How many runs and couplings. |
-| `value` | number 0 to 1 | 0 | A marker along the line. 0 hides it. |
-| `flip` | boolean | false | Put ticks and labels on the other side. |
+Shows a number, a heading, a time or a signal.
 
 ### `<fui-node>`
 
@@ -172,33 +36,16 @@ Import: `src/marks/node.js`
 | `value` | number 0 to 1 | 0.7 | How far the lit arc runs. |
 | `tone` | ink / signal / signal-2 | "ink" | Colour of the rings. |
 
-### `<fui-data-block>`
-
-A block of very small instrument text with highlighted runs. Give it your own lines (put *stars* around a run to highlight it) or let the seed fill it. Drawn as strokes, so it stays crisp in a render.
-
-Import: `src/marks/data-block.js`
-
-```html
-<fui-data-block lines="*ARCHIVE*|0.5573 0456 023|DRIFT *LOCKED*|REV 12  0.35364|TR __ 23 0.3" size="8" style="width:220px;height:110px"></fui-data-block>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `lines` | string | "" | Text, one line per | sign. Empty fills it from the seed. |
-| `seed` | string | "D1" | Picks the filler when there are no lines. |
-| `size` | number 3 to 24 | 5 | Letter height in pixels. |
-| `lit` | number 0 to 1 | 0.35 | How often filler lines carry a highlight. |
-| `align` | start / end | "start" | Which side the lines hang from. |
-| `tone` | ink / signal-2 / signal-3 | "ink" | Colour of the plain text. |
-
 ### `<fui-bar-stack>`
 
 A stack of finely ribbed bars, like a scanned barcode of levels. Values set each length; one row can be lit.
 
 Import: `src/marks/bar-stack.js`
 
+`value` moves `row`.
+
 ```html
-<fui-bar-stack rows="9" value="4" style="width:240px;height:150px"></fui-bar-stack>
+<fui-bar-stack rows="9" row="4" style="width:240px;height:150px"></fui-bar-stack>
 ```
 
 | Prop | Type | Default | What it does |
@@ -207,67 +54,8 @@ Import: `src/marks/bar-stack.js`
 | `values` | json | [] | Lengths from 0 to 1, one per row. |
 | `rows` | number 2 to 40 | 9 | How many rows, when no values are given. |
 | `rib` | number 2 to 12 | 3 | Width of one rib and its gap, in pixels. |
-| `value` | number -1 to 39 | -1 | Which row is lit. -1 for none. |
+| `row` | number -1 to 39 | -1 | Which row is lit. -1 for none. |
 | `flip` | boolean | false | Grow from the right. |
-
-### `<fui-lattice>`
-
-The field behind an instrument: dots, plus signs, a ruled grid, slats, or contours that echo a polygon outward from the centre. hole keeps the middle clear. level lights points from the seed.
-
-Import: `src/marks/lattice.js`
-
-```html
-<fui-lattice kind="contour" sides="5" hole=".34" style="width:min(80vw,460px);height:340px"></fui-lattice>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `kind` | dots / plus / grid / slats / contour | "dots" | What fills the field. |
-| `step` | number 4 to 120 | 16 | Spacing in pixels. |
-| `sides` | number 3 to 12 | 5 | Corners of the contour. |
-| `hole` | number 0 to 1.2 | 0 | Radius kept clear, as a share of half the short side. |
-| `level` | number 0 to 1 | 0.12 | How many points are lit, or for a contour how far out it glows. |
-| `seed` | string | "F1" | Which points are lit. |
-| `turn` | number 0 to 360 | 0 | Turns a contour, in degrees. |
-
-## Instruments
-
-### `<fui-reticle>`
-
-Circular reticle frame. Quiet at rest: only the ring, arcs and crosshair show until a scan or reveal.
-
-Import: `src/instruments/reticle.js`
-
-```html
-<fui-reticle quiet reveal style="--fui-reticle-width:420px"></fui-reticle>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `quiet` | boolean | true | Show only the core marks until scan or reveal. |
-| `reveal` | boolean | false | Force the full frame to show. |
-
-### `<fui-relic-reticle>`
-
-Zac's Relic Telemetry Reticle HUD: scrolls, lobes, a notched frame, a gear-ringed reticle and a lens core, with live readouts. Quiet at rest (reticle and core only); scan() or reveal brings up the rest.
-
-Import: `src/instruments/relic-reticle.js`
-
-```html
-<fui-relic-reticle code="ARC-01 · PSC" year="2025"></fui-relic-reticle>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `code` | string | "ARC-01" | Top-left readout. |
-| `year` | string | "2025" | Top-right readout and the side labels. |
-| `role` | string | "ROLE" | Bottom-left readout. |
-| `value` | string | "7" | Bottom-right readout. |
-| `index` | string | "01" | Small index on the upper left of the frame. |
-| `lock` | string | "LOCK 16% · Δ +0.42°" | Line under the reticle. |
-| `quiet` | boolean | true | Show only the reticle and core until scan or reveal. |
-| `reveal` | boolean | false | Force the full HUD to show. |
-| `locked` | boolean | false | Brighten the micro-detail and pulse the indicators. |
 
 ### `<fui-pitch-scale>`
 
@@ -275,40 +63,28 @@ A pitch ladder with one rung per step. The twin ladders slide so the current run
 
 Import: `src/instruments/pitch-scale.js`
 
+`value` moves `step`.
+
 ```html
-<fui-pitch-scale value="3" of="8" reveal style="--fui-pitch-width:640px"></fui-pitch-scale>
+<fui-pitch-scale step="3" of="8" reveal style="--fui-pitch-width:640px"></fui-pitch-scale>
 ```
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `value` | number 0 to 20 | 0 | Current step, 0 based. Fractions slide smoothly. |
+| `step` | number 0 to 20 | 0 | Current step, 0 based. Fractions slide smoothly. |
 | `of` | number 1 to 20 | 8 | Number of steps (rungs). |
 | `left` | string | "SYS" | Left header label. |
 | `right` | string | "TRG" | Right header label. |
 | `quiet` | boolean | true | Hide until moving or scanning. |
 | `reveal` | boolean | false | Force visible. |
 
-### `<fui-dial>`
-
-A rotating record dial. Markers sit on the ring; the selected one turns to the top. Click or use arrow keys to select.
-
-Import: `src/instruments/dial.js`
-
-```html
-<fui-dial count="8" index="2"></fui-dial>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `count` | number 2 to 24 | 8 | Number of markers. |
-| `index` | number 0 to 23 | 0 | Selected marker. |
-| `labels` | json | [] | Optional labels, one per marker. |
-
 ### `<fui-clock>`
 
 Live clock for a time zone, ticking once a second.
 
 Import: `src/instruments/clock.js`
+
+It has no `value`.
 
 ```html
 <fui-clock tz="America/New_York" label="NYC"></fui-clock>
@@ -319,59 +95,13 @@ Import: `src/instruments/clock.js`
 | `tz` | string | "America/New_York" | IANA time zone. |
 | `label` | string | "NYC" | Short place label. |
 
-### `<fui-geared-reticle>`
-
-A crosshair inside a working gear train: a toothed ring, four planet wheels and a sun gear that mesh and turn at their true ratios. Click or set locked to stop it; four pawls drop into the rim.
-
-Import: `src/instruments/geared-reticle.js`
-
-```html
-<fui-geared-reticle teeth="24" speed="1"></fui-geared-reticle>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `teeth` | number 8 to 48 | 24 | Teeth on the outer rim. The wheels inside follow it. |
-| `speed` | number 0 to 4 | 1 | Turning speed. 0 stops it. |
-| `locked` | boolean | false | Stop and drop the pawls. |
-
-### `<fui-cyberpunk-dial>`
-
-A heading dial built from rings of solid slabs, cells, codes, combs and rails, each turning at its own rate around a large readout. The pointer reads the outer scale. Set value to take it over from the auto-rotation.
-
-Import: `src/instruments/cyberpunk-dial.js`
-
-```html
-<fui-cyberpunk-dial rings="4"></fui-cyberpunk-dial>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `rings` | number 2 to 6 | 4 | Number of rings. |
-| `value` | number -1 to 360 | -1 | Heading in degrees. -1 keeps the auto-rotation. |
-| `glitch` | boolean | true | Occasional short offset on two rings and the readout. |
-| `seed` | string | "FUI" | Seeds the ring patterns. |
-
-### `<fui-signal-wheel>`
-
-A draggable wheel that reads two things at once: the angle is polarity (-1 to 1), the distance from the centre is likelihood (0 to 1). A field of dots swells around the marker and the rim fills with the polarity. Fires fui-input while you drag. Arrow keys nudge it.
-
-Import: `src/instruments/signal-wheel.js`
-
-```html
-<fui-signal-wheel polarity="0.3" likelihood="0.6"></fui-signal-wheel>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `polarity` | number -1 to 1 | 0 | Angle of the marker. -1 is the left end, 1 the right end, 0 straight up. |
-| `likelihood` | number 0 to 1 | 0.5 | Distance of the marker from the centre. |
-
 ### `<fui-radar>`
 
 A plan position radar: terrain contours under range rings, a sweep with a smooth fading trail, and tracked contacts that flare as it passes. The nearest contacts carry a leader and a code.
 
 Import: `src/instruments/radar.js`
+
+`value` moves `blips`.
 
 ```html
 <fui-radar blips="9" speed="1"></fui-radar>
@@ -389,6 +119,8 @@ A horizontal heading tape: ticks and cardinal letters slide under a fixed signal
 
 Import: `src/instruments/heading-tape.js`
 
+`value` moves `heading`.
+
 ```html
 <fui-heading-tape heading="312"></fui-heading-tape>
 ```
@@ -403,6 +135,8 @@ Import: `src/instruments/heading-tape.js`
 A monochrome hardware compass with one signal-coloured needle. The card turns under a fixed lubber line. Drag to steer, or let it hunt on its own.
 
 Import: `src/instruments/compass.js`
+
+`value` moves `heading`.
 
 ```html
 <fui-compass heading="312"></fui-compass>
@@ -419,6 +153,8 @@ A Chinese geomantic compass. The plate carries the eight trigrams and the 24 mou
 
 Import: `src/instruments/luopan.js`
 
+`value` moves `facing`.
+
 ```html
 <fui-luopan facing="172"></fui-luopan>
 ```
@@ -433,6 +169,8 @@ Import: `src/instruments/luopan.js`
 A stack of light rings seen in perspective, with real navigation arithmetic: magnetic heading becomes true heading through the declination, and the great-circle bearing and distance to a waypoint sit on the top ring. Drag to turn.
 
 Import: `src/instruments/bearing-stack.js`
+
+`value` moves `heading`.
 
 ```html
 <fui-bearing-stack heading="40" declination="-13"></fui-bearing-stack>
@@ -449,22 +187,6 @@ Import: `src/instruments/bearing-stack.js`
 | `wlabel` | string | "SIN" | Waypoint label. |
 | `auto` | boolean | false | Drift slowly on its own. |
 
-### `<fui-helm-dial>`
-
-A cockpit console: a large bezel with a smaller aim assembly set low inside it. Drag the aim about the bezel; when it nears the centre the nucleus lights and the dial reads LOCK.
-
-Import: `src/instruments/helm-dial.js`
-
-```html
-<fui-helm-dial></fui-helm-dial>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `x` | number -1 to 1 | 0.28 | Aim offset across, -1 to 1. |
-| `y` | number -1 to 1 | 0.62 | Aim offset down, -1 to 1. |
-| `tolerance` | number 0.05 to 0.5 | 0.18 | How close to the centre counts as locked. |
-
 ### `<fui-range-ring>`
 
 A loading ring of 72 short strokes with a region readout in the middle. The value fills the ring clockwise; the readout names which third you are in. Drag across it or use the arrow keys.
@@ -480,21 +202,6 @@ Import: `src/instruments/range-ring.js`
 | `value` | number 0 to 1 | 0.62 | Fill, 0 to 1. |
 | `regions` | string | "NEAR,MID,FAR" | Comma-separated region names, split evenly across the range. |
 | `auto` | boolean | false | Fill and empty on its own. |
-
-### `<fui-wing-reticle>`
-
-A symmetrical winged visor HUD at full detail, imported from its source SVG: crescent wings either side of a lens with a dot matrix, a top crown and a bottom stem. Accents use the signal colour. Close it and the wings slide in and dim.
-
-Import: `src/instruments/wing-reticle.js`
-
-```html
-<fui-wing-reticle style="--fui-wing-size:480px"></fui-wing-reticle>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `open` | boolean | true | Wings out. Off slides them in and dims the accents. |
-| `pulse` | boolean | true | Slow ripple through the dot matrix. |
 
 ### `<fui-fan>`
 
@@ -531,29 +238,13 @@ Import: `src/instruments/chrono.js`
 | `rim` | boolean | true | Draw the outer arcs and codes. |
 | `gauge` | boolean | false | A broad value band beside the bezel. |
 
-### `<fui-constellation>`
-
-A polygon of linked stations around whatever sits inside it. Corners are ring nodes with a scatter of sparks, sides carry smaller nodes, and one corner is live. Put a dial or a hologram in the middle.
-
-Import: `src/instruments/constellation.js`
-
-```html
-<fui-constellation sides="5" value="2" style="width:min(80vw,420px)"></fui-constellation>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `sides` | number 3 to 10 | 5 | How many corners. |
-| `value` | number 0 to 9 | 0 | Which corner is live. |
-| `seed` | string | "K1" | Scatter of the sparks. |
-| `sparks` | number 0 to 14 | 5 | Sparks at each corner. |
-| `inner` | boolean | true | A second polygon inside, turned half a step. |
-
 ### `<fui-waveform>`
 
 Signals as pictures: weave (crossing envelopes with stems), terrain (a mirrored ridge with a fringe of light), comb (a pulse of fine bars) and trace (one clean line). live makes it run.
 
 Import: `src/instruments/waveform.js`
+
+`value` moves `gain`.
 
 ```html
 <fui-waveform kind="weave" live style="width:min(84vw,560px);height:120px"></fui-waveform>
@@ -567,13 +258,644 @@ Import: `src/instruments/waveform.js`
 | `phase` | number 0 to 10 | 0 | Where it is in time. |
 | `live` | boolean | false | Let it run. |
 
-## Machines
+### `<fui-data-ladder>`
+
+A log scale you can see: two to six counts, each a layer of a cone where one mark is one thing, from eight up to a hundred thousand. Tap for the next level; point at a mark and it lifts. Emits fui-step when it lands on a level and fui-point for the mark under the pointer.
+
+Import: `src/objects/data-ladder.js`
+
+`value` moves `level`.
+
+```html
+<fui-data-ladder level="3"></fui-data-ladder>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `levels` | json | [] | Counts from 2 to 100,000, as numbers or as { n, name }. The default is the AROMA study. |
+| `level` | number 1 to 6 | 3 | Where it stands. 2.5 is halfway between the second and third. |
+| `tour` | boolean | false | Move through the levels by itself. |
+| `ground` | none / studio | "none" | None lets the page show through; studio adds the lit backdrop it was designed on. |
+| `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
+| `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
+| `zoom` | number 0.6 to 3 | 1 | Size in its box. |
+| `tint` | theme / own | "theme" | Theme gives its lights and accents the colour of the theme; own keeps ember orange. Bone and metal never change. |
+| `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
+
+\* Redraws the texture, so the adjust panel applies it when you release the slider.
+
+## Point at something
+
+Aims at a place or marks a target.
+
+### `<fui-crosshair>`
+
+Crosshair with a gap in the middle and an optional ring.
+
+Import: `src/marks/crosshair.js`
+
+It has no `value`.
+
+```html
+<fui-crosshair gap="18" ring></fui-crosshair>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `gap` | number 0 to 60 | 18 | Empty space at the centre. |
+| `ring` | boolean | false | Add a signal-coloured ring. |
+
+### `<fui-reticle>`
+
+Circular reticle frame. Quiet at rest: only the ring, arcs and crosshair show until a scan or reveal.
+
+Import: `src/instruments/reticle.js`
+
+`value` moves `fill`.
+
+```html
+<fui-reticle quiet reveal style="--fui-reticle-width:420px"></fui-reticle>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `quiet` | boolean | true | Show only the core marks until scan or reveal. |
+| `reveal` | boolean | false | Force the full frame to show. |
+| `fill` | number 0 to 1 | 0 | How far the lit arc runs round the ring. 0 hides it. |
+
+### `<fui-relic-reticle>`
+
+Zac's Relic Telemetry Reticle HUD: scrolls, lobes, a notched frame, a gear-ringed reticle and a lens core, with live readouts. Quiet at rest (reticle and core only); scan() or reveal brings up the rest.
+
+Import: `src/instruments/relic-reticle.js`
+
+It has no `value`.
+
+```html
+<fui-relic-reticle code="ARC-01 · PSC" year="2025"></fui-relic-reticle>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `code` | string | "ARC-01" | Top-left readout. |
+| `year` | string | "2025" | Top-right readout and the side labels. |
+| `role` | string | "ROLE" | Bottom-left readout. |
+| `reading` | string | "7" | Bottom-right readout. |
+| `index` | string | "01" | Small index on the upper left of the frame. |
+| `lock` | string | "LOCK 16% · Δ +0.42°" | Line under the reticle. |
+| `quiet` | boolean | true | Show only the reticle and core until scan or reveal. |
+| `reveal` | boolean | false | Force the full HUD to show. |
+| `locked` | boolean | false | Brighten the micro-detail and pulse the indicators. |
+
+### `<fui-geared-reticle>`
+
+A crosshair inside a working gear train: a toothed ring, four planet wheels and a sun gear that mesh and turn at their true ratios. Click or set locked to stop it; four pawls drop into the rim.
+
+Import: `src/instruments/geared-reticle.js`
+
+`value` moves `speed`.
+
+```html
+<fui-geared-reticle teeth="24" speed="1"></fui-geared-reticle>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `teeth` | number 8 to 48 | 24 | Teeth on the outer rim. The wheels inside follow it. |
+| `speed` | number 0 to 4 | 1 | Turning speed. 0 stops it. |
+| `locked` | boolean | false | Stop and drop the pawls. |
+
+### `<fui-signal-wheel>`
+
+A draggable wheel that reads two things at once: the angle is polarity (-1 to 1), the distance from the centre is likelihood (0 to 1). A field of dots swells around the marker and the rim fills with the polarity. Fires fui-input while you drag. Arrow keys nudge it.
+
+Import: `src/instruments/signal-wheel.js`
+
+`value` moves `likelihood`.
+
+```html
+<fui-signal-wheel polarity="0.3" likelihood="0.6"></fui-signal-wheel>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `polarity` | number -1 to 1 | 0 | Angle of the marker. -1 is the left end, 1 the right end, 0 straight up. |
+| `likelihood` | number 0 to 1 | 0.5 | Distance of the marker from the centre. |
+
+### `<fui-helm-dial>`
+
+A cockpit console: a large bezel with a smaller aim assembly set low inside it. Drag the aim about the bezel; when it nears the centre the nucleus lights and the dial reads LOCK.
+
+Import: `src/instruments/helm-dial.js`
+
+It has no `value`.
+
+```html
+<fui-helm-dial></fui-helm-dial>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `x` | number -1 to 1 | 0.28 | Aim offset across, -1 to 1. |
+| `y` | number -1 to 1 | 0.62 | Aim offset down, -1 to 1. |
+| `tolerance` | number 0.05 to 0.5 | 0.18 | How close to the centre counts as locked. |
+
+### `<fui-wing-reticle>`
+
+A symmetrical winged visor HUD at full detail, imported from its source SVG: crescent wings either side of a lens with a dot matrix, a top crown and a bottom stem. Accents use the signal colour. Close it and the wings slide in and dim.
+
+Import: `src/instruments/wing-reticle.js`
+
+It has no `value`.
+
+```html
+<fui-wing-reticle style="--fui-wing-size:480px"></fui-wing-reticle>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `open` | boolean | true | Wings out. Off slides them in and dims the accents. |
+| `pulse` | boolean | true | Slow ripple through the dot matrix. |
+
+## Choose
+
+Lets a person pick one of several things.
+
+### `<fui-badge>`
+
+An insignia: a lettered outer ring, a segmented bezel, a plate and a core that pulses. Click it and the layers lift into an exploded isometric stack with a callout for each; click again to close.
+
+Import: `src/marks/badge.js`
+
+It has no `value`.
+
+```html
+<fui-badge label="MEMORY ARCHIVE · FUI" code="05"></fui-badge>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `open` | boolean | false | Show the exploded stack. |
+| `sides` | number 3 to 12 | 6 | Sides of the plate. |
+| `label` | string | "MEMORY ARCHIVE · FUI" | Text round the outer ring. |
+| `code` | string | "05" | Figure on the core plate. |
+
+### `<fui-dial>`
+
+One dial with five looks: a ring of records, neon heading strata, a blade wheel, the detailed nib drawing, and a forged one that is new for every seed. Turn it, tap a notch or use the arrow keys.
+
+Import: `src/instruments/dial.js`
+
+`value` moves `index`.
+
+```html
+<fui-dial look="ring" value=".3"></fui-dial>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `look` | ring / strata / blade / nib / forge | "ring" | How it is drawn. |
+| `index` | number 0 to 359 | 0 | The lit notch, from 0. For strata it is the heading in degrees. |
+| `count` | number 0 to 48 | 0 | Notches on ring and blade. 0 is the usual number for the look. |
+| `labels` | json | [] | ring: a label for each marker. |
+| `label` | string | "" | nib: the caption under the number. |
+| `readout` | boolean | true | nib: show the number in the core. |
+| `seed` | string | "FUI" | forge and strata: any text. The same seed draws the same dial. |
+| `rings` | number 2 to 6 | 4 | strata: how many rings. |
+| `glitch` | boolean | false | strata: a short offset now and then. |
+| `fold` | auto / 4 / 6 / 8 / 12 | "auto" | forge: its symmetry. auto lets the seed choose. |
+| `density` | number 0 to 1 | 0.5 | forge: how tightly the bands pack. |
+| `detail` | number 1 to 3 | 1 | forge: 1 or coarse is hairlines, 2 adds tone and weight, 3 or fine packs more bands in. |
+| `spec` | json | object | forge: a full plan from forgeSpec(). It is drawn instead of the seed. |
+| `spin` | boolean | true | blade and forge: turn the inner rings slowly. |
+| `auto` | boolean | false | Move on by itself. |
+
+### `<fui-constellation>`
+
+A polygon of linked stations around whatever sits inside it. Corners are ring nodes with a scatter of sparks, sides carry smaller nodes, and one corner is live. Put a dial or a hologram in the middle.
+
+Import: `src/instruments/constellation.js`
+
+`value` moves `corner`.
+
+```html
+<fui-constellation sides="5" corner="2" style="width:min(80vw,420px)"></fui-constellation>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `sides` | number 3 to 10 | 5 | How many corners. |
+| `corner` | number 0 to 9 | 0 | Which corner is live. |
+| `seed` | string | "K1" | Scatter of the sparks. |
+| `sparks` | number 0 to 14 | 5 | Sparks at each corner. |
+| `inner` | boolean | true | A second polygon inside, turned half a step. |
+
+### `<fui-karbandi>`
+
+Karbandi geometry from Persian vaulting: n points on a circle, each joined to the one k steps along, leaving a medallion at the centre. Move across it to change k; it cycles through divisions on its own.
+
+Import: `src/objects/karbandi.js`
+
+`value` moves `step`.
+
+```html
+<fui-karbandi divisions="16" step="6"></fui-karbandi>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `divisions` | number 5 to 30 | 16 | Points on the circle. |
+| `step` | number 1 to 15 | 6 | Each point joins the one this many steps on. |
+| `cycle` | boolean | false | Change divisions every few seconds. |
+| `spin` | number 0 to 4 | 1 | Slow turning of the whole lattice. |
+
+### `<fui-emblem>`
+
+The mech crest at full detail, from its source paths rather than a redraw: mirrored antenna arms, angular wing brackets, a ticked ring, an accent collar and a core. Engaged, the arms fold down, the brackets fade, the collar turns and the ring steps 60° per record.
+
+Import: `src/objects/emblem.js`
+
+`value` moves `step`.
+
+```html
+<fui-emblem engaged step="2" style="--fui-emblem-size:420px"></fui-emblem>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `engaged` | boolean | false | Fold the arms and brackets in, ready to frame a reticle. |
+| `step` | number 0 to 5 | 0 | Which record: turns the ring 60° each step (when engaged). |
+| `spin` | boolean | true | Turn the collar slowly while engaged. |
+
+### `<fui-index-list>`
+
+A numbered list of records. Selecting one fires fui-select.
+
+Import: `src/blocks/index-list.js`
+
+`value` moves `index`.
+
+```html
+<fui-index-list records="#projects"></fui-index-list>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `records` | json | [] | A JSON array, or a #selector of a JSON script. |
+| `index` | number 0 to 99 | 0 | Current record. |
+
+### `<fui-adjust-panel>`
+
+Controls generated from a component's own meta. Point it at any fui piece with for="#id" and it builds sliders, selects and switches.
+
+Import: `src/blocks/adjust-panel.js`
+
+It has no `value`.
+
+```html
+<fui-adjust-panel for="#demo" open></fui-adjust-panel>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `for` | string | "" | Selector of the component to control. |
+| `open` | boolean | false | Start expanded. |
+| `label` | string | "Adjust" | Panel label. |
+
+## Frame content
+
+Holds, labels or divides words and pictures.
+
+### `<fui-tick-row>`
+
+A row of ticks with a taller tick every few steps, like a ruler.
+
+Import: `src/marks/tick-row.js`
+
+It has no `value`.
+
+```html
+<fui-tick-row count="41" major="5"></fui-tick-row>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `count` | number 3 to 121 | 41 | Number of ticks. |
+| `major` | number 1 to 20 | 5 | Every nth tick is tall. |
+| `vertical` | boolean | false | Draw top to bottom. |
+
+### `<fui-bracket>`
+
+Four corner brackets around whatever you put inside it.
+
+Import: `src/marks/bracket.js`
+
+It has no `value`.
+
+```html
+<fui-bracket style="width:220px;height:120px;--fui-bracket-size:18px"></fui-bracket>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `signal` | boolean | false | Draw the corners in the signal colour. |
+
+### `<fui-chevrons>`
+
+A rail of chevrons pointing one way; the last one is in the signal colour.
+
+Import: `src/marks/chevrons.js`
+
+It has no `value`.
+
+```html
+<fui-chevrons count="6"></fui-chevrons>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `count` | number 1 to 16 | 6 | Number of chevrons. |
+| `dir` | right / left | "right" | Direction. |
+
+### `<fui-tag>`
+
+A small boxed label in spaced capitals.
+
+Import: `src/marks/tag.js`
+
+It has no `value`.
+
+```html
+<fui-tag>Iris · ink</fui-tag>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `signal` | boolean | false | Use the signal colour. |
+
+### `<fui-frame>`
+
+A container frame: chamfered corner brackets, a hairline edge, tick marks along the top and a label tab. The corners draw on at load. Wrap any content in it.
+
+Import: `src/marks/frame.js`
+
+It has no `value`.
+
+```html
+<fui-frame label="TELEMETRY · 02" style="width:280px;height:180px"><p style="margin:0">Content</p></fui-frame>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | string | "" | Text on the tab at the top left. Empty hides the tab. |
+| `draw` | boolean | true | Draw the corners on at load. |
+| `glow` | boolean | false | A faint signal-colour glow on the corners. |
+| `size` | number 12 to 120 | 36 | Corner length in px. |
+
+### `<fui-stencil>`
+
+Poster-size display type drawn as vector strokes: squared letters, slashed zero, cut corners. Fits its box, needs no font file. ghost leaves the last letters unlit, slice lets scan gaps through.
+
+Import: `src/marks/stencil.js`
+
+It has no `value`.
+
+```html
+<fui-stencil text="V.01" style="width:min(80vw,420px);height:130px"></fui-stencil>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `text` | string | "V.01" | What it says. Capitals, figures and common signs. |
+| `weight` | number 0.02 to 0.3 | 0.13 | Stroke thickness, as a share of the letter height. |
+| `cut` | number 0 to 2 | 0.7 | How much is cut off each corner. |
+| `wide` | number 0.6 to 2 | 1.1 | Letter width. |
+| `ghost` | number 0 to 8 | 0 | How many letters at the end are unlit. |
+| `slice` | number 0 to 4 | 0 | Thin horizontal gaps cut through the letters. |
+| `tone` | ink / dim / signal / signal-2 / signal-3 | "ink" | Which colour it is lit in. |
+| `align` | start / middle / end | "start" | Where it sits in the box. |
+
+### `<fui-rail>`
+
+A long instrument edge: a hairline with bright runs, hollow couplings, ticks and ring nodes at its ends. Use it to frame a panel or to divide two. Long side sets the direction.
+
+Import: `src/marks/rail.js`
+
+```html
+<fui-rail seed="A7" ends="both" ticks labels style="width:min(84vw,640px);height:44px"></fui-rail>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `seed` | string | "RAIL" | Places the runs and couplings. |
+| `ends` | none / start / end / both | "none" | Which ends carry a ring node. |
+| `ticks` | boolean | false | Fine divisions along one side. |
+| `labels` | boolean | false | Small codes above the line. |
+| `density` | number 0 to 1 | 0.5 | How many runs and couplings. |
+| `value` | number 0 to 1 | 0 | A marker along the line. 0 hides it. |
+| `flip` | boolean | false | Put ticks and labels on the other side. |
+
+### `<fui-data-block>`
+
+A block of very small instrument text with highlighted runs. Give it your own lines (put *stars* around a run to highlight it) or let the seed fill it. Drawn as strokes, so it stays crisp in a render.
+
+Import: `src/marks/data-block.js`
+
+`value` moves `lit`.
+
+```html
+<fui-data-block lines="*ARCHIVE*|0.5573 0456 023|DRIFT *LOCKED*|REV 12  0.35364|TR __ 23 0.3" size="8" style="width:220px;height:110px"></fui-data-block>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `lines` | string | "" | Text, one line per | sign. Empty fills it from the seed. |
+| `seed` | string | "D1" | Picks the filler when there are no lines. |
+| `size` | number 3 to 24 | 5 | Letter height in pixels. |
+| `lit` | number 0 to 1 | 0.35 | How often filler lines carry a highlight. |
+| `align` | start / end | "start" | Which side the lines hang from. |
+| `tone` | ink / signal-2 / signal-3 | "ink" | Colour of the plain text. |
+
+### `<fui-record-sheet>`
+
+The record readout: category and organisation, a big year in dot-matrix numerals and the code; or the headline figure.
+
+Import: `src/blocks/record-sheet.js`
+
+It has no `value`.
+
+```html
+<fui-record-sheet part="subject"></fui-record-sheet>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `record` | json | object | A record object (see records/projects.json). |
+| `part` | subject / response | "subject" | Subject: category, year, code. Response: the headline figure. |
+
+### `<fui-caption>`
+
+Title, one line and a case-study link (or a quiet "notes only" tag when there is none).
+
+Import: `src/blocks/caption.js`
+
+It has no `value`.
+
+```html
+<fui-caption></fui-caption>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `record` | json | object | A record object. |
+
+### `<fui-proof-tile>`
+
+A tile for the proof wall: a headline stat, a one-line claim, or a media image.
+
+Import: `src/blocks/proof-tile.js`
+
+It has no `value`.
+
+```html
+<fui-proof-tile kind="stat" figure="27→0" label="minutes of research per client"></fui-proof-tile>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `kind` | stat / claim / media | "stat" | Tile type. |
+| `figure` | string | "180" | The big figure (stat). |
+| `label` | string | "days of UX, ops and research" | Caption. |
+| `text` | string | "Designer who researches." | Claim text. |
+| `src` | string | "" | Image URL (media). |
+
+### `<fui-ticker>`
+
+A scrolling strip of short facts. Stops under reduced motion.
+
+Import: `src/blocks/ticker.js`
+
+It has no `value`.
+
+```html
+<fui-ticker items='["Designer who researches","NYU Tandon MSc","Singapore to New York"]'></fui-ticker>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `items` | json | [] | A list of strings. |
+| `speed` | number 0.2 to 3 | 1 | Scroll speed multiplier. |
+
+## Set the mood
+
+Sits behind or over everything else.
+
+### `<fui-lattice>`
+
+The field behind an instrument: dots, plus signs, a ruled grid, slats, or contours that echo a polygon outward from the centre. hole keeps the middle clear. level lights points from the seed.
+
+Import: `src/marks/lattice.js`
+
+`value` moves `level`.
+
+```html
+<fui-lattice kind="contour" sides="5" hole=".34" style="width:min(80vw,460px);height:340px"></fui-lattice>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `kind` | dots / plus / grid / slats / contour | "dots" | What fills the field. |
+| `step` | number 4 to 120 | 16 | Spacing in pixels. |
+| `sides` | number 3 to 12 | 5 | Corners of the contour. |
+| `hole` | number 0 to 1.2 | 0 | Radius kept clear, as a share of half the short side. |
+| `level` | number 0 to 1 | 0.12 | How many points are lit, or for a contour how far out it glows. |
+| `seed` | string | "F1" | Which points are lit. |
+| `turn` | number 0 to 360 | 0 | Turns a contour, in degrees. |
+
+### `<fui-halo>`
+
+A graphite halo: contour lines traced through a slow noise field, held in a ring between clean inner and outer rules, with a tick bezel. The centre stays clear for an object.
+
+Import: `src/objects/halo.js`
+
+`value` moves `warp`.
+
+```html
+<fui-halo contours="26"></fui-halo>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `contours` | number 6 to 60 | 26 | Contour lines in the band. |
+| `warp` | number 0 to 1 | 0.55 | How far the contours wander from circles. |
+| `inner` | number 0.2 to 0.8 | 0.5 | Inner edge of the band, as a share of the radius. |
+| `seed` | string | "FUI" | Seeds the field. |
+| `drift` | number 0 to 3 | 1 | Speed the field moves. 0 freezes it. |
+
+### `<fui-atmosphere>`
+
+An effect layer over a scene: rain, dust, grain, scanlines or a sweep, or the ink wash (a vignette and inverted scan that multiply into the paper, with data-fui-ink to print photographs as greyscale ink). It reads the theme for colour and defines none of its own.
+
+Import: `src/atmospheres/atmosphere.js`
+
+It has no `value`.
+
+```html
+<div style="position:relative;height:260px;background:var(--fui-surface)"><fui-atmosphere kind="rain"></fui-atmosphere></div>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `kind` | rain / dust / grain / scan / sweep / ink | "grain" | Which effect. |
+| `intensity` | number 0.2 to 2 | 1 | How strong. |
+
+### `<fui-dress>`
+
+The structure behind a screen. It measures its siblings and draws to fit them: a toned plate with heavy corners behind every [data-fui-panel], a beaded trace and capsules round the [data-fui-hero], leaders from each panel to the hero, and field detail only where there is empty room. Mark top and bottom bars with data-fui-bar. Detail 1 draws nothing.
+
+Import: `src/atmospheres/dress.js`
+
+It has no `value`.
+
+```html
+<div style="position:relative;height:300px;background:var(--fui-surface)"><fui-dress seed="ARC-01"></fui-dress><div data-fui-hero="round" style="position:absolute;left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%)"></div><div data-fui-panel="Log" style="position:absolute;left:12px;top:70px;width:110px;height:160px"></div></div>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `seed` | string | "DRESS-01" | Any text. The same seed and layout draw the same dressing. |
+| `detail` | number 1 to 3 | 3 | 1 off, 2 plates, trace and leaders, 3 adds field detail in the empty areas. |
+| `pad` | number 0 to 40 | 0 | Extra room in px between a panel and its plate. |
+
+### `<fui-lens>`
+
+A camera over the screen: light blooms, the corners go soft and dark. Put it last inside a positioned box. For stills, the film finish in tools/render.mjs does the same job at full quality.
+
+Import: `src/atmospheres/lens.js`
+
+It has no `value`.
+
+```html
+<fui-lens glow=".8" soft=".6"></fui-lens>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `glow` | number 0 to 2 | 0.8 | How far light spreads. |
+| `soft` | number 0 to 2 | 0.5 | Blur toward the corners. |
+| `shade` | number 0 to 1 | 0.6 | How dark the corners go. |
+
+## Be the hero
+
+The one large thing on a screen.
 
 ### `<fui-eye>`
 
 A living mechanical eye: a globe in a bone socket, eight muscles, rib lids and a ring of 24 vertebrae that reads as a light meter. It wanders, blinks and follows the pointer. Tap to blink, hold to lock on, tap a muscle to pull it, drag round the ring to set the light.
 
 Import: `src/objects/eye.js`
+
+`value` moves `pupil`.
 
 ```html
 <fui-eye></fui-eye>
@@ -593,6 +915,7 @@ Import: `src/objects/eye.js`
 | `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
 | `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
 | `zoom` | number 0.6 to 3 | 1 | Size in its box. |
+| `tint` | theme / own | "theme" | Theme gives its lights and accents the colour of the theme; own keeps ember orange. Bone and metal never change. |
 | `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
 
 \* Redraws the texture, so the adjust panel applies it when you release the slider.
@@ -602,6 +925,8 @@ Import: `src/objects/eye.js`
 The spine unlock: seven flat brackets lock together, the drawing becomes a body with cord, muscle and shells, and the shells open from the middle out. Tap to play it either way, or drive progress yourself, for example from scroll.
 
 Import: `src/objects/spine.js`
+
+`value` moves `progress`.
 
 ```html
 <fui-spine></fui-spine>
@@ -616,6 +941,7 @@ Import: `src/objects/spine.js`
 | `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
 | `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
 | `zoom` | number 0.6 to 3 | 1 | Size in its box. |
+| `tint` | theme / own | "theme" | Theme gives its lights and accents the colour of the theme; own keeps ember orange. Bone and metal never change. |
 | `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
 
 \* Redraws the texture, so the adjust panel applies it when you release the slider.
@@ -625,6 +951,8 @@ Import: `src/objects/spine.js`
 The geared reticle as a real machine: a 72-tooth ring, four planets and a 44-tooth sun in true mesh, under bone plates that fold back as it unlocks. The sight leans toward the pointer. Tap to open or close it.
 
 Import: `src/objects/plated-disc.js`
+
+`value` moves `progress`.
 
 ```html
 <fui-plated-disc></fui-plated-disc>
@@ -641,29 +969,7 @@ Import: `src/objects/plated-disc.js`
 | `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
 | `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
 | `zoom` | number 0.6 to 3 | 1 | Size in its box. |
-| `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
-
-\* Redraws the texture, so the adjust panel applies it when you release the slider.
-
-### `<fui-data-ladder>`
-
-A log scale you can see: two to six counts, each a layer of a cone where one mark is one thing, from eight up to a hundred thousand. Tap for the next level; point at a mark and it lifts. Emits fui-step when it lands on a level and fui-point for the mark under the pointer.
-
-Import: `src/objects/data-ladder.js`
-
-```html
-<fui-data-ladder level="3"></fui-data-ladder>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `levels` | json | [] | Counts from 2 to 100,000, as numbers or as { n, name }. The default is the AROMA study. |
-| `level` | number 1 to 6 | 3 | Where it stands. 2.5 is halfway between the second and third. |
-| `tour` | boolean | false | Move through the levels by itself. |
-| `ground` | none / studio | "none" | None lets the page show through; studio adds the lit backdrop it was designed on. |
-| `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
-| `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
-| `zoom` | number 0.6 to 3 | 1 | Size in its box. |
+| `tint` | theme / own | "theme" | Theme gives its lights and accents the colour of the theme; own keeps ember orange. Bone and metal never change. |
 | `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
 
 \* Redraws the texture, so the adjust panel applies it when you release the slider.
@@ -673,6 +979,8 @@ Import: `src/objects/data-ladder.js`
 The Seraph reliquary: a casket of six wings closed by seven seals, inside two wheels of eyes that watch the pointer. Tap to break the next seal; the seventh opens it and lets the light out. Rest on an eye and it holds your gaze.
 
 Import: `src/objects/reliquary.js`
+
+`value` moves `seals`.
 
 ```html
 <fui-reliquary seals="6"></fui-reliquary>
@@ -685,6 +993,7 @@ Import: `src/objects/reliquary.js`
 | `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
 | `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
 | `zoom` | number 0.6 to 3 | 1 | Size in its box. |
+| `tint` | theme / own | "theme" | Theme gives its lights and accents the colour of the theme; own keeps ember orange. Bone and metal never change. |
 | `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
 
 \* Redraws the texture, so the adjust panel applies it when you release the slider.
@@ -694,6 +1003,8 @@ Import: `src/objects/reliquary.js`
 A sculpture grown from a flat drawing: seen from the front it is the drawing exactly, and everything behind it is relief, ribs and a lit core. Four finishes, wings that fold, and a relief you can press flat. Tap for the next finish.
 
 Import: `src/objects/winged-relic.js`
+
+`value` moves `fold`.
 
 ```html
 <fui-winged-relic></fui-winged-relic>
@@ -709,6 +1020,7 @@ Import: `src/objects/winged-relic.js`
 | `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
 | `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
 | `zoom` | number 0.6 to 3 | 1 | Size in its box. |
+| `tint` | theme / own | "theme" | Theme gives its lights and accents the colour of the theme; own keeps ember orange. Bone and metal never change. |
 | `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
 
 \* Redraws the texture, so the adjust panel applies it when you release the slider.
@@ -718,6 +1030,8 @@ Import: `src/objects/winged-relic.js`
 The winged relic as a moving machine: about 690 hinged plates over beams, pistons and muscle, with a beating heart and eyes that follow the pointer. Plates lift under your hand; tap and it flinches. It rests, rouses and opens its chest.
 
 Import: `src/objects/living-relic.js`
+
+`value` moves `curl`.
 
 ```html
 <fui-living-relic></fui-living-relic>
@@ -733,6 +1047,7 @@ Import: `src/objects/living-relic.js`
 | `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
 | `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
 | `zoom` | number 0.6 to 3 | 1 | Size in its box. |
+| `tint` | theme / own | "theme" | Theme gives its lights and accents the colour of the theme; own keeps ember orange. Bone and metal never change. |
 | `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
 
 \* Redraws the texture, so the adjust panel applies it when you release the slider.
@@ -742,6 +1057,8 @@ Import: `src/objects/living-relic.js`
 A cybernetic longfin koi swimming in a glass vessel with a holographic shoal. A scan plane divides it: flesh and armour on one side, projected light on the other. Tap the glass and it turns, comes to you and rears up. It keeps its own dark room.
 
 Import: `src/objects/aquarium.js`
+
+`value` moves `flesh`.
 
 ```html
 <fui-aquarium></fui-aquarium>
@@ -754,6 +1071,7 @@ Import: `src/objects/aquarium.js`
 | `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
 | `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
 | `zoom` | number 0.6 to 3 | 1 | Size in its box. |
+| `tint` | theme / own | "theme" | Theme gives its lights and accents the colour of the theme; own keeps ember orange. Bone and metal never change. |
 | `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
 
 \* Redraws the texture, so the adjust panel applies it when you release the slider.
@@ -763,6 +1081,8 @@ Import: `src/objects/aquarium.js`
 The deep rotor in true 3D: numeral rings, etched leaves and wire hoops at their own depths, driven by a six-lens memory gimbal. Drag the lens ring and every ring turns with it; tap to advance. The project view throws the memory into the air as light. Set core to hub for the rotor alone.
 
 Import: `src/objects/memory-rotor.js`
+
+`value` moves `number`.
 
 ```html
 <fui-memory-rotor></fui-memory-rotor>
@@ -776,10 +1096,11 @@ Import: `src/objects/memory-rotor.js`
 | `lens` | number 0 to 1 | 0.5 | Focus of the memory. The middle is sharp. |
 | `spin` | number 0 to 5 | 1 | How fast the stages turn. |
 | `run` | boolean | false | Advance through the lenses without stopping. |
-| `value` | number 0 to 99 | 55 | The number on the hub. |
+| `number` | number 0 to 99 | 55 | The number on the hub. |
 | `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
 | `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
 | `zoom` | number 0.6 to 3 | 1 | Size in its box. |
+| `tint` | theme / own | "theme" | Theme gives its lights and accents the colour of the theme; own keeps ember orange. Bone and metal never change. |
 | `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
 
 \* Redraws the texture, so the adjust panel applies it when you release the slider.
@@ -789,6 +1110,8 @@ Import: `src/objects/memory-rotor.js`
 The deep rotor rebuilt in hard-surface armour plate, as bone or gilded metal. Rings turn at their own speeds and the hub steps its number on a tap.
 
 Import: `src/objects/armoured-rotor.js`
+
+`value` moves `spread`.
 
 ```html
 <fui-armoured-rotor></fui-armoured-rotor>
@@ -805,6 +1128,7 @@ Import: `src/objects/armoured-rotor.js`
 | `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
 | `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
 | `zoom` | number 0.6 to 3 | 1 | Size in its box. |
+| `tint` | theme / own | "theme" | Theme gives its lights and accents the colour of the theme; own keeps ember orange. Bone and metal never change. |
 | `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
 
 \* Redraws the texture, so the adjust panel applies it when you release the slider.
@@ -814,6 +1138,8 @@ Import: `src/objects/armoured-rotor.js`
 A champagne-gold horological rotor: fourteen black-backed clamps, a gear band, glass ring, numeral dials and a tourbillon centre. It unlocks, moves on one place and locks. Tap a clamp to hold it open.
 
 Import: `src/objects/brass-rotor.js`
+
+`value` moves `spread`.
 
 ```html
 <fui-brass-rotor></fui-brass-rotor>
@@ -829,6 +1155,7 @@ Import: `src/objects/brass-rotor.js`
 | `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
 | `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
 | `zoom` | number 0.6 to 3 | 1 | Size in its box. |
+| `tint` | theme / own | "theme" | Theme gives its lights and accents the colour of the theme; own keeps ember orange. Bone and metal never change. |
 | `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
 
 \* Redraws the texture, so the adjust panel applies it when you release the slider.
@@ -838,6 +1165,8 @@ Import: `src/objects/brass-rotor.js`
 Memory orb in steampunk clockwork: fourteen records on a brass wheel of gears, walnut and dial rows. Tap a record and the machine unlocks, turns, locks and loads it into the orb. Tap the orb to look inside.
 
 Import: `src/objects/clockwork-orb.js`
+
+`value` moves `record`.
 
 ```html
 <fui-clockwork-orb></fui-clockwork-orb>
@@ -854,6 +1183,7 @@ Import: `src/objects/clockwork-orb.js`
 | `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
 | `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
 | `zoom` | number 0.6 to 3 | 1 | Size in its box. |
+| `tint` | theme / own | "theme" | Theme gives its lights and accents the colour of the theme; own keeps ember orange. Bone and metal never change. |
 | `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
 
 \* Redraws the texture, so the adjust panel applies it when you release the slider.
@@ -863,6 +1193,8 @@ Import: `src/objects/clockwork-orb.js`
 The memory orb in a cleaner, Arcane-like style: black veined marble, pale gold tracery, a floating triangle, blades that part as it unlocks and needles that close over the orb.
 
 Import: `src/objects/hex-orb.js`
+
+`value` moves `record`.
 
 ```html
 <fui-hex-orb></fui-hex-orb>
@@ -879,6 +1211,7 @@ Import: `src/objects/hex-orb.js`
 | `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
 | `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
 | `zoom` | number 0.6 to 3 | 1 | Size in its box. |
+| `tint` | theme / own | "theme" | Theme gives its lights and accents the colour of the theme; own keeps ember orange. Bone and metal never change. |
 | `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
 
 \* Redraws the texture, so the adjust panel applies it when you release the slider.
@@ -888,6 +1221,8 @@ Import: `src/objects/hex-orb.js`
 A mechanical iris built from two Forge dials: eight pistons push rockers, the rockers turn a cam ring, and its slots swing twelve shutter blades. Tap and it closes, indexes the ring and opens on the next of six library pieces. Two finishes, and it comes apart.
 
 Import: `src/objects/forge-gimbal.js`
+
+`value` moves `iris`.
 
 ```html
 <fui-forge-gimbal></fui-forge-gimbal>
@@ -905,17 +1240,18 @@ Import: `src/objects/forge-gimbal.js`
 | `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
 | `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
 | `zoom` | number 0.6 to 3 | 1 | Size in its box. |
+| `tint` | theme / own | "theme" | Theme gives its lights and accents the colour of the theme; own keeps ember orange. Bone and metal never change. |
 | `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
 
 \* Redraws the texture, so the adjust panel applies it when you release the slider.
-
-## Objects
 
 ### `<fui-orb>`
 
 A glass sphere with a surface texture: seeded contour rings with a record code, or an engraved emblem. Drag to roll.
 
 Import: `src/objects/orb.js`
+
+`value` moves `glass`.
 
 ```html
 <fui-orb texture="glyph" seed="AROMA"></fui-orb>
@@ -938,6 +1274,8 @@ A lens diaphragm: overlapping blades round a polygon opening, inside an f-stop b
 
 Import: `src/objects/aperture.js`
 
+`value` moves `open`.
+
 ```html
 <fui-aperture blades="9"></fui-aperture>
 ```
@@ -948,116 +1286,13 @@ Import: `src/objects/aperture.js`
 | `open` | number -1 to 1 | -1 | How open, 0 to 1. -1 lets the cursor drive it. |
 | `reach` | number 0.2 to 3 | 1.2 | How far away the cursor is felt, in widths of the element. |
 
-### `<fui-halo>`
-
-A graphite halo: contour lines traced through a slow noise field, held in a ring between clean inner and outer rules, with a tick bezel. The centre stays clear for an object.
-
-Import: `src/objects/halo.js`
-
-```html
-<fui-halo contours="26"></fui-halo>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `contours` | number 6 to 60 | 26 | Contour lines in the band. |
-| `warp` | number 0 to 1 | 0.55 | How far the contours wander from circles. |
-| `inner` | number 0.2 to 0.8 | 0.5 | Inner edge of the band, as a share of the radius. |
-| `seed` | string | "FUI" | Seeds the field. |
-| `drift` | number 0 to 3 | 1 | Speed the field moves. 0 freezes it. |
-
-### `<fui-karbandi>`
-
-Karbandi geometry from Persian vaulting: n points on a circle, each joined to the one k steps along, leaving a medallion at the centre. Move across it to change k; it cycles through divisions on its own.
-
-Import: `src/objects/karbandi.js`
-
-```html
-<fui-karbandi divisions="16" step="6"></fui-karbandi>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `divisions` | number 5 to 30 | 16 | Points on the circle. |
-| `step` | number 1 to 15 | 6 | Each point joins the one this many steps on. |
-| `cycle` | boolean | false | Change divisions every few seconds. |
-| `spin` | number 0 to 4 | 1 | Slow turning of the whole lattice. |
-
-### `<fui-emblem>`
-
-The mech crest at full detail, from its source paths rather than a redraw: mirrored antenna arms, angular wing brackets, a ticked ring, an accent collar and a core. Engaged, the arms fold down, the brackets fade, the collar turns and the ring steps 60° per record.
-
-Import: `src/objects/emblem.js`
-
-```html
-<fui-emblem engaged step="2" style="--fui-emblem-size:420px"></fui-emblem>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `engaged` | boolean | false | Fold the arms and brackets in, ready to frame a reticle. |
-| `step` | number 0 to 5 | 0 | Which record: turns the ring 60° each step (when engaged). |
-| `spin` | boolean | true | Turn the collar slowly while engaged. |
-
-### `<fui-blade-ring>`
-
-A dense mechanical wheel in concentric bands: a hex core with a number, a ring of medallions, two rings of fine digits, a wheel of cells divided by T-headed spokes, and a beaded rim, with a forked stem at each cardinal point. Four-fold symmetric. One cell is lit; click a cell or use the arrow keys to move it.
-
-Import: `src/objects/blade-ring.js`
-
-```html
-<fui-blade-ring value="5"></fui-blade-ring>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `value` | number 0 to 47 | 0 | Which cell is lit, 0 based. |
-| `count` | number 12 to 48 | 24 | Number of cells (a multiple of four keeps it symmetric). |
-| `spin` | boolean | true | Turn the digit rings slowly, in opposite directions. |
-| `auto` | boolean | false | Step round the cells on its own. |
-
-### `<fui-nib-dial>`
-
-The 36-blade nib dial at full detail, imported from its source SVG rather than redrawn: every path is kept and only the paint is mapped to the theme. One blade is lit; click a blade or use the arrow keys to move it.
-
-Import: `src/objects/nib-dial.js`
-
-```html
-<fui-nib-dial value="8"></fui-nib-dial>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `value` | number 0 to 35 | 0 | Which blade is lit, 0 to 35, clockwise from the top. |
-| `label` | string | "BLADE" | Caption under the number. |
-| `readout` | boolean | true | Show the number in the core. |
-| `auto` | boolean | false | Step round the blades on its own. |
-
-### `<fui-forge>`
-
-A procedurally generated instrument: a core, concentric bands and outer ornaments drawn from parts of other library components (blade-ring cells, range-ring strokes, luopan plates, karbandi lattices and more), kept to one symmetry. The seed decides everything, so the same seed always gives the same piece. Arrow keys step the lit item.
-
-Import: `src/objects/forge.js`
-
-```html
-<fui-forge seed="ARC-07" fold="8"></fui-forge>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `seed` | string | "FORGE-01" | Any text. The same seed draws the same piece. |
-| `fold` | auto / 4 / 6 / 8 / 12 | "auto" | Symmetry. auto lets the seed choose. |
-| `density` | number 0 to 1 | 0.5 | How tightly the bands pack, 0 sparse to 1 dense. |
-| `detail` | number 1 to 3 | 1 | 1 hairlines only, 2 adds tone, weight and a second accent, 3 packs more bands in. |
-| `value` | number 0 to 95 | 0 | Which item of the accent band is lit. |
-| `spin` | boolean | true | Turn the digit rings, segments and lattices slowly. |
-| `spec` | json | object | A full plan from forgeSpec() or reroll(); when set it is drawn instead of the seed. |
-
 ### `<fui-holo>`
 
 A lit 3D hologram in the theme colours: a hauler section, a reactor, half a turbine, an optic, a talon craft or a chart plate. Show it solid, x-ray, wire or as points; pull it apart; cut it open. The seed changes the build. Drag or use the arrow keys to turn it.
 
 Import: `src/objects/holo.js`
+
+`value` moves `explode`.
 
 ```html
 <fui-holo model="reactor" spin></fui-holo>
@@ -1098,17 +1333,19 @@ Import: `src/objects/eclipse.js`
 
 ### `<fui-rotor>`
 
-A deep radial machine seen down its axis: leaf plates, hooked wires, rings of digits and bright couplings, sharp at the hub and out of focus toward the viewer. Moving the pointer shifts the layers; value is the number at the hub, and changing it kicks every ring round.
+A deep radial machine seen down its axis: leaf plates, hooked wires, rings of digits and bright couplings, sharp at the hub and out of focus toward the viewer. Moving the pointer shifts the layers; number is the figure at the hub, and changing it kicks every ring round.
 
 Import: `src/objects/rotor.js`
 
+`value` moves `number`.
+
 ```html
-<fui-rotor value="55" spin></fui-rotor>
+<fui-rotor number="55" spin></fui-rotor>
 ```
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `value` | number 0 to 99 | 55 | The number at the hub. |
+| `number` | number 0 to 99 | 55 | The number at the hub. |
 | `seed` * | string | "R1" | Which plates are lit, and the digits. |
 | `focus` | number 0 to 1 | 0 | Which depth is sharp, 0 the hub to 1 the nearest plates. |
 | `blur` | number 0 to 2 | 1 | How soft the rest gets. |
@@ -1117,108 +1354,17 @@ Import: `src/objects/rotor.js`
 
 \* Redraws the texture, so the adjust panel applies it when you release the slider.
 
-## Blocks
+## Whole screens
 
-### `<fui-record-sheet>`
-
-The record readout: category and organisation, a big year in dot-matrix numerals and the code; or the headline figure.
-
-Import: `src/blocks/record-sheet.js`
-
-```html
-<fui-record-sheet part="subject"></fui-record-sheet>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `record` | json | object | A record object (see records/projects.json). |
-| `part` | subject / response | "subject" | Subject: category, year, code. Response: the headline figure. |
-
-### `<fui-caption>`
-
-Title, one line and a case-study link (or a quiet "notes only" tag when there is none).
-
-Import: `src/blocks/caption.js`
-
-```html
-<fui-caption></fui-caption>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `record` | json | object | A record object. |
-
-### `<fui-proof-tile>`
-
-A tile for the proof wall: a headline stat, a one-line claim, or a media image.
-
-Import: `src/blocks/proof-tile.js`
-
-```html
-<fui-proof-tile kind="stat" value="27→0" label="minutes of research per client"></fui-proof-tile>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `kind` | stat / claim / media | "stat" | Tile type. |
-| `value` | string | "180" | The big figure (stat). |
-| `label` | string | "days of UX, ops and research" | Caption. |
-| `text` | string | "Designer who researches." | Claim text. |
-| `src` | string | "" | Image URL (media). |
-
-### `<fui-ticker>`
-
-A scrolling strip of short facts. Stops under reduced motion.
-
-Import: `src/blocks/ticker.js`
-
-```html
-<fui-ticker items='["Designer who researches","NYU Tandon MSc","Singapore to New York"]'></fui-ticker>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `items` | json | [] | A list of strings. |
-| `speed` | number 0.2 to 3 | 1 | Scroll speed multiplier. |
-
-### `<fui-index-list>`
-
-A numbered list of records. Selecting one fires fui-select.
-
-Import: `src/blocks/index-list.js`
-
-```html
-<fui-index-list records="#projects"></fui-index-list>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `records` | json | [] | A JSON array, or a #selector of a JSON script. |
-| `index` | number 0 to 99 | 0 | Current record. |
-
-### `<fui-adjust-panel>`
-
-Controls generated from a component's own meta. Point it at any fui piece with for="#id" and it builds sliders, selects and switches.
-
-Import: `src/blocks/adjust-panel.js`
-
-```html
-<fui-adjust-panel for="#demo" open></fui-adjust-panel>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `for` | string | "" | Selector of the component to control. |
-| `open` | boolean | false | Start expanded. |
-| `label` | string | "Adjust" | Panel label. |
-
-## Scenes
+Finished screens made from the other pieces.
 
 ### `<fui-fragments-ladder>`
 
 The Fragments pitch ladder: a sticky stage that steps through records as you scroll, with an object in the middle, lit lanes by kind and readouts.
 
 Import: `src/scenes/fragments-ladder.js`
+
+It has no `value`.
 
 ```html
 <fui-fragments-ladder records="#projects" filter="tier:secondary" object="orb"></fui-fragments-ladder>
@@ -1243,6 +1389,8 @@ The Iris read scene: scroll through records while the mechanical eye blinks and 
 
 Import: `src/scenes/iris-read.js`
 
+It has no `value`.
+
 ```html
 <fui-iris-read records="#projects" filter="tier:secondary" adjust></fui-iris-read>
 ```
@@ -1266,6 +1414,8 @@ The Memory Archive hero: a glass orb inside a record dial, the record readouts e
 
 Import: `src/scenes/archive-hero.js`
 
+It has no `value`.
+
 ```html
 <fui-archive-hero records="#projects"></fui-archive-hero>
 ```
@@ -1287,6 +1437,8 @@ The Hybrid page: a reticle-framed orb for the hero projects, then the Fragments 
 
 Import: `src/scenes/hybrid.js`
 
+It has no `value`.
+
 ```html
 <fui-hybrid src="../records/all.json"></fui-hybrid>
 ```
@@ -1306,6 +1458,8 @@ A film-title HUD: three tall instrument plates side by side, one plate alone, or
 
 Import: `src/scenes/cinema.js`
 
+It has no `value`.
+
 ```html
 <fui-cinema seed="V-01" panels="survey,specimen,reactor"></fui-cinema>
 ```
@@ -1319,51 +1473,15 @@ Import: `src/scenes/cinema.js`
 | `live` | boolean | false | Let holograms, rings and signals move. |
 | `lens` | boolean | true | Bloom, soft corners and shade over the screen. |
 
-## Atmospheres
+## Old names
 
-### `<fui-atmosphere>`
+These still work and say so once in the console. Use the new name in anything you write now.
 
-An effect layer over a scene: rain, dust, grain, scanlines or a sweep, or the ink wash (a vignette and inverted scan that multiply into the paper, with data-fui-ink to print photographs as greyscale ink). It reads the theme for colour and defines none of its own.
-
-Import: `src/atmospheres/atmosphere.js`
-
-```html
-<div style="position:relative;height:260px;background:var(--fui-surface)"><fui-atmosphere kind="rain"></fui-atmosphere></div>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `kind` | rain / dust / grain / scan / sweep / ink | "grain" | Which effect. |
-| `intensity` | number 0.2 to 2 | 1 | How strong. |
-
-### `<fui-dress>`
-
-The structure behind a screen. It measures its siblings and draws to fit them: a toned plate with heavy corners behind every [data-fui-panel], a beaded trace and capsules round the [data-fui-hero], leaders from each panel to the hero, and field detail only where there is empty room. Mark top and bottom bars with data-fui-bar. Detail 1 draws nothing.
-
-Import: `src/atmospheres/dress.js`
-
-```html
-<div style="position:relative;height:300px;background:var(--fui-surface)"><fui-dress seed="ARC-01"></fui-dress><div data-fui-hero="round" style="position:absolute;left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%)"></div><div data-fui-panel="Log" style="position:absolute;left:12px;top:70px;width:110px;height:160px"></div></div>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `seed` | string | "DRESS-01" | Any text. The same seed and layout draw the same dressing. |
-| `detail` | number 1 to 3 | 3 | 1 off, 2 plates, trace and leaders, 3 adds field detail in the empty areas. |
-| `pad` | number 0 to 40 | 0 | Extra room in px between a panel and its plate. |
-
-### `<fui-lens>`
-
-A camera over the screen: light blooms, the corners go soft and dark. Put it last inside a positioned box. For stills, the film finish in tools/render.mjs does the same job at full quality.
-
-Import: `src/atmospheres/lens.js`
-
-```html
-<fui-lens glow=".8" soft=".6"></fui-lens>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `glow` | number 0 to 2 | 0.8 | How far light spreads. |
-| `soft` | number 0 to 2 | 0.5 | Blur toward the corners. |
-| `shade` | number 0 to 1 | 0.6 | How dark the corners go. |
+| Old | Now |
+| --- | --- |
+| `<fui-relic-reticle value>` | `<fui-relic-reticle reading>` |
+| `<fui-cyberpunk-dial value="3">` | `<fui-dial look="strata" index="3">` |
+| `<fui-blade-ring value="3">` | `<fui-dial look="blade" index="3">` |
+| `<fui-nib-dial value="3">` | `<fui-dial look="nib" index="3">` |
+| `<fui-forge value="3">` | `<fui-dial look="forge" index="3">` |
+| `<fui-proof-tile value>` | `<fui-proof-tile figure>` |

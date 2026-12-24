@@ -41,4 +41,4 @@ export * from './core/index.js';
 export { presets, applyPreset } from './presets.js';
 export { cinema, rerollPanel, PLATE_KINDS } from './gen/cinema.js';
 export { toSVG, toCanvas } from './core/export.js';
-export { registry, categories } from './registry.js';
+export { registry, current, categories, jobs } from './registry.js';

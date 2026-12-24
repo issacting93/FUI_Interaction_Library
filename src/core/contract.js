@@ -14,7 +14,8 @@
  *   static drive = { prop: 'heading', from: 0, to: 359, snap: true };
  *
  * `from` and `to` are the native numbers for value 0 and value 1. Either can be a function of the element, for a scale
- * that depends on another prop. `snap` keeps whole numbers. When the native prop is already called value and runs from
+ * that depends on another prop. `snap` keeps whole numbers. Use `list` in place of from and to for a prop that is one of a
+ * list of names. When the native prop is already called value and runs from
  * 0 to 1, write `static drive = 'value'`.
  */
 export const STATES = ['idle', 'reading', 'locked', 'alert'];
@@ -51,6 +52,7 @@ const at = (edge, el) => (typeof edge === 'function' ? edge(el) : edge);
 
 /** The native number for a share of the range. */
 export function fromShare(drive, el, share) {
+  if (drive.list) return drive.list[Math.round(share * (drive.list.length - 1))];
   const a = at(drive.from, el);
   const b = at(drive.to, el);
   const n = a + (b - a) * share;
@@ -58,6 +60,7 @@ export function fromShare(drive, el, share) {
 }
 /** The share of the range for a native number. */
 export function toShare(drive, el, n) {
+  if (drive.list) return +ratio(drive.list.indexOf(n), 0, drive.list.length - 1).toFixed(4);
   return +ratio(n, at(drive.from, el), at(drive.to, el)).toFixed(4);
 }
 

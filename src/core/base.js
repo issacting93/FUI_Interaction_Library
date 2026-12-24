@@ -14,9 +14,20 @@ export function injectCSS(id, css) {
 
 function coerce(def, v) {
   if (!def) return v;
-  if (def.type === 'number') { if (def.words && v in def.words) return def.words[v]; const n = parseFloat(v); return Number.isFinite(n) ? n : def.default; }
+  if (def.type === 'number') {
+    if (def.words && v in def.words) return def.words[v];
+    const n = parseFloat(v);
+    return Number.isFinite(n) ? n : def.default;
+  }
   if (def.type === 'boolean') return v !== null && v !== 'false';
-  if (def.type === 'json') { if (v == null) return def.default; try { return JSON.parse(v); } catch { return def.default; } }
+  if (def.type === 'json') {
+    if (v == null) return def.default;
+    try {
+      return JSON.parse(v);
+    } catch {
+      return def.default;
+    }
+  }
   return v ?? def.default;
 }
 
@@ -62,7 +73,10 @@ export class FuiElement extends HTMLElement {
     const C = this.constructor;
     const { drive, renamed } = C;
     if (renamed[name] && val !== null) {
-      tell(`${this.localName}.${name}`, `<${this.localName}>: "${name}" is now called "${renamed[name]}". The old name still works for now.`);
+      tell(
+        `${this.localName}.${name}`,
+        `<${this.localName}>: "${name}" is now called "${renamed[name]}". The old name still works for now.`,
+      );
       this.setAttribute(renamed[name], val);
       return;
     }
@@ -86,7 +100,10 @@ export class FuiElement extends HTMLElement {
     const n = parseFloat(val);
     const { prop } = this.constructor.drive;
     if (Number.isFinite(n) && (n > 1 || n < 0)) {
-      tell(`${this.localName}.value`, `<${this.localName} value="${val}">: value now runs from 0 to 1. Use ${prop}="${val}" for this number.`);
+      tell(
+        `${this.localName}.value`,
+        `<${this.localName} value="${val}">: value now runs from 0 to 1. Use ${prop}="${val}" for this number.`,
+      );
       this.setAttribute(prop, val);
       return false;
     }
@@ -102,7 +119,10 @@ export class FuiElement extends HTMLElement {
   /** state, intensity and rank work by changing tokens on this element. */
   _tone(name) {
     injectCSS('contract', CONTRACT_CSS);
-    this.toggleAttribute('data-fui-set', ['state', 'intensity', 'rank'].some((k) => this.hasAttribute(k)));
+    this.toggleAttribute(
+      'data-fui-set',
+      ['state', 'intensity', 'rank'].some((k) => this.hasAttribute(k)),
+    );
     if (name === 'intensity') this.style.setProperty('--fui-i', this.get('intensity'));
     const { modes } = this.constructor;
     if (name === 'state') {
@@ -114,7 +134,8 @@ export class FuiElement extends HTMLElement {
     }
     this._repaint();
     // pieces inside this one read the same tokens
-    if (/scene|block/.test(this.constructor.meta.category)) for (const e of this.querySelectorAll('*')) if (e instanceof FuiElement) e._repaint();
+    if (/scene|block/.test(this.constructor.meta.category))
+      for (const e of this.querySelectorAll('*')) if (e instanceof FuiElement) e._repaint();
   }
   _followMode(state, prop) {
     if (!this.get(prop) && this.getAttribute('state') === state) {
@@ -150,7 +171,9 @@ export class FuiElement extends HTMLElement {
   put(name, v) {
     this._v[name] = v;
     if (name === this.constructor.drive?.prop) this._dropShare();
+    const woke = this._woke;
     this.invalidate();
+    this._woke = woke; // moving by itself does not keep a quiet piece awake
   }
   /** Send an event. Anything a person did also goes out as fui-change, with the shared value and state. Pass person = false when the piece moved by itself. */
   emit(type, detail = {}, person = true) {
@@ -204,7 +227,11 @@ export function define(Cls) {
 export function readRecords(host, value) {
   if (Array.isArray(value)) return value;
   if (typeof value === 'string' && value[0] === '#') {
-    try { return JSON.parse(document.querySelector(value)?.textContent || '[]'); } catch { return []; }
+    try {
+      return JSON.parse(document.querySelector(value)?.textContent || '[]');
+    } catch {
+      return [];
+    }
   }
   return [];
 }
@@ -213,7 +240,13 @@ export async function loadRecords(host) {
   const attr = host.getAttribute('records');
   let list = readRecords(host, attr?.[0] === '#' ? attr : host.get('records'));
   const src = host.get('src');
-  if (!list.length && src) { try { list = await (await fetch(src)).json(); } catch { list = []; } }
+  if (!list.length && src) {
+    try {
+      list = await (await fetch(src)).json();
+    } catch {
+      list = [];
+    }
+  }
   return list;
 }
 export function filterRecords(list, filter) {

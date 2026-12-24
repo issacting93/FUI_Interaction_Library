@@ -32,13 +32,13 @@ h2{max-width:1400px;margin:28px auto 10px;padding:0 24px;font:600 16px var(--fui
 </ol></div>
 <main id="m"></main>
 <script type="module">
-import { registry, categories, setTheme } from '../src/index.js';
+import { current as registry, categories, setTheme } from '../src/index.js';
 const th = document.getElementById('th'), q = new URLSearchParams(location.search);
 const list = ['ink', 'night', 'sodium', 'gold', 'ember', 'brass', 'steel']; th.innerHTML = list.map((t) => `<option>${t}</option>`).join(''); th.value = q.get('theme') || 'ink'; setTheme(th.value); th.onchange = () => setTheme(th.value);
 const skip = new Set(['scene', 'atmosphere']), m = document.getElementById('m');
 for (const cat of categories) { if (skip.has(cat)) continue;
   const items = registry.filter((c) => c.meta.category === cat); if (!items.length) continue;
   m.insertAdjacentHTML('beforeend', `<h2>${cat}s · ${items.length}</h2><div class="grid">${items.map((c) => { const t = c.meta.tag; const ex = c.meta.example.replace(/style="[^"]*"/, '').replace(new RegExp('<' + t), '<' + t + (/reveal/.test(JSON.stringify(c.meta.props)) ? ' reveal' : '') + (c.meta.category === 'machine' ? ' detail="poster"' : ''));
-    return `<div class="cell"><div class="st">${ex}</div><div class="cap"><a href="index.html?c=${t}">${t.slice(4)}</a><span class="${c.meta.drawn === 'imported' ? 'art' : ''}">${c.meta.drawn || 'code'}</span></div></div>`; }).join('')}</div>`);
+    return `<div class="cell"><div class="st">${ex}</div><div class="cap"><a href="index.html#${t.slice(4)}">${t.slice(4)}</a><span class="${c.meta.drawn === 'imported' ? 'art' : ''}">${c.meta.drawn || 'code'}</span></div></div>`; }).join('')}</div>`);
 }
 </script></body></html>

@@ -20,7 +20,9 @@ export default {
   key: () => 'nib',
   build: () => ({ html: `${art(ART)}<div class="ro"><b></b><span></span></div>` }),
   ready(el) {
-    [...el.querySelectorAll('.u')].slice(0, BLADES).forEach((g, i) => { g.dataset.i = i; });
+    [...el.querySelectorAll('.u')].slice(0, BLADES).forEach((g, i) => {
+      g.dataset.i = i;
+    });
   },
   move(el, i) {
     el.querySelectorAll('.u[data-i]').forEach((g, k) => g.classList.toggle('on', k === i));

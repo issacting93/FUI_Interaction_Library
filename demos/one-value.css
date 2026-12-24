@@ -1,0 +1,62 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--fui-surface);
+  color: var(--fui-ink);
+  font: 400 12px/1.4 var(--fui-font-mono);
+}
+main {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto;
+  gap: 16px 20px;
+  padding: 20px;
+}
+.side { display: grid; align-content: space-evenly; gap: 16px; min-width: 0; }
+figure { margin: 0; display: grid; justify-items: center; gap: 8px; min-width: 0; }
+figcaption { color: var(--fui-dim); letter-spacing: 0.08em; }
+.side figure > :first-child {
+  --fui-dial-size: min(100%, 34vh);
+  --fui-radar-size: min(100%, 34vh);
+  --fui-spine-size: min(100%, 34vh);
+  --fui-data-ladder-size: min(100%, 44vh);
+}
+.hero { position: relative; display: grid; place-items: center; min-width: 0; }
+.hero fui-reticle { --fui-reticle-width: min(100%, 100vh); }
+.hero fui-eye { position: absolute; --fui-eye-size: min(33%, 33vh); }
+fui-heading-tape { grid-column: 1 / -1; }
+.desk {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  padding-top: 14px;
+  border-top: 1px solid var(--fui-line);
+}
+label { display: flex; align-items: center; gap: 10px; }
+.value { flex: 1 1 320px; font-weight: 500; }
+input[type='range'] { flex: 1; min-width: 120px; height: 32px; accent-color: var(--fui-signal); }
+input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--fui-signal); }
+output { font: 600 28px/1 var(--fui-font-display); min-width: 2.4em; text-align: right; font-variant-numeric: tabular-nums; }
+fieldset { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; border: 0; }
+legend { float: left; margin-right: 10px; }
+button, select {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--fui-line);
+  background: var(--fui-panel);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+button[aria-pressed='true'] { background: var(--fui-ink); color: var(--fui-surface); }
+:is(button, select, input):focus-visible { outline: 2px solid var(--fui-signal); outline-offset: 2px; }
+@media (max-width: 800px) {
+  main { grid-template-columns: 1fr 1fr; grid-template-rows: auto; padding: 14px; }
+  .hero { grid-column: 1 / -1; order: -1; }
+  .side { align-content: start; }
+  main { align-content: start; }
+  fieldset { flex-wrap: wrap; }
+}

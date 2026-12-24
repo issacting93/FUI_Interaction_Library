@@ -5,8 +5,11 @@ import { FuiFragmentsLadder } from './fragments-ladder.js';
 export class FuiIrisRead extends FuiFragmentsLadder {
   static meta = {
     ...FuiFragmentsLadder.meta,
-    tag: 'fui-iris-read', category: 'scene',
-    summary: 'The Iris read scene: scroll through records while the mechanical eye blinks and takes in each one. Quiet at rest; reticle and scale appear on scroll or hover.',
+    tag: 'fui-iris-read',
+    category: 'scene',
+    job: 'screen',
+    summary:
+      'The Iris read scene: scroll through records while the mechanical eye blinks and takes in each one. Quiet at rest; reticle and scale appear on scroll or hover.',
     example: '<fui-iris-read records="#projects" filter="tier:secondary" adjust></fui-iris-read>',
     props: {
       ...FuiFragmentsLadder.meta.props,

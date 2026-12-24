@@ -35,6 +35,13 @@ A library-built artifact is one HTML file that inlines the modules it uses:
 
 The 20 Blade Runner pages become the `presets` list instead of 20 files.
 
+## Moving to the shared controls
+
+Nothing breaks: old names work and say so once in the console. The list is at the end of [COMPONENTS.md](COMPONENTS.md#old-names). Two things to know:
+
+- `value` is now always 0 to 1. Dials that took a notch number in `value` take it in `index`.
+- `fui-change` is one event for everything a person does. The older `fui-input`, `fui-select` and `fui-step` are still sent.
+
 ## Where each existing artifact went
 
 | Artifact | In the library |
@@ -55,6 +62,8 @@ The 20 Blade Runner pages become the `presets` list instead of 20 files.
 | Forge gimbal | `fui-forge-gimbal` |
 | Winged relic, Living relic | `fui-winged-relic`, `fui-living-relic` |
 | Koi aquarium | `fui-aquarium` |
+| Armoured rotor, Brass rotor | `fui-armoured-rotor`, `fui-brass-rotor` |
+| Clockwork memory orb, Hex memory orb | `fui-clockwork-orb`, `fui-hex-orb` |
 
 ## Ported from the artifacts
 
@@ -66,4 +75,4 @@ Still not ported: the original archive's WebGL halo shader and its proof bento b
 
 ## Re-made from interactions_library
 
-Twelve pieces are written afresh from the studies in `issacting93/interactions_library`, using this library's tokens and themes: `fui-geared-reticle`, `fui-cyberpunk-dial`, `fui-signal-wheel`, `fui-radar`, `fui-heading-tape`, `fui-compass`, `fui-frame`, `fui-badge`, `fui-aperture`, `fui-halo`, `fui-karbandi`. They keep the idea and behaviour of each study, not its code. See `demos/instruments.html`.
+Twelve pieces are written afresh from the studies in `issacting93/interactions_library`, using this library's tokens and themes: `fui-geared-reticle`, `fui-dial look="strata"` (first `fui-cyberpunk-dial`), `fui-signal-wheel`, `fui-radar`, `fui-heading-tape`, `fui-compass`, `fui-frame`, `fui-badge`, `fui-aperture`, `fui-halo`, `fui-karbandi`. They keep the idea and behaviour of each study, not its code. See `demos/instruments.html`.

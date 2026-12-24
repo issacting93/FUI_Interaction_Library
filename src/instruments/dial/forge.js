@@ -2,10 +2,27 @@
 import { forgeSpec, drawForge, FORGE_STYLE } from '../../gen/forge.js';
 
 /** Prefix every selector of a flat stylesheet with a scope. */
-const scope = (css, pre) => css.split('}').map((r) => { const [sel, body] = r.split('{'); return body === undefined ? '' : sel.split(',').map((x) => `${pre} ${x.trim()}`).join(',') + `{${body}}`; }).join('\n');
+const scope = (css, pre) =>
+  css
+    .split('}')
+    .map((r) => {
+      const [sel, body] = r.split('{');
+      return body === undefined
+        ? ''
+        : sel
+            .split(',')
+            .map((x) => `${pre} ${x.trim()}`)
+            .join(',') + `{${body}}`;
+    })
+    .join('\n');
 /** The plan being drawn: the spec if one is given, otherwise from the seed. */
-export const planOf = (el) => el.get('spec') || forgeSpec(el.get('seed'), { fold: el.get('fold'), density: el.get('density'), detail: el.get('detail') });
-const planKey = (el) => (el.get('spec') ? JSON.stringify(el.get('spec')) : [el.get('seed'), el.get('fold'), el.get('density'), el.get('detail')].join('|'));
+export const planOf = (el) =>
+  el.get('spec') ||
+  forgeSpec(el.get('seed'), { fold: el.get('fold'), density: el.get('density'), detail: el.get('detail') });
+const planKey = (el) =>
+  el.get('spec')
+    ? JSON.stringify(el.get('spec'))
+    : [el.get('seed'), el.get('fold'), el.get('density'), el.get('detail')].join('|');
 /** How many items the lit band has. Drawn once for each plan. */
 function items(el) {
   const k = planKey(el);

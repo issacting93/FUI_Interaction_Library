@@ -38,27 +38,76 @@ export class FuiDial extends FuiElement {
   static meta = {
     tag: 'fui-dial',
     category: 'instrument',
+    job: 'choose',
     summary:
       'One dial with five looks: a ring of records, neon heading strata, a blade wheel, the detailed nib drawing, and a forged one that is new for every seed. Turn it, tap a notch or use the arrow keys.',
     example: '<fui-dial look="ring" value=".3"></fui-dial>',
     props: {
       look: { type: 'enum', options: NAMES, default: 'ring', summary: 'How it is drawn.' },
-      index: { type: 'number', min: 0, max: 359, step: 1, default: 0, summary: 'The lit notch, from 0. For strata it is the heading in degrees.' },
-      count: { type: 'number', min: 0, max: 48, step: 1, default: 0, summary: 'Notches on ring and blade. 0 is the usual number for the look.' },
+      index: {
+        type: 'number',
+        min: 0,
+        max: 359,
+        step: 1,
+        default: 0,
+        summary: 'The lit notch, from 0. For strata it is the heading in degrees.',
+      },
+      count: {
+        type: 'number',
+        min: 0,
+        max: 48,
+        step: 1,
+        default: 0,
+        summary: 'Notches on ring and blade. 0 is the usual number for the look.',
+      },
       labels: { type: 'json', default: [], summary: 'ring: a label for each marker.' },
       label: { type: 'string', default: '', summary: 'nib: the caption under the number.' },
       readout: { type: 'boolean', default: true, summary: 'nib: show the number in the core.' },
-      seed: { type: 'string', default: 'FUI', summary: 'forge and strata: any text. The same seed draws the same dial.' },
+      seed: {
+        type: 'string',
+        default: 'FUI',
+        summary: 'forge and strata: any text. The same seed draws the same dial.',
+      },
       rings: { type: 'number', min: 2, max: 6, step: 1, default: 4, summary: 'strata: how many rings.' },
       glitch: { type: 'boolean', default: false, summary: 'strata: a short offset now and then.' },
-      fold: { type: 'enum', options: ['auto', '4', '6', '8', '12'], default: 'auto', summary: 'forge: its symmetry. auto lets the seed choose.' },
-      density: { type: 'number', min: 0, max: 1, step: 0.05, default: 0.5, summary: 'forge: how tightly the bands pack.' },
-      detail: { type: 'number', min: 1, max: 3, step: 1, default: 1, words: { coarse: 1, auto: 2, fine: 3 }, summary: 'forge: 1 or coarse is hairlines, 2 adds tone and weight, 3 or fine packs more bands in.' },
-      spec: { type: 'json', default: null, summary: 'forge: a full plan from forgeSpec(). It is drawn instead of the seed.' },
+      fold: {
+        type: 'enum',
+        options: ['auto', '4', '6', '8', '12'],
+        default: 'auto',
+        summary: 'forge: its symmetry. auto lets the seed choose.',
+      },
+      density: {
+        type: 'number',
+        min: 0,
+        max: 1,
+        step: 0.05,
+        default: 0.5,
+        summary: 'forge: how tightly the bands pack.',
+      },
+      detail: {
+        type: 'number',
+        min: 1,
+        max: 3,
+        step: 1,
+        default: 1,
+        words: { coarse: 1, auto: 2, fine: 3 },
+        summary: 'forge: 1 or coarse is hairlines, 2 adds tone and weight, 3 or fine packs more bands in.',
+      },
+      spec: {
+        type: 'json',
+        default: null,
+        summary: 'forge: a full plan from forgeSpec(). It is drawn instead of the seed.',
+      },
       spin: { type: 'boolean', default: true, summary: 'blade and forge: turn the inner rings slowly.' },
       auto: { type: 'boolean', default: false, summary: 'Move on by itself.' },
     },
   };
+
+  /** For the adjust panel: leave out the props that only another look reads. */
+  static reads(el, prop) {
+    const every = ['look', 'index', 'auto', 'value', 'state', 'intensity', 'rank'];
+    return every.includes(prop) || lookUses[el.get('look')].includes(prop);
+  }
 
   mount() {
     injectCSS('dial', CSS);
@@ -153,7 +202,14 @@ export class FuiDial extends FuiElement {
     this._wired = true;
     this.addEventListener('pointerdown', (e) => {
       if (e.button) return;
-      this._hand = { x: e.clientX, y: e.clientY, a: this._angle(e), at: Math.max(0, this.notch), moved: false, id: e.pointerId };
+      this._hand = {
+        x: e.clientX,
+        y: e.clientY,
+        a: this._angle(e),
+        at: Math.max(0, this.notch),
+        moved: false,
+        id: e.pointerId,
+      };
     });
     this.addEventListener('pointermove', (e) => {
       const H = this._hand;
@@ -193,17 +249,24 @@ export class FuiDial extends FuiElement {
 }
 define(FuiDial);
 
-const LOOKS_USE = { ring: ring.uses, strata: strata.uses, blade: blade.uses, forge: forge.uses, nib: ['label', 'readout'] };
+/** Which props each look reads. */
+export const lookUses = {
+  ring: ring.uses,
+  strata: strata.uses,
+  blade: blade.uses,
+  forge: forge.uses,
+  nib: ['label', 'readout'],
+};
 /**
  * The dials that used to be pieces of their own. Their tags, props, sizes and events work as before, with the drawing now
  * coming from fui-dial. `value` on them is still the notch.
  */
 export function oldDial({ tag, look, category, defaults = {} }) {
   const props = {};
-  const { props: all } = FuiDial.meta;
-  for (const k of ['index', ...LOOKS_USE[look], 'auto']) if (!all[k].shared) props[k] = { ...all[k], default: defaults[k] ?? all[k].default };
+  for (const [k, p] of Object.entries(FuiDial.meta.props))
+    if (!p.shared) props[k] = { ...p, default: defaults[k] ?? p.default };
+  props.look.default = look;
   if (defaults.index < 0) props.index.min = defaults.index;
-  if (look === 'forge') props.spec = all.spec;
   return class extends FuiDial {
     static drive = null;
     static renamed = { value: 'index' };
@@ -213,7 +276,7 @@ export function oldDial({ tag, look, category, defaults = {} }) {
       replacedBy: `<fui-dial look="${look}">`,
       summary: `The old name of <fui-dial look="${look}">. It still works; new pages should use fui-dial.`,
       example: `<${tag}></${tag}>`,
-      props: { look: { ...all.look, default: look }, ...props },
+      props,
     };
     mount() {
       tell(tag, `<${tag}> is now <fui-dial look="${look}">. The old tag still works for now.`);
@@ -226,4 +289,10 @@ export function oldDial({ tag, look, category, defaults = {} }) {
   };
 }
 /** What the gallery says about each look. */
-export const lookNotes = { ring: ring.note, strata: strata.note, blade: blade.note, nib: 'The 36-blade drawing at full detail, with a large number in the core.', forge: forge.note };
+export const lookNotes = {
+  ring: ring.note,
+  strata: strata.note,
+  blade: blade.note,
+  nib: 'The 36-blade drawing at full detail, with a large number in the core.',
+  forge: forge.note,
+};

@@ -3,9 +3,9 @@
 <title>Instruments and objects · FUI Interaction Library</title>
 <link rel="stylesheet" href="../src/tokens/themes/all.css">
 <style>html,body{margin:0;background:var(--fui-surface);color:var(--fui-ink);font:400 10px var(--fui-font-mono)}
-main{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 16px;padding:28px}figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:28px 16px;padding:28px}figure{margin:0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:10px}
 figcaption{letter-spacing:.14em;text-transform:uppercase;color:var(--fui-dim)}main>figure>*:first-child{--fui-dial-size:220px;--fui-reticle-size:220px;--fui-radar-size:220px;--fui-aperture-size:220px;--fui-halo-size:220px;--fui-karbandi-size:220px;--fui-badge-size:160px;--fui-wing-size:220px;--fui-emblem-size:220px;--fui-blade-size:220px;--fui-nib-size:220px;}
-.w{grid-column:span 4}</style></head><body><main>
+.w{grid-column:1/-1}</style></head><body><main>
 <figure><fui-geared-reticle></fui-geared-reticle><figcaption>geared-reticle</figcaption></figure>
 <figure><fui-dial look="strata" auto glitch></fui-dial><figcaption>dial, strata</figcaption></figure>
 <figure><fui-signal-wheel polarity=".4" likelihood=".6"></fui-signal-wheel><figcaption>signal-wheel</figcaption></figure>
