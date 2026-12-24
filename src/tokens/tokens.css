@@ -45,6 +45,8 @@
   --fui-fog-100: #cedce0;
   --fui-frost-200: #b4ecf5;
   --fui-frost-50: #f4fbfc;
+  --fui-alarm-500: #e0003c;
+  --fui-alarm-400: #ff2f4e;
 
   /* type roles: a theme can swap the face behind a role */
   --fui-font-display: "Chakra Petch", "Tektur", system-ui, sans-serif;
@@ -77,10 +79,18 @@
   --fui-signal: var(--fui-red-500);
   --fui-signal-2: var(--fui-prussian-500);
   --fui-signal-3: var(--fui-ochre-500);
+  --fui-alert: var(--fui-alarm-500);
   --fui-plate: .055;
   --fui-glass-edge: #151413;
   --fui-glass-shine: 1;
   --fui-glass-chroma: 0;
+}
+/* The theme's own colours under a second name. A piece mixes from these when its state, intensity or rank changes. */
+:root, [data-fui-theme] {
+  --fui-lead: var(--fui-signal);
+  --fui-lead-2: var(--fui-signal-2);
+  --fui-lead-3: var(--fui-signal-3);
+  --fui-lead-ink: var(--fui-ink);
 }
 body { font-family: var(--fui-font-mono); }
 .fui-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

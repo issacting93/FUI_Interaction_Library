@@ -8,6 +8,7 @@ import { chatter } from '../gen/noise.js';
 const P = (r, a) => pol(r, a).map(f).join(' ');
 export class FuiChrono extends FuiPlot {
   static square = true;
+  static drive = 'value';
   static meta = {
     tag: 'fui-chrono', category: 'instrument',
     summary: 'A chronograph dial: pale hands on a sparse face, a double bezel, broken arcs and codes set around the rim. value turns the hands and fills the arc.',

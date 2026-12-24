@@ -19,6 +19,8 @@ const P = (r, a) => pol(r, a).map(f).join(' '), hole = (r) => `M${f(r)} 0A${f(r)
 const slot = (r0, r1, a0, a1) => `M${P(r0, a0)}L${P(r1, a0)}A${r1} ${r1} 0 0 1 ${P(r1, a1)}L${P(r0, a1)}A${r0} ${r0} 0 0 0 ${P(r0, a0)}Z`;
 export class FuiGearedReticle extends FuiPlot {
   static square = true;
+  static drive = { prop: 'speed', from: 0, to: 4 };
+  static modes = { locked: 'locked' };
   static meta = {
     tag: 'fui-geared-reticle', category: 'instrument',
     summary: 'A crosshair inside a working gear train: a toothed ring, four planet wheels and a sun gear that mesh and turn at their true ratios. Click or set locked to stop it; four pawls drop into the rim.',

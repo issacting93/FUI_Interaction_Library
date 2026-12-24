@@ -4,6 +4,7 @@ import { Fui3D, VIEW, GROUND, sized } from '../core/three-element.js';
 export class FuiLivingRelic extends Fui3D {
   static label = 'A winged machine of hinged armour over muscle and a beating heart. Press Enter to startle it; drag or use the arrow keys to turn it.';
   static piece = () => import('../three/living/piece.js');
+  static drive = { prop: 'curl', from: 0, to: 1 };
   static meta = {
     tag: 'fui-living-relic', category: 'machine',
     summary: 'The winged relic as a moving machine: about 690 hinged plates over beams, pistons and muscle, with a beating heart and eyes that follow the pointer. Plates lift under your hand; tap and it flinches. It rests, rouses and opens its chest.',

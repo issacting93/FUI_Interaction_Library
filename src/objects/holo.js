@@ -18,6 +18,7 @@ function warm({ ink, sig, pale }) {
   return pale.map((q, i) => q * (1 - lift) + sig[i] * lift);
 }
 export class FuiHolo extends FuiElement {
+  static drive = { prop: 'explode', from: 0, to: 1 };
   static meta = {
     tag: 'fui-holo', category: 'object',
     summary: 'A lit 3D hologram in the theme colours: a hauler section, a reactor, half a turbine, an optic, a talon craft or a chart plate. Show it solid, x-ray, wire or as points; pull it apart; cut it open. The seed changes the build. Drag or use the arrow keys to turn it.',

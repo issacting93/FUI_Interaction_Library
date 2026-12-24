@@ -13,6 +13,7 @@ function noiser(seed, cells) {
   return (a, z) => { const u = (a / TAU) * cells, i = Math.floor(u), f = s(u - i), k = Math.floor(z), q = s(z - k); const l = (j) => at(i, j) * (1 - f) + at(i + 1, j) * f; return l(k) * (1 - q) + l(k + 1) * q; };
 }
 export class FuiHalo extends FuiElement {
+  static drive = { prop: 'warp', from: 0, to: 1 };
   static meta = {
     tag: 'fui-halo', category: 'object',
     summary: 'A graphite halo: contour lines traced through a slow noise field, held in a ring between clean inner and outer rules, with a tick bezel. The centre stays clear for an object.',

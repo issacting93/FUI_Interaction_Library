@@ -10,12 +10,14 @@ fui-index-list b{font:600 14px var(--fui-font-display);letter-spacing:.1em}
 fui-index-list small{color:var(--fui-dim);letter-spacing:.14em}
 `;
 export class FuiIndexList extends FuiElement {
+  static drive = { prop: 'index', from: 0, to: (el) => (el.count || 1) - 1, snap: true };
   static meta = { tag: 'fui-index-list', category: 'block', summary: 'A numbered list of records. Selecting one fires fui-select.',
     example: '<fui-index-list records="#projects"></fui-index-list>',
     props: { records: { type: 'json', default: [], summary: 'A JSON array, or a #selector of a JSON script.' }, index: { type: 'number', min: 0, max: 99, step: 1, default: 0, summary: 'Current record.' } } };
   mount() { injectCSS('index-list', CSS); this.addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (b) { this.index = +b.dataset.i; this.emit('fui-select', { index: +b.dataset.i }); } }); }
   update() {
     const raw = this.getAttribute('records'), list = raw && raw[0] === '#' ? readRecords(this, raw) : this.get('records') || [];
+    this.count = list.length;
     this.innerHTML = list.map((r, i) => `<button data-i="${i}" aria-current="${i === this.get('index')}"><small>${pad(i + 1)}</small><span><b>${esc(r.code)}</b> ${esc(r.title)}</span><small>${esc(r.year)}</small></button>`).join('');
   }
   propChanged() { this.invalidate(); }

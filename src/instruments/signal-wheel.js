@@ -11,6 +11,7 @@ fui-signal-wheel:focus-visible{outline:2px solid var(--fui-signal);outline-offse
 const P = (r, a) => pol(r, a).map(f).join(' '), F = 330; // F: radius of the field, likelihood 1
 export class FuiSignalWheel extends FuiPlot {
   static square = true;
+  static drive = { prop: 'likelihood', from: 0, to: 1 };
   static meta = {
     tag: 'fui-signal-wheel', category: 'instrument',
     summary: 'A draggable wheel that reads two things at once: the angle is polarity (-1 to 1), the distance from the centre is likelihood (0 to 1). A field of dots swells around the marker and the rim fills with the polarity. Fires fui-input while you drag. Arrow keys nudge it.',

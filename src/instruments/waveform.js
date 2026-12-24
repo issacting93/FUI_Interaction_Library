@@ -4,6 +4,7 @@ import { seed, hash } from '../core/seed.js';
 import { TAU } from '../core/svg.js';
 
 export class FuiWaveform extends FuiPlot {
+  static drive = { prop: 'gain', from: 0, to: 1 };
   static meta = {
     tag: 'fui-waveform', category: 'instrument',
     summary: 'Signals as pictures: weave (crossing envelopes with stems), terrain (a mirrored ridge with a fringe of light), comb (a pulse of fine bars) and trace (one clean line). live makes it run.',

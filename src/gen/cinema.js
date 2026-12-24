@@ -125,8 +125,8 @@ const PLATES = {
         ink([0, 1, 2].map((i) => circle(118 + i * 48, 490, 34, 'k', .6) + circle(522 - i * 48, 490, 34, 'k', .6)).join('') + circle(cx, 490, 72, 'k', .5) + path('M24 490H616', 'k', .35) + `<circle class="sf" cx="${cx}" cy="490" r="70"/>`),
         el('node', 246, 416, 148, 148, { kind: 'ripple', seed: s + 'x', value: f(.4 + r() * .6) }), el('node', 206, 474, 32, 32, { kind: 'ring', value: .7, tone: 'signal' }), el('node', 402, 474, 32, 32, { kind: 'ring', value: .7, tone: 'signal' }),
         // the station
-        el('lattice', 24, 580, 592, 474, { kind: 'contour', sides, step: 13, hole: .9, level: .5, seed: s }), el('constellation', 122, 606, 396, 396, { sides, value: Math.floor(r() * sides), seed: s }), el('chrono', 202, 686, 236, 236, { value: f(.3 + r() * .5), seed: s + 'y', gauge: true, hands: 2 }),
-        ink('<path class="sf" opacity=".82" d="M32 992H250V1054H32Z"/>'), el('data-block', 40, 1000, 200, 30, { seed: s + 'f', size: 5 }), el('stencil', 40, 1036, 150, 13, { text: `YTO_ ${dig(r, 4)}_${dig(r, 4)}`, weight: .1 }), el('bar-stack', 486, 966, 116, 76, { seed: s, rows: 10, rib: 2.5, flip: true, value: Math.floor(r() * 9) }),
+        el('lattice', 24, 580, 592, 474, { kind: 'contour', sides, step: 13, hole: .9, level: .5, seed: s }), el('constellation', 122, 606, 396, 396, { sides, corner: Math.floor(r() * sides), seed: s }), el('chrono', 202, 686, 236, 236, { value: f(.3 + r() * .5), seed: s + 'y', gauge: true, hands: 2 }),
+        ink('<path class="sf" opacity=".82" d="M32 992H250V1054H32Z"/>'), el('data-block', 40, 1000, 200, 30, { seed: s + 'f', size: 5 }), el('stencil', 40, 1036, 150, 13, { text: `YTO_ ${dig(r, 4)}_${dig(r, 4)}`, weight: .1 }), el('bar-stack', 486, 966, 116, 76, { seed: s, rows: 10, rib: 2.5, flip: true, row: Math.floor(r() * 9) }),
         el('rail', 18, 1048, 604, 28, { seed: s + 'g', density: .5, ends: 'end' }), el('rail', 6, 30, 24, 1034, { seed: s + 'h', density: .3 }), el('rail', 610, 30, 24, 1034, { seed: s + 'i', density: .3 }),
       ];
     },
@@ -169,7 +169,7 @@ export function readPanels(p, sd) { return (Array.isArray(p) ? p : String(p).spl
 export function cinema(sd = 'V-01', { layout = 'triptych', panels, live = false, gap = 0 } = {}) {
   const r = rng(hash('cinema' + sd));
   if (layout === 'rotor') {
-    const v = Math.floor(r() * 90) + 10; return { html: `<section class="cn-wide">${`<fui-rotor value="${v}" seed="${String(sd).replace(/"/g, '&quot;')}"${live ? ' spin' : ''} style="left:0;top:0;width:1920px;height:1080px"></fui-rotor>`}</section>`, plan: { seed: sd, layout, panels: [], w: 1920, h: 1080, gap: 0 } };
+    const v = Math.floor(r() * 90) + 10; return { html: `<section class="cn-wide">${`<fui-rotor number="${v}" seed="${String(sd).replace(/"/g, '&quot;')}"${live ? ' spin' : ''} style="left:0;top:0;width:1920px;height:1080px"></fui-rotor>`}</section>`, plan: { seed: sd, layout, panels: [], w: 1920, h: 1080, gap: 0 } };
   }
   const asked = readPanels(panels || '', sd), list = asked.length ? asked : readPanels((layout === 'single' ? [pick(r, Object.keys(PLATES))] : pick(r, SETS)).map((kind) => ({ kind })), sd), n = list.length;
   return { html: list.map((p) => `<section class="cn-plate" data-kind="${p.kind}">${plate(p.kind, p.seed, { live })}</section>`).join(''), plan: { seed: sd, layout, panels: list, gap, w: n * PLATE[0] + (n - 1) * gap, h: PLATE[1] } };

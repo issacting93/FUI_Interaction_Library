@@ -194,7 +194,7 @@ const S = { t: 0, open: 0, ov: 0, openG: .74, shut: 0, act: 0, cell: 0, cv: 0, s
 const spr = (x, v, g, k, c, dt) => { v += (k * (g - x) - c * v) * dt; return [x + v * dt, v]; };
 /** Close, index the ring, change what is behind the iris, open again. */
 const advance = (n = 1) => { S.step += n; };
-function show(i) { S.shown = i; eye.visible = i === 0; disc.visible = i > 0; if (i) { disc.material.map = tex[i]; disc.material.needsUpdate = true; } el.emit('fui-step', { index: i, name: CONTENT[i][0] }); }
+function show(i) { S.shown = i; eye.visible = i === 0; disc.visible = i > 0; if (i) { disc.material.map = tex[i]; disc.material.needsUpdate = true; } el.emit('fui-step', { index: i, name: CONTENT[i][0] }, !S.run); }
 function step(dt) {
   S.openG = el.get('iris'); S.tiltG = el.get('tilt'); S.latchG = el.get('unlatch'); S.expG = el.get('explode'); S.run = el.get('run') && !V.still; const p = V.ptr && !V.still ? V.ptr : { x: 0, y: 0 }; S.px = cl(p.x, -1, 1); S.py = cl(p.y, -1, 1);
   S.t += dt; const pend = S.step !== S.idx, tgt = pend || S.cell !== S.idx && Math.abs(S.cell - S.idx) > .02 ? 0 : S.openG, was = S.open;

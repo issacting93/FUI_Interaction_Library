@@ -4,6 +4,7 @@ import { Fui3D, VIEW, GROUND, sized } from '../core/three-element.js';
 export class FuiDataLadder extends Fui3D {
   static label = 'Counts shown as a cone where one mark is one thing. Press Enter for the next level; drag or use the arrow keys to turn it.';
   static piece = () => import('../three/ladder/piece.js');
+  static drive = { prop: 'level', from: 1, to: (el) => el.get('levels').length, snap: true };
   static meta = {
     tag: 'fui-data-ladder', category: 'machine',
     summary: 'A log scale you can see: two to six counts, each a layer of a cone where one mark is one thing, from eight up to a hundred thousand. Tap for the next level; point at a mark and it lifts. Emits fui-step when it lands on a level and fui-point for the mark under the pointer.',

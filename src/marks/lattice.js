@@ -5,6 +5,7 @@ import { pol } from '../core/svg.js';
 
 export class FuiLattice extends FuiPlot {
   static box = 'width:100%;height:180px';
+  static drive = { prop: 'level', from: 0, to: 1 };
   static meta = {
     tag: 'fui-lattice', category: 'mark',
     summary: 'The field behind an instrument: dots, plus signs, a ruled grid, slats, or contours that echo a polygon outward from the centre. hole keeps the middle clear. level lights points from the seed.',

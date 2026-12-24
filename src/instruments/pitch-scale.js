@@ -18,12 +18,13 @@ fui-pitch-scale:not([quiet=false]).fui-moving,fui-pitch-scale:not([quiet=false])
 `;
 let uid = 0;
 export class FuiPitchScale extends FuiElement {
+  static drive = { prop: 'step', from: 0, to: (el) => el.get('of') - 1 };
   static meta = {
     tag: 'fui-pitch-scale', category: 'instrument',
     summary: 'A pitch ladder with one rung per step. The twin ladders slide so the current rung sits on the horizon between a pair of brackets, with a SYS | TRG header and a segmented step counter. Quiet until it moves unless told otherwise.',
-    example: '<fui-pitch-scale value="3" of="8" reveal style="--fui-pitch-width:640px"></fui-pitch-scale>',
+    example: '<fui-pitch-scale step="3" of="8" reveal style="--fui-pitch-width:640px"></fui-pitch-scale>',
     props: {
-      value: { type: 'number', min: 0, max: 20, step: .05, default: 0, summary: 'Current step, 0 based. Fractions slide smoothly.' },
+      step: { type: 'number', min: 0, max: 20, step: .05, default: 0, summary: 'Current step, 0 based. Fractions slide smoothly.' },
       of: { type: 'number', min: 1, max: 20, step: 1, default: 8, summary: 'Number of steps (rungs).' },
       left: { type: 'string', default: 'SYS', summary: 'Left header label.' },
       right: { type: 'string', default: 'TRG', summary: 'Right header label.' },
@@ -32,10 +33,10 @@ export class FuiPitchScale extends FuiElement {
     },
   };
   mount() { injectCSS('pitch-scale', CSS); this._id = 'fps' + (++uid); this.setAttribute('aria-hidden', 'true'); }
-  propChanged(n) { if (n === 'value' && this._lad) this._slide(); else this.invalidate(); }
-  _slide() { this._lad.style.transform = `translateY(${-this.get('value') * STEP}px)`; this._cnt?.forEach((t, i) => t.classList.toggle('fs', i === Math.round(this.get('value')))); }
+  propChanged(n) { if (n === 'step' && this._lad) this._slide(); else this.invalidate(); }
+  _slide() { this._lad.style.transform = `translateY(${-this.get('step') * STEP}px)`; this._cnt?.forEach((t, i) => t.classList.toggle('fs', i === Math.round(this.get('step')))); }
   update() {
-    const n = this.get('of'), v = this.get('value'), id = this._id, svg = h('svg', { viewBox: `0 0 ${W} ${H}` });
+    const n = this.get('of'), v = this.get('step'), id = this._id, svg = h('svg', { viewBox: `0 0 ${W} ${H}` });
     const defs = h('defs', {}, svg);
     const gr = h('linearGradient', { id: id + 'g', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
     [[0, 0], [.22, 1], [.78, 1], [1, 0]].forEach(([o, a]) => h('stop', { offset: o, 'stop-color': '#fff', 'stop-opacity': a }, gr));

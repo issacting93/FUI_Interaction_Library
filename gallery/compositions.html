@@ -28,7 +28,7 @@
   <div class="screen s1" data-atmos>
     <fui-dress seed="CONSOLE" pad="12"></fui-dress>
     <div class="bar" data-fui-bar><fui-tag signal>Archive</fui-tag><fui-clock></fui-clock><fui-tick-row count="61" major="5"></fui-tick-row><span>Memory 01 / 06</span></div>
-    <fui-relic-reticle data-fui-hero="round" class="abs ctr" code="ARC-01" year="2026" role="LEAD AUTHOR" value="293"></fui-relic-reticle>
+    <fui-relic-reticle data-fui-hero="round" class="abs ctr" code="ARC-01" year="2026" role="LEAD AUTHOR" reading="293"></fui-relic-reticle>
     <fui-orb class="abs ctr"></fui-orb>
     <div class="abs p tl" data-fui-panel="Subject"><fui-record-sheet part="subject"></fui-record-sheet><div class="mods" data-mods="tone meters:Method,Scale,Novelty"></div></div>
     <div class="abs p tr" data-fui-panel="Response"><fui-record-sheet part="response"></fui-record-sheet><div class="mods" data-mods="spark:Reach"></div></div>
@@ -46,10 +46,10 @@
     <fui-frame label="SCAN · 01"><fui-radar class="inst" blips="9"></fui-radar><div class="ro"><span>Targets</span><b>09</b></div><div class="mods" data-mods="map:Coverage meters:Gain,Clutter,Range"></div></fui-frame>
     <fui-frame label="BEARING · 02"><fui-compass class="inst" heading="312" auto></fui-compass><div class="ro"><span>Hdg</span><b>312°</b></div><div class="mods" data-mods="spark:Drift meters:Pitch,Roll,Yaw"></div></fui-frame>
     <fui-frame label="SIGNAL · 03"><fui-signal-wheel class="inst" polarity=".42" likelihood=".68"></fui-signal-wheel><div class="ro"><span>Read</span><b>Positive</b></div><div class="mods" data-mods="tone meters:Polarity,Likely,Noise"></div></fui-frame>
-    <fui-frame label="DRIVE · 04"><fui-cyberpunk-dial class="inst" rings="4"></fui-cyberpunk-dial><div class="ro"><span>Rings</span><b>04</b></div><div class="mods" data-mods="map:Load meters:Ring 1,Ring 2,Ring 3"></div></fui-frame>
+    <fui-frame label="DRIVE · 04"><fui-dial look="strata" auto glitch class="inst" rings="4"></fui-dial><div class="ro"><span>Rings</span><b>04</b></div><div class="mods" data-mods="map:Load meters:Ring 1,Ring 2,Ring 3"></div></fui-frame>
     <div class="foot"><fui-chevrons count="5"></fui-chevrons><fui-heading-tape heading="312"></fui-heading-tape><fui-chevrons count="5" dir="left"></fui-chevrons></div>
   </div>
-  <div class="uses" data-uses="frame radar compass signal-wheel cyberpunk-dial ticker heading-tape chevrons"></div>
+  <div class="uses" data-uses="frame radar compass signal-wheel dial ticker heading-tape chevrons"></div>
 </section>
 
 <section class="comp" id="specimen">
@@ -59,7 +59,7 @@
     <div class="bar" data-fui-bar><fui-tag>Specimen · eye</fui-tag><fui-tick-row count="81" major="10"></fui-tick-row><span>Focus f/2.8</span></div>
     <fui-eye class="abs ctr" view="core" seed="ECO"></fui-eye>
     <fui-aperture data-fui-hero="round" class="abs ctr" blades="9"></fui-aperture>
-    <fui-pitch-scale class="abs ctr" value="2" of="8" reveal></fui-pitch-scale>
+    <fui-pitch-scale class="abs ctr" step="2" of="8" reveal></fui-pitch-scale>
     <div class="abs l p" data-fui-panel="Subject"><fui-record-sheet part="subject"></fui-record-sheet><div class="mods" data-mods="tone spark:Focus meters:Weave,Contrast,Pupil"></div></div>
     <div class="abs r p" data-fui-panel="Response"><fui-record-sheet part="response"></fui-record-sheet><div class="mods" data-mods="map:Pattern spark:Saccade"></div></div>
     <p class="abs note">Move toward the lens and it closes. The record's seed changes the weave of the iris, so each project has its own eye.</p>
@@ -72,8 +72,8 @@
   <div class="cap"><span class="n">04</span><h2>Proof wall</h2><p>The evidence grid. A graphite halo holds the orb as the anchor; the tiles carry the numbers, a claim and a still.</p></div>
   <div class="screen s4" data-atmos>
     <div class="hero"><fui-dress seed="PROOF" data-max="2"></fui-dress><span class="k">Archive · 14 records</span><fui-halo data-fui-hero="round" seed="ARO"></fui-halo><fui-orb seed="ARO"></fui-orb></div>
-    <fui-proof-tile kind="stat" value="27→0" label="minutes of research per client"></fui-proof-tile>
-    <fui-proof-tile kind="stat" value="70%" label="case completion, up from 30%"></fui-proof-tile>
+    <fui-proof-tile kind="stat" figure="27→0" label="minutes of research per client"></fui-proof-tile>
+    <fui-proof-tile kind="stat" figure="70%" label="case completion, up from 30%"></fui-proof-tile>
     <fui-proof-tile kind="claim" text="Designer who researches." label="positioning"></fui-proof-tile>
     <fui-proof-tile kind="media" src="../assets/media/psc.jpg" label="Product Scorecard · GovTech"></fui-proof-tile>
   </div>

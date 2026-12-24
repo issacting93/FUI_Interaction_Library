@@ -10,17 +10,18 @@ fui-proof-tile[kind=media]{padding:0;min-height:200px}
 fui-proof-tile[kind=media] .k{position:absolute;left:10px;bottom:8px;background:var(--fui-surface);padding:2px 6px}
 `;
 export class FuiProofTile extends FuiElement {
+  static renamed = { value: 'figure' };
   static meta = { tag: 'fui-proof-tile', category: 'block',
     summary: 'A tile for the proof wall: a headline stat, a one-line claim, or a media image.',
-    example: '<fui-proof-tile kind="stat" value="27→0" label="minutes of research per client"></fui-proof-tile>',
-    props: { kind: { type: 'enum', options: ['stat', 'claim', 'media'], default: 'stat', summary: 'Tile type.' }, value: { type: 'string', default: '180', summary: 'The big figure (stat).' },
+    example: '<fui-proof-tile kind="stat" figure="27→0" label="minutes of research per client"></fui-proof-tile>',
+    props: { kind: { type: 'enum', options: ['stat', 'claim', 'media'], default: 'stat', summary: 'Tile type.' }, figure: { type: 'string', default: '180', summary: 'The big figure (stat).' },
       label: { type: 'string', default: 'days of UX, ops and research', summary: 'Caption.' }, text: { type: 'string', default: 'Designer who researches.', summary: 'Claim text.' }, src: { type: 'string', default: '', summary: 'Image URL (media).' } } };
   mount() { injectCSS('proof-tile', CSS); }
   update() {
     const k = this.get('kind');
     this.innerHTML = k === 'media' ? `${this.get('src') ? `<img src="${esc(this.get('src'))}" alt="">` : ''}<div class="k">${esc(this.get('label'))}</div>`
       : k === 'claim' ? `<div class="c">${esc(this.get('text'))}</div><div class="k">${esc(this.get('label'))}</div>`
-      : `<div class="k">${esc(this.get('label'))}</div><div class="v">${esc(this.get('value'))}</div>`;
+      : `<div class="k">${esc(this.get('label'))}</div><div class="v">${esc(this.get('figure'))}</div>`;
   }
   propChanged() { this.invalidate(); }
 }

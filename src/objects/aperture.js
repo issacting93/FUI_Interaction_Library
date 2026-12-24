@@ -6,6 +6,7 @@ import { watchVisible } from '../core/svg.js';
 const CSS = `fui-aperture{display:block;width:var(--fui-aperture-size,min(70vw,360px));aspect-ratio:1}fui-aperture canvas{width:100%;height:100%;display:block}`;
 const TAU = Math.PI * 2, STOPS = ['1.4', '2', '2.8', '4', '5.6', '8', '11', '16'];
 export class FuiAperture extends FuiElement {
+  static drive = { prop: 'open', from: 0, to: 1 };
   static meta = {
     tag: 'fui-aperture', category: 'object',
     summary: 'A lens diaphragm: overlapping blades round a polygon opening, inside an f-stop bezel. It stays open at rest and stops down as the cursor comes close, as if looking back. Set open to drive it yourself.',

@@ -9,6 +9,7 @@ const CSS = `fui-radar{display:block;width:var(--fui-radar-size,min(70vw,380px))
 const P = (r, a) => pol(r, a).map(f).join(' '), R = 410, deg = (a) => a * 360 / TAU + 90;
 export class FuiRadar extends FuiPlot {
   static square = true;
+  static drive = { prop: 'blips', from: 0, to: 24, snap: true };
   static meta = {
     tag: 'fui-radar', category: 'instrument',
     summary: 'A plan position radar: terrain contours under range rings, a sweep with a smooth fading trail, and tracked contacts that flare as it passes. The nearest contacts carry a leader and a code.',

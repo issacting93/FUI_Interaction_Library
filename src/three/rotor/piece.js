@@ -64,7 +64,7 @@ setValue(55);
 
 /* ---------- the memory gimbal, carried in front of the hub ---------- */
 const GZ = 1.75, GS = 1.85 * (EYE - GZ) / EYE / 3.5; let memName = '', headNo = 1;
-const gim = buildGimbal(renderer, scene, (n, i) => { memName = n; headNo = i; el.emit('fui-step', { index: i - 1, name: n }); });
+const gim = buildGimbal(renderer, scene, (n, i) => { memName = n; headNo = i; el.emit('fui-step', { index: i - 1, name: n }, !el.get('run')); });
 gim.holder.scale.setScalar(GS); gim.holder.position.z = GZ;
 const struts = (() => { const S = new Mesher(), k = (z) => (EYE - z) / EYE;
   for (let i = 0; i < 6; i++) { const t = (i + .5) / 6 * TAU, c = Math.cos(t), sn = Math.sin(t), p = (r, z) => [r * c, r * sn, z];
@@ -144,10 +144,10 @@ const ray = new THREE.Raycaster(), nd = new THREE.Vector2(); let turn = null;
 /** Where a pointer lands on the plane of the gimbal's indexing ring, in the gimbal's own units. */
 function onRing(e) { nd.set(e.x, e.y); ray.setFromCamera(nd, cam); const p = ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 0, 1), -gim.holder.position.z), new THREE.Vector3()); return p && { r: Math.hypot(p.x, p.y) / GS, a: Math.atan2(p.y, p.x) }; }
 const inRing = (h) => gim.holder.visible && h && h.r > 2.5 && h.r < 3.55;
-if (still) { gim.S.iris = 1; gim.S.mix = 1; } setValue(el.get('value')); size(); place();
+if (still) { gim.S.iris = 1; gim.S.mix = 1; } setValue(el.get('number')); size(); place();
 return {
   hz: 120, limits: { pit: [-1.3, 1.3], zoom: [.35, 1.8] }, step, draw, advance: (n) => gim.advance(n), press() { gim.advance(); }, sound: (on) => gim.sound(on),
-  set(name) { if (name === 'value') setValue(el.get('value')); if (name === 'view') idle = 0; },
+  set(name) { if (name === 'number') setValue(el.get('number')); if (name === 'view') idle = 0; },
   down(p) { const h = onRing(p); turn = Math.abs(Math.cos(now.yaw + V.yaw)) > .45 && view !== 'project' && inRing(h) ? h : null; return !!turn; },
   move(p, moved) { if (!turn || moved < 5) return; const h = onRing(p); if (!h) return; let d = h.a - turn.a; d -= TAU * Math.round(d / TAU); turn.a = h.a; const S = gim.S; S.drag = 1; if (S.lock < .1) { S.ring += d; S.rv = 0; const g = Math.round(S.ring / (TAU / 6)) * (TAU / 6); if (g !== S.goal) { S.goal = g; gim.label(); } } },
   up() { turn = null; gim.S.drag = null; },

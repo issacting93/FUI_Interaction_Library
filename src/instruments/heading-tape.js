@@ -5,6 +5,7 @@ import { watchVisible, wrap } from '../core/svg.js';
 
 const CSS = `fui-heading-tape{display:block;width:100%;height:var(--fui-tape-height,84px);touch-action:pan-y;cursor:ew-resize;outline:none}fui-heading-tape:focus-visible{outline:2px solid var(--fui-signal);outline-offset:2px}fui-heading-tape canvas{width:100%;height:100%;display:block}`;
 export class FuiHeadingTape extends FuiElement {
+  static drive = { prop: 'heading', from: 0, to: 359, snap: true };
   static meta = {
     tag: 'fui-heading-tape', category: 'instrument',
     summary: 'A horizontal heading tape: ticks and cardinal letters slide under a fixed signal mark, with a barcode band along the bottom. Drag or use the arrow keys. Fires fui-input.',
@@ -22,7 +23,7 @@ export class FuiHeadingTape extends FuiElement {
     this.addEventListener('pointermove', (e) => { if (this._x == null) return; this._set(this.get('heading') - (e.clientX - this._x) * .4); this._x = e.clientX; });
     this.addEventListener('pointerup', () => { this._x = null; });
     this.addEventListener('keydown', (e) => { const s = e.shiftKey ? 15 : 3; if (e.key === 'ArrowLeft') { e.preventDefault(); this._set(this.get('heading') - s); } if (e.key === 'ArrowRight') { e.preventDefault(); this._set(this.get('heading') + s); } });
-    this._off = frame(() => { if (this._vis.on && this.get('auto') && this._x == null) { this._h = (this._h ?? this.get('heading')) + .12; this._v.heading = wrap(this._h); this.invalidate(); } });
+    this._off = frame(() => { if (this._vis.on && this.get('auto') && this._x == null) { this._h = (this._h ?? this.get('heading')) + .12; this.put('heading', wrap(this._h)); } });
   }
   unmount() { this._off?.(); this._ro?.disconnect(); this._vis?.stop(); }
   _set(v) { this._h = undefined; this.heading = Math.round(wrap(v)); this.emit('fui-input', { heading: this.get('heading') }); }

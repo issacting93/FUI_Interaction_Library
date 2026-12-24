@@ -13,6 +13,7 @@ fui-compass text{fill:currentColor;font:500 14px var(--fui-font-display);letter-
 fui-compass .rd{font:400 11px var(--fui-font-mono);letter-spacing:.2em}
 `;
 export class FuiCompass extends FuiElement {
+  static drive = { prop: 'heading', from: 0, to: 359, snap: true };
   static meta = {
     tag: 'fui-compass', category: 'instrument',
     summary: 'A monochrome hardware compass with one signal-coloured needle. The card turns under a fixed lubber line. Drag to steer, or let it hunt on its own.',
@@ -28,7 +29,7 @@ export class FuiCompass extends FuiElement {
     this.addEventListener('pointermove', (e) => { if (this._p == null) return; const a = this._ang(e); let d = a - this._p; if (d > 180) d -= 360; if (d < -180) d += 360; this._p = a; this._set(this.get('heading') + d); });
     this.addEventListener('pointerup', () => { this._p = null; });
     this.addEventListener('keydown', (e) => { const s = e.shiftKey ? 15 : 3; if (e.key === 'ArrowLeft') { e.preventDefault(); this._set(this.get('heading') - s); } if (e.key === 'ArrowRight') { e.preventDefault(); this._set(this.get('heading') + s); } });
-    this._off = frame((t) => { if (this._vis.on && this.get('auto') && this._p == null) { this._v.heading = wrap(this.get('heading') + Math.sin(t * .0005) * .5 + .05); this.invalidate(); } });
+    this._off = frame((t) => { if (this._vis.on && this.get('auto') && this._p == null) { this.put('heading', wrap(this.get('heading') + Math.sin(t * .0005) * .5 + .05)); } });
   }
   unmount() { this._off?.(); this._vis?.stop(); }
   _ang(e) { const b = this.getBoundingClientRect(); return Math.atan2(e.clientX - b.left - b.width / 2, -(e.clientY - b.top - b.height / 2)) * 180 / Math.PI; }

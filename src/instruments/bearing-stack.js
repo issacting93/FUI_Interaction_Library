@@ -21,6 +21,7 @@ function geo(la1, lo1, la2, lo2) {
   return { brg: wrap(Math.atan2(y, x) * 180 / Math.PI), km: 12742 * Math.asin(Math.min(1, Math.sqrt(a))) };
 }
 export class FuiBearingStack extends FuiElement {
+  static drive = { prop: 'heading', from: 0, to: 359, snap: true };
   static meta = {
     tag: 'fui-bearing-stack', category: 'instrument',
     summary: 'A stack of light rings seen in perspective, with real navigation arithmetic: magnetic heading becomes true heading through the declination, and the great-circle bearing and distance to a waypoint sit on the top ring. Drag to turn.',
@@ -43,7 +44,7 @@ export class FuiBearingStack extends FuiElement {
     this.addEventListener('pointermove', (e) => { if (this._p == null) return; const a = ang(e); let d = a - this._p; if (d > 180) d -= 360; if (d < -180) d += 360; this._p = a; this._set(this.get('heading') + d); });
     this.addEventListener('pointerup', () => { this._p = null; });
     this.addEventListener('keydown', (e) => { const s = e.shiftKey ? 15 : 3; if (e.key === 'ArrowLeft') { e.preventDefault(); this._set(this.get('heading') - s); } if (e.key === 'ArrowRight') { e.preventDefault(); this._set(this.get('heading') + s); } });
-    this._off = frame(() => { if (this._vis.on && this.get('auto') && this._p == null) { this._v.heading = wrap(this.get('heading') + .15); this.invalidate(); } });
+    this._off = frame(() => { if (this._vis.on && this.get('auto') && this._p == null) { this.put('heading', wrap(this.get('heading') + .15)); } });
   }
   unmount() { this._off?.(); this._vis?.stop(); }
   _set(v) { this.heading = Math.round(wrap(v)); this.emit('fui-input', { heading: this.get('heading') }); }

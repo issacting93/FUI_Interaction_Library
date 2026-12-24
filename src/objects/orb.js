@@ -42,6 +42,7 @@ function emblem(w, img, c) {
 }
 
 export class FuiOrb extends FuiElement {
+  static drive = { prop: 'glass', from: 0, to: 2.5 };
   static meta = {
     tag: 'fui-orb', category: 'object',
     summary: 'A glass sphere with a surface texture: seeded contour rings with a record code, or an engraved emblem. Drag to roll.',

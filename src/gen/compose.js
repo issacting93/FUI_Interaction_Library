@@ -123,7 +123,7 @@ export const CONTEXTS = {
       const spd = Math.floor(120 + c.rnd() * 600), alt = Math.floor(800 + c.rnd() * 9000);
       return [
         comp('bar', 'chrome', 'chrome', 'bar', 0, `<fui-heading-tape heading="${Math.floor(c.rnd() * 360)}"></fui-heading-tape>`, { edge: 'top' }),
-        forgeSlot(c, 'aim', 'hero', 'hero', .36, { wrap: (h) => `<div class="fx-center">${h}<fui-pitch-scale reveal value="${(c.rnd() * 6).toFixed(1)}" of="8" left="PIT" right="ROL" style="--fui-pitch-width:46cqw"></fui-pitch-scale></div>` }),
+        forgeSlot(c, 'aim', 'hero', 'hero', .36, { wrap: (h) => `<div class="fx-center">${h}<fui-pitch-scale reveal step="${(c.rnd() * 6).toFixed(1)}" of="8" left="PIT" right="ROL" style="--fui-pitch-width:46cqw"></fui-pitch-scale></div>` }),
         forgeSlot(c, 'spd', 'secondary', 'l', .16, { density: .5, wrap: (h) => `<div class="fx-col">${c.detail > 1 ? `<div class="fx-split">${more(c, 'spd', (m) => tape(m, 'Kn', spd))}${h}</div>` : h}${readout('Speed', spd, 'kn')}${more(c, 'spd2', (m) => meters(m, [['Thrust L'], ['Thrust R'], ['Trim']]) + spark(m, 'Accel', 'g', { hi: 6 }))}</div>` }),
         forgeSlot(c, 'alt', 'secondary', 'r', .16, { density: .5, wrap: (h) => `<div class="fx-col">${c.detail > 1 ? `<div class="fx-split">${h}${more(c, 'alt', (m) => tape(m, 'Ft', alt, 100))}</div>` : h}${readout('Altitude', alt, 'ft')}${more(c, 'alt2', (m) => meters(m, [['Lift'], ['Drag'], ['Flap']]) + spark(m, 'Climb', 'fpm', { hi: 1800 }))}</div>` }),
         comp('foot', 'chrome', 'chrome', 'foot', 0, `<fui-chevrons count="5"></fui-chevrons>${bar(c, code(c, 'TET'), `Fuel ${Math.floor(40 + c.rnd() * 60)}%`)}<fui-chevrons count="5" dir="left"></fui-chevrons>`, { edge: 'bottom' }),

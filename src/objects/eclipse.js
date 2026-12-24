@@ -6,6 +6,7 @@ import { seed } from '../core/seed.js';
 
 const CSS = `fui-eclipse{display:block;position:relative;width:var(--fui-eclipse-size,min(80vw,420px));aspect-ratio:1}fui-eclipse canvas{position:absolute;inset:0;width:100%;height:100%}`;
 export class FuiEclipse extends FuiElement {
+  static drive = 'value';
   static meta = {
     tag: 'fui-eclipse', category: 'object',
     summary: 'A small moon held in two crescents of light, inside a corona of fine radial dashes. value is the phase: the crescents open and close as it moves.',

@@ -31,6 +31,9 @@ const CSS = `
 @media (prefers-reduced-motion:reduce){.fui-plot .sp{animation:none}}
 `;
 
+/** Let an element that is not a FuiPlot use the paint classes. */
+export function usePaint(el) { injectCSS('plot', CSS); el.classList.add('fui-plot'); }
+
 export class FuiPlot extends FuiElement {
   static square = false;
   /** Size when the page gives none. */

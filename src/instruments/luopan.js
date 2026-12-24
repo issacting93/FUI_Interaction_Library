@@ -19,6 +19,7 @@ fui-luopan .r{font:500 12px var(--fui-font-mono);letter-spacing:.14em}
 const TRI = [['坎', '010'], ['艮', '001'], ['震', '100'], ['巽', '110'], ['離', '101'], ['坤', '000'], ['兌', '011'], ['乾', '111']];
 const MTN = [...'子癸丑艮寅甲卯乙辰巽巳丙午丁未坤申庚酉辛戌乾亥壬'];
 export class FuiLuopan extends FuiElement {
+  static drive = { prop: 'facing', from: 0, to: 359, snap: true };
   static meta = {
     tag: 'fui-luopan', category: 'instrument',
     summary: 'A Chinese geomantic compass. The plate carries the eight trigrams and the 24 mountains and turns under a fixed hairline; the readout names the mountain you are facing and the one you sit on. Drag to turn it.',
@@ -35,7 +36,7 @@ export class FuiLuopan extends FuiElement {
     this.addEventListener('pointermove', (e) => { if (this._p == null) return; const a = ang(e); let d = a - this._p; if (d > 180) d -= 360; if (d < -180) d += 360; this._p = a; this._set(this.get('facing') - d); });
     this.addEventListener('pointerup', () => { this._p = null; });
     this.addEventListener('keydown', (e) => { const s = e.shiftKey ? 15 : 3; if (e.key === 'ArrowLeft') { e.preventDefault(); this._set(this.get('facing') - s); } if (e.key === 'ArrowRight') { e.preventDefault(); this._set(this.get('facing') + s); } });
-    this._off = frame((t) => { if (this._vis.on && this.get('auto') && this._p == null) { this._v.facing = wrap(this.get('facing') + .12); this.invalidate(); } });
+    this._off = frame((t) => { if (this._vis.on && this.get('auto') && this._p == null) { this.put('facing', wrap(this.get('facing') + .12)); } });
   }
   unmount() { this._off?.(); this._vis?.stop(); }
   _set(v) { this.facing = Math.round(wrap(v)); this.emit('fui-input', { facing: this.get('facing') }); }

@@ -4,6 +4,7 @@ import { Fui3D, VIEW, sized } from '../core/three-element.js';
 export class FuiMemoryRotor extends Fui3D {
   static label = 'A six-lens memory gimbal in front of a deep rotor of numeral rings. Press Enter for the next lens; drag or use the arrow keys to turn it.';
   static piece = () => import('../three/rotor/piece.js');
+  static drive = { prop: 'number', from: 0, to: 99, snap: true };
   static meta = {
     tag: 'fui-memory-rotor', category: 'machine',
     summary: 'The deep rotor in true 3D: numeral rings, etched leaves and wire hoops at their own depths, driven by a six-lens memory gimbal. Drag the lens ring and every ring turns with it; tap to advance. The project view throws the memory into the air as light. Set core to hub for the rotor alone.',
@@ -15,7 +16,7 @@ export class FuiMemoryRotor extends Fui3D {
       lens: { type: 'number', min: 0, max: 1, step: .01, default: .5, summary: 'Focus of the memory. The middle is sharp.' },
       spin: { type: 'number', min: 0, max: 5, step: .1, default: 1, summary: 'How fast the stages turn.' },
       run: { type: 'boolean', default: false, summary: 'Advance through the lenses without stopping.' },
-      value: { type: 'number', min: 0, max: 99, step: 1, default: 55, summary: 'The number on the hub.' },
+      number: { type: 'number', min: 0, max: 99, step: 1, default: 55, summary: 'The number on the hub.' },
       ...VIEW,
     },
   };

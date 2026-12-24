@@ -5,6 +5,7 @@ import { arc, pol } from '../core/svg.js';
 const P = (r, a) => pol(r, a).map(f).join(' ');
 export class FuiFan extends FuiPlot {
   static square = true;
+  static drive = 'value';
   static meta = {
     tag: 'fui-fan', category: 'instrument',
     summary: 'A sonar wedge: thick arcs stacked on one side of a target, with thin rings all the way round. value lights the arcs from the centre outward; turn aims it.',

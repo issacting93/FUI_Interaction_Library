@@ -4,6 +4,8 @@ import { Fui3D, VIEW, GROUND, sized } from '../core/three-element.js';
 export class FuiPlatedDisc extends Fui3D {
   static label = 'A geared reticle under bone plates. Press Enter to open or close it; drag or use the arrow keys to turn it.';
   static piece = () => import('../three/disc/piece.js');
+  static drive = { prop: 'progress', from: 0, to: 1 };
+  static modes = { locked: 'lock' };
   static meta = {
     tag: 'fui-plated-disc', category: 'machine',
     summary: 'The geared reticle as a real machine: a 72-tooth ring, four planets and a 44-tooth sun in true mesh, under bone plates that fold back as it unlocks. The sight leans toward the pointer. Tap to open or close it.',

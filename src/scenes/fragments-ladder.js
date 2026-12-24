@@ -134,7 +134,7 @@ export class FuiFragmentsLadder extends FuiElement {
   _progress(p) {
     this._rungs?.setAttribute('transform', `translate(0 ${-p * S})`);
     this._rungs?.querySelectorAll('g[data-i]').forEach((g) => { const d = Math.abs(+g.dataset.i - p); g.style.opacity = Math.max(.08, 1 - d * .28); g.querySelector('.hot').setAttribute('opacity', d < .5 ? 1 : 0); });
-    if (this._ps) this._ps.value = p;
+    if (this._ps) this._ps.step = p;
   }
   _step(i, force) {
     const r = this._list[i], changed = i !== this._cur; this._cur = i;

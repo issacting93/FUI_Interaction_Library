@@ -6,6 +6,7 @@ import { chatter } from '../gen/noise.js';
 
 export class FuiDataBlock extends FuiPlot {
   static box = 'width:min(100%,220px);height:90px';
+  static drive = { prop: 'lit', from: 0, to: 1 };
   static meta = {
     tag: 'fui-data-block', category: 'mark',
     summary: 'A block of very small instrument text with highlighted runs. Give it your own lines (put *stars* around a run to highlight it) or let the seed fill it. Drawn as strokes, so it stays crisp in a render.',

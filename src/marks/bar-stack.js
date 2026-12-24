@@ -4,21 +4,22 @@ import { seed } from '../core/seed.js';
 
 export class FuiBarStack extends FuiPlot {
   static box = 'width:min(100%,200px);height:110px';
+  static drive = { prop: 'row', from: 0, to: (el) => (el.get('values')?.length || el.get('rows')) - 1, snap: true };
   static meta = {
     tag: 'fui-bar-stack', category: 'mark',
     summary: 'A stack of finely ribbed bars, like a scanned barcode of levels. Values set each length; one row can be lit.',
-    example: '<fui-bar-stack rows="9" value="4" style="width:240px;height:150px"></fui-bar-stack>',
+    example: '<fui-bar-stack rows="9" row="4" style="width:240px;height:150px"></fui-bar-stack>',
     props: {
       seed: { type: 'string', default: 'B1', summary: 'Lengths, when no values are given.' },
       values: { type: 'json', default: [], summary: 'Lengths from 0 to 1, one per row.' },
       rows: { type: 'number', min: 2, max: 40, step: 1, default: 9, summary: 'How many rows, when no values are given.' },
       rib: { type: 'number', min: 2, max: 12, step: .5, default: 3, summary: 'Width of one rib and its gap, in pixels.' },
-      value: { type: 'number', min: -1, max: 39, step: 1, default: -1, summary: 'Which row is lit. -1 for none.' },
+      row: { type: 'number', min: -1, max: 39, step: 1, default: -1, summary: 'Which row is lit. -1 for none.' },
       flip: { type: 'boolean', default: false, summary: 'Grow from the right.' },
     },
   };
   plot(w, h) {
-    const r = seed(this.get('seed')), own = this.get('values'), base = .45 + r() * .3, V = own?.length ? own : Array.from({ length: this.get('rows') }, () => Math.min(1, Math.max(.12, base + (r() - .4) * .75))), p = h / V.length, t = Math.max(1, p * .72), rib = this.get('rib'), on = this.get('value'), fl = this.get('flip');
+    const r = seed(this.get('seed')), own = this.get('values'), base = .45 + r() * .3, V = own?.length ? own : Array.from({ length: this.get('rows') }, () => Math.min(1, Math.max(.12, base + (r() - .4) * .75))), p = h / V.length, t = Math.max(1, p * .72), rib = this.get('rib'), on = this.get('row'), fl = this.get('flip');
     return V.map((v, i) => {
       const n = Math.round(w * v / rib), y = f(i * p), hot = Math.round(n * (.25 + r() * .5)), part = (a, b, c, o) => { let d = ''; for (let k = a; k < b; k++) { const x = fl ? w - (k + 1) * rib : k * rib; d += `M${f(x)} ${y}h${f(rib * .68)}v${f(t)}h${f(-rib * .68)}Z`; } return `<path class="${c}" opacity="${o}" d="${d}"/>`; };
       return i === on ? part(0, n, 'af', 1) : part(0, hot, 'kf', .95) + part(hot, n, i % 4 === 2 ? 'bf' : 'kf', .62);

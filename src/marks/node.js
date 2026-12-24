@@ -6,6 +6,7 @@ import { seed } from '../core/seed.js';
 const P = (r, a) => pol(r, a).map(f).join(' ');
 export class FuiNode extends FuiPlot {
   static square = true;
+  static drive = 'value';
   static meta = {
     tag: 'fui-node', category: 'mark',
     summary: 'A small round marker with five characters: ring (a corner node), ripple (uneven rings), burst (a light with rays), cell (a target in a tabbed square) and slot (a framed corner dial). value lights it.',

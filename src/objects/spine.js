@@ -4,6 +4,7 @@ import { Fui3D, VIEW, GROUND, sized } from '../core/three-element.js';
 export class FuiSpine extends Fui3D {
   static label = 'A mechanical spine of seven segments. Press Enter to lock or unlock it; drag or use the arrow keys to turn it.';
   static piece = () => import('../three/spine/piece.js');
+  static drive = { prop: 'progress', from: 0, to: 1 };
   static meta = {
     tag: 'fui-spine', category: 'machine',
     summary: 'The spine unlock: seven flat brackets lock together, the drawing becomes a body with cord, muscle and shells, and the shells open from the middle out. Tap to play it either way, or drive progress yourself, for example from scroll.',

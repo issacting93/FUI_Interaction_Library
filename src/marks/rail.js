@@ -6,6 +6,7 @@ import { chatter } from '../gen/noise.js';
 
 export class FuiRail extends FuiPlot {
   static box = 'width:100%;height:44px';
+  static drive = 'value';
   static meta = {
     tag: 'fui-rail', category: 'mark',
     summary: 'A long instrument edge: a hairline with bright runs, hollow couplings, ticks and ring nodes at its ends. Use it to frame a panel or to divide two. Long side sets the direction.',

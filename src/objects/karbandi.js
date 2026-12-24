@@ -14,6 +14,7 @@ fui-karbandi text{fill:currentColor;font:400 9px var(--fui-font-mono);letter-spa
 `;
 const PRESETS = [8, 12, 16, 10, 14, 18, 9];
 export class FuiKarbandi extends FuiElement {
+  static drive = { prop: 'step', from: 1, to: 15, snap: true };
   static meta = {
     tag: 'fui-karbandi', category: 'object',
     summary: 'Karbandi geometry from Persian vaulting: n points on a circle, each joined to the one k steps along, leaving a medallion at the centre. Move across it to change k; it cycles through divisions on its own.',

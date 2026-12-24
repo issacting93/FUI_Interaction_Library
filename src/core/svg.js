@@ -18,7 +18,16 @@ export function arc(r, a0, a1) {
   const [x0, y0] = pol(r, a0), [x1, y1] = pol(r, a1);
   return `M${x0.toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`;
 }
-/** Tracks whether an element is on screen, so loops can idle. */
+/**
+ * Tracks whether a piece should be moving: `on` is true while it is on screen. A piece ranked quiet moves only for a moment
+ * after something about it changed, then rests.
+ */
 export function watchVisible(el) {
-  const s = { on: true }; const io = new IntersectionObserver((e) => { s.on = e[0].isIntersecting; }); io.observe(el); s.stop = () => io.disconnect(); return s;
+  let seen = true;
+  const io = new IntersectionObserver((e) => { seen = e[0].isIntersecting; });
+  io.observe(el);
+  return {
+    get on() { return seen && (el.getAttribute('rank') !== 'quiet' || performance.now() - (el._woke || 0) < 1500); },
+    stop: () => io.disconnect(),
+  };
 }

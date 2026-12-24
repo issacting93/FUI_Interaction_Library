@@ -8,6 +8,7 @@
   --fui-signal: var(--fui-frost-200);
   --fui-signal-2: var(--fui-fog-400);
   --fui-signal-3: var(--fui-frost-50);
+  --fui-alert: var(--fui-alarm-400);
   --fui-plate: .08;
   --fui-glass-edge: #000000;
   --fui-glass-shine: .9;

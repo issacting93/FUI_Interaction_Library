@@ -52,12 +52,13 @@ const DRAW = {
 };
 
 export class FuiRotor extends FuiElement {
+  static drive = { prop: 'number', from: 0, to: 99, snap: true };
   static meta = {
     tag: 'fui-rotor', category: 'object',
-    summary: 'A deep radial machine seen down its axis: leaf plates, hooked wires, rings of digits and bright couplings, sharp at the hub and out of focus toward the viewer. Moving the pointer shifts the layers; value is the number at the hub, and changing it kicks every ring round.',
-    example: '<fui-rotor value="55" spin></fui-rotor>',
+    summary: 'A deep radial machine seen down its axis: leaf plates, hooked wires, rings of digits and bright couplings, sharp at the hub and out of focus toward the viewer. Moving the pointer shifts the layers; number is the figure at the hub, and changing it kicks every ring round.',
+    example: '<fui-rotor number="55" spin></fui-rotor>',
     props: {
-      value: { type: 'number', min: 0, max: 99, step: 1, default: 55, summary: 'The number at the hub.' },
+      number: { type: 'number', min: 0, max: 99, step: 1, default: 55, summary: 'The number at the hub.' },
       seed: { type: 'string', default: 'R1', heavy: true, summary: 'Which plates are lit, and the digits.' },
       focus: { type: 'number', min: 0, max: 1, step: .01, default: 0, summary: 'Which depth is sharp, 0 the hub to 1 the nearest plates.' },
       blur: { type: 'number', min: 0, max: 2, step: .05, default: 1, summary: 'How soft the rest gets.' },
@@ -69,12 +70,12 @@ export class FuiRotor extends FuiElement {
     injectCSS('rotor', CSS); this.innerHTML = '<canvas aria-hidden="true"></canvas>'; this.tabIndex = 0; this.setAttribute('role', 'img'); this._ro = new ResizeObserver(() => this.invalidate()); this._ro.observe(this); this._see = watchVisible(this); this._p = [0, 0]; this._q = 0; this._to = [0, 0]; this._kick = 0; this._kv = 0; this._tm ||= 0;
     if (this._wired) return; this._wired = true;
     this.addEventListener('pointermove', (e) => { const b = this.getBoundingClientRect(); this._to = [(e.clientX - b.left) / b.width - .5, (e.clientY - b.top) / b.height - .5]; this.wake(); }); this.addEventListener('pointerleave', () => { this._to = [0, 0]; this.wake(); });
-    const step = (d) => { this.value = (this.get('value') + d + 100) % 100; this.emit('fui-input', { value: this.get('value') }); }; this.addEventListener('click', () => step(1)); this.addEventListener('keydown', (e) => { const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); step(d); } });
+    const step = (d) => { this.number = (this.get('number') + d + 100) % 100; this.emit('fui-input', { number: this.get('number') }); }; this.addEventListener('click', () => step(1)); this.addEventListener('keydown', (e) => { const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); step(d); } });
   }
   unmount() { this._ro.disconnect(); this._see.stop(); this._run?.(); this._run = null; this._tex = null; }
   themeChanged() { this._tex = null; }
-  propChanged(n) { if (['seed', 'blur', 'focus'].includes(n)) this._tex = null; if (n === 'value' && this._tex && !still()) { this._kv += .11; this.wake(); } }
-  update() { this.setAttribute('aria-label', `Rotor at ${this.get('value')}`); this.paint(); if (this.get('spin')) this.wake(); }
+  propChanged(n) { if (['seed', 'blur', 'focus'].includes(n)) this._tex = null; if (n === 'number' && this._tex && !still()) { this._kv += .11; this.wake(); } }
+  update() { this.setAttribute('aria-label', `Rotor at ${this.get('number')}`); this.paint(); if (this.get('spin')) this.wake(); }
   wake() { if (still()) return; let last = 0; this._run ||= frame((t) => { const dt = last ? Math.min(60, t - last) : 16; last = t; if (!this._see.on) return; const sp = this.get('spin'); if (sp) this._tm += dt / 1000; this._kick += this._kv; this._kv *= .88; for (const i of [0, 1]) this._p[i] += (this._to[i] - this._p[i]) * .08; this.paint(); if (!sp && this._kv < .0005 && Math.abs(this._to[0] - this._p[0]) + Math.abs(this._to[1] - this._p[1]) < .002) { this._run(); this._run = null; } }); }
   /** Each ring is painted once, at the resolution its blur allows, then only turned. */
   textures(S) {
@@ -93,7 +94,7 @@ export class FuiRotor extends FuiElement {
     this._tex.forEach((L, i) => { const a = (this._tm * L.turn + this._kick * (i % 2 ? 1 : -1) * (.12 + i * .03)) + i * .37, k = L.z * 90 * S; x.save(); x.translate(cx - px * k - px * 14 * S, cy - py * k - py * 14 * S); x.rotate(a); x.globalAlpha = i === 0 ? .7 : 1; x.drawImage(L.cv, -L.R * S, -L.R * S, L.R * 2 * S, L.R * 2 * S); x.restore(); });
     x.globalCompositeOperation = 'source-over'; x.save(); x.translate(cx - px * 10 * S, cy - py * 10 * S); x.scale(S, S);
     x.beginPath(); for (let i = 0; i < 6; i++) x.lineTo(27 * Math.cos(i * TAU / 6), 25 * Math.sin(i * TAU / 6)); x.closePath(); x.fillStyle = rgba(c.hot, .96); x.fill(); x.beginPath(); x.lineWidth = 2.6; x.strokeStyle = rgba(c.sf, 1);
-    const t = String(clamp(Math.round(this.get('value')), 0, 99)).padStart(2, '0'); [...t].forEach((ch, i) => { for (const p of glyphLines(ch)) p.forEach(([u, v], k) => { const q = [(i ? 3 : -14) + u * 2.75, (v - 3) * 2.9]; if (k) x.lineTo(...q); else x.moveTo(...q); }); }); x.stroke(); x.restore();
+    const t = String(clamp(Math.round(this.get('number')), 0, 99)).padStart(2, '0'); [...t].forEach((ch, i) => { for (const p of glyphLines(ch)) p.forEach(([u, v], k) => { const q = [(i ? 3 : -14) + u * 2.75, (v - 3) * 2.9]; if (k) x.lineTo(...q); else x.moveTo(...q); }); }); x.stroke(); x.restore();
     // shade: the far corners fall away
     const vg = x.createRadialGradient(cx, cy, H * .3, cx, cy, W * .62); vg.addColorStop(0, rgba(c.sf, 0)); vg.addColorStop(1, rgba(c.sf, .86)); x.fillStyle = vg; x.fillRect(0, 0, W, H);
   }

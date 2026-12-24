@@ -14,6 +14,7 @@ fui-emblem[engaged]:not([engaged=false]):not([spin=false]) .spin-cw{animation:fu
 @media (prefers-reduced-motion:reduce){fui-emblem .l-arm,fui-emblem .l-brackets,fui-emblem .l-ring{transition:none}fui-emblem .spin-cw{animation:none!important}}
 `;
 export class FuiEmblem extends FuiElement {
+  static drive = { prop: 'step', from: 0, to: 5, snap: true };
   static meta = { drawn: 'imported',
     tag: 'fui-emblem', category: 'object',
     summary: 'The mech crest at full detail, from its source paths rather than a redraw: mirrored antenna arms, angular wing brackets, a ticked ring, an accent collar and a core. Engaged, the arms fold down, the brackets fade, the collar turns and the ring steps 60° per record.',

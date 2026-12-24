@@ -5,6 +5,8 @@ export class FuiEye extends Fui3D {
   static label = 'A biomechanical eye in a gimbal of vertebrae. Drag or use the arrow keys to turn it; press Enter to lock its gaze.';
   static piece = () => import('../three/eye/piece.js');
   static poster = (el) => (el.get('view') === 'whole' ? 'eye' : 'eye-' + el.get('view'));
+  static drive = { prop: 'pupil', from: 0.05, to: 0.85 };
+  static modes = { locked: 'lock', idle: 'asleep' };
   static meta = {
     tag: 'fui-eye', category: 'machine',
     summary: 'A living mechanical eye: a globe in a bone socket, eight muscles, rib lids and a ring of 24 vertebrae that reads as a light meter. It wanders, blinks and follows the pointer. Tap to blink, hold to lock on, tap a muscle to pull it, drag round the ring to set the light.',

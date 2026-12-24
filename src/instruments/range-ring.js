@@ -15,6 +15,7 @@ fui-range-ring .v{font:900 54px var(--fui-font-numeral);letter-spacing:0}
 fui-range-ring .rg{fill:var(--fui-signal);font-weight:500}
 `;
 export class FuiRangeRing extends FuiElement {
+  static drive = 'value';
   static meta = {
     tag: 'fui-range-ring', category: 'instrument',
     summary: 'A loading ring of 72 short strokes with a region readout in the middle. The value fills the ring clockwise; the readout names which third you are in. Drag across it or use the arrow keys.',
@@ -32,7 +33,7 @@ export class FuiRangeRing extends FuiElement {
     this.addEventListener('pointermove', (e) => { if (this._d) this._set(at(e)); });
     this.addEventListener('pointerup', () => { this._d = false; });
     this.addEventListener('keydown', (e) => { const s = e.shiftKey ? .1 : .02; if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); this._set(this.get('value') - s); } if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); this._set(this.get('value') + s); } });
-    this._off = frame((t) => { if (this._vis.on && this.get('auto') && !this._d) { this._v.value = .5 + .5 * Math.sin(t * .0006); this.invalidate(); } });
+    this._off = frame((t) => { if (this._vis.on && this.get('auto') && !this._d) { this.put('value', .5 + .5 * Math.sin(t * .0006)); } });
   }
   unmount() { this._off?.(); this._vis?.stop(); }
   _set(v) { this.value = +clamp(v).toFixed(3); this.emit('fui-input', { value: this.get('value') }); }

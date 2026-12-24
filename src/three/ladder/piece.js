@@ -13,7 +13,7 @@ export function live(m, V, el) {
   const { cl, orbit, filmOf } = el._kit, { THREE, scene, set, cam, lad } = m, L = levels(el), AT = lad.at, last = L.length - 1, v = new THREE.Vector3(), at = new THREE.Vector3(0, .02, 0), ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), nd = new THREE.Vector2();
   /** Level 1, 2, 2.5 ... as a place on the log scale. */
   const place = (n) => { const q = cl(n - 1, 0, last), i = Math.min(last - 1, Math.floor(q)); return AT[i] + (AT[i + 1] - AT[i]) * (q - i); };
-  let p = place(el.get('level')), to = p, sp = 0, wait = .8, was = -1, hot = -1, seen = [0, 0, 0];
+  let p = place(el.get('level')), to = p, sp = 0, wait = .8, was = -1, asked = false, hot = -1, seen = [0, 0, 0];
   /** Find the mark under the pointer from the way the marks are laid out, not by testing all hundred thousand. */
   function hit() {
     const i = lad.nearest(p); let k = -1; if (V.ptr && V.over && !V.drag && !V.still && Math.abs(AT[i] - p) < .012) {
@@ -24,12 +24,12 @@ export function live(m, V, el) {
   const go = (n) => { el.level = cl(n, 1, last + 1); };
   return {
     limits: { pit: [-.45, .89], zoom: [.2, 1.5] },
-    press() { const n = Math.round(el.get('level')); go(n > last ? 1 : n + 1); }, tap() { this.press(); }, count: () => lad.count(p),
+    press() { asked = true; const n = Math.round(el.get('level')); go(n > last ? 1 : n + 1); }, tap() { this.press(); }, count: () => lad.count(p),
     set(name) { if (name === 'level') to = place(el.get('level')); },
     step(dt) {
       if (el.get('tour') && !V.still && p === to && (wait -= dt) <= 0) { wait = 1.5; const n = Math.round(el.get('level')); go(n > last ? 1 : n + 1); }
       if (V.still) p = to; else { const gap = to - p, w = cl(Math.abs(gap) * 3.2, .012, .3) * Math.sign(gap); sp += (w - sp) * (1 - Math.exp(-dt * 7)); const s = sp * dt; if (Math.abs(gap) <= Math.abs(s) + .0006) { p = to; sp = 0; } else p = cl(p + s); }
-      const i = lad.nearest(p), on = Math.abs(AT[i] - p) < .004 ? i : -1; if (on !== was) { was = on; if (on >= 0) el.emit('fui-step', { index: on, record: L[on] }); }
+      const i = lad.nearest(p), on = Math.abs(AT[i] - p) < .004 ? i : -1; if (on !== was) { was = on; if (on >= 0) el.emit('fui-step', { index: on, record: L[on] }, asked); asked = false; }
     },
     draw() {
       const i = lad.nearest(p), on = Math.abs(AT[i] - p) < .004, asp = V.W / V.H; lad.set({ progress: p, state: on ? 'locked' : p === to ? 'standby' : 'reading', intensity: on ? .55 : 1 }); lad.tick(V.time, V.still);

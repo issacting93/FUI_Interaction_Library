@@ -4,6 +4,7 @@ import { Fui3D, VIEW, GROUND, sized } from '../core/three-element.js';
 export class FuiWingedRelic extends Fui3D {
   static label = 'A winged, clawed relic in copper, bone and jade. Press Enter to change its finish; drag or use the arrow keys to turn it.';
   static piece = () => import('../three/winged/piece.js');
+  static drive = { prop: 'fold', from: 0, to: 1 };
   static meta = {
     tag: 'fui-winged-relic', category: 'machine',
     summary: 'A sculpture grown from a flat drawing: seen from the front it is the drawing exactly, and everything behind it is relief, ribs and a lit core. Four finishes, wings that fold, and a relief you can press flat. Tap for the next finish.',
