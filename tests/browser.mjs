@@ -37,9 +37,13 @@ const TYPES = {
   '.webp': 'image/webp',
   '.jpg': 'image/jpeg',
   '.png': 'image/png',
+  '.woff2': 'font/woff2',
 };
+/** One font for every role, so that a picture does not depend on the fonts of the computer. */
 const STAGE = `<!doctype html><html lang="en"><link rel="stylesheet" href="/src/tokens/themes/all.css">
-<style>body{margin:0;background:var(--fui-surface);color:var(--fui-ink)}#box{width:320px;height:320px;overflow:hidden;display:grid;place-items:center;position:relative}#box>*{max-width:100%}#box>div{width:100%}.under{position:relative;aspect-ratio:16/10}.under img{width:100%;height:100%;object-fit:cover}</style>
+<style>@font-face{font-family:Test;src:url(/tests/font/ibm-plex-mono-latin-500-normal.woff2)}
+*{--fui-font-display:Test!important;--fui-font-numeral:Test!important;--fui-font-mono:Test!important;--fui-font-aside:Test!important}
+body{margin:0;font-family:Test;background:var(--fui-surface);color:var(--fui-ink)}#box{width:320px;height:320px;overflow:hidden;display:grid;place-items:center;position:relative}#box>*{max-width:100%}#box>div{width:100%}.under{position:relative;aspect-ratio:16/10}.under img{width:100%;height:100%;object-fit:cover}</style>
 <script type="application/json" id="projects">${readFileSync(join(root, 'records/projects.json'), 'utf8')}</script><div id="box"></div></html>`;
 const server = createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
@@ -100,7 +104,7 @@ async function stage() {
       if (el.localName === 'fui-adjust-panel') el.target = document.createElement('fui-tag');
       return el;
     };
-    await document.fonts.ready;
+    await document.fonts.load('16px Test');
   });
   return page;
 }
