@@ -22,7 +22,8 @@ const j = await (await fetch('../records/projects.json')).json(); rec.textConten
 let h = `<div class="row hd"><b></b>${THEMES.map((t) => `<b>${t}</b>`).join('')}</div>`;
 for (const C of registry) {
   const m = C.meta; if (m.category === 'scene' || m.tag === 'fui-adjust-panel') continue;
-  h += `<div class="row"><b>${m.tag.replace('fui-', '')}</b>${THEMES.map((t) => `<div class="cell" data-fui-theme="${t}">${m.example}</div>`).join('')}</div>`;
+  const ex = m.category === 'machine' ? m.example.replace('<' + m.tag, `<${m.tag} detail="poster"`) : m.example; // stills: seven live 3D views a row is too many
+  h += `<div class="row"><b>${m.tag.replace('fui-', '')}</b>${THEMES.map((t) => `<div class="cell" data-fui-theme="${t}">${ex}</div>`).join('')}</div>`;
 }
 document.getElementById('m').innerHTML = h;
 </script>

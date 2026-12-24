@@ -12,8 +12,8 @@ const rec = document.createElement('script'); rec.type = 'application/json'; rec
 fetch(new URL('../records/projects.json', import.meta.url)).then((r) => r.json()).then((j) => { rec.textContent = JSON.stringify(j); show(current, true); });
 
 const byTag = Object.fromEntries(registry.map((c) => [c.meta.tag, c]));
-let current = new URLSearchParams(location.search).get('c') || 'fui-iris';
-if (!byTag[current]) current = 'fui-iris';
+let current = new URLSearchParams(location.search).get('c') || 'fui-eye';
+if (!byTag[current]) current = 'fui-eye';
 
 $('rail').innerHTML = categories.map((cat) => `<h2>${cat}s</h2>` + registry.filter((c) => c.meta.category === cat).map((c) => `<a href="?c=${c.meta.tag}" data-tag="${c.meta.tag}">${c.meta.tag.replace('fui-', '')}</a>`).join('')).join('');
 $('rail').addEventListener('click', (e) => { const a = e.target.closest('a[data-tag]'); if (!a) return; e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); show(a.dataset.tag); });
@@ -38,7 +38,7 @@ function show(tag, keep) {
     const snip = () => { const c = el.cloneNode(false); for (const n of c.getAttributeNames()) if (!m.props[n] && n !== 'style') c.removeAttribute(n); $('snippet').textContent = c.outerHTML.replace(/=""/g, ''); };
     snip(); ap.addEventListener('fui-adjust', snip);
   }
-  const file = { mark: 'marks', instrument: 'instruments', object: 'objects', block: 'blocks', scene: 'scenes', atmosphere: 'atmospheres' }[m.category];
+  const file = { mark: 'marks', instrument: 'instruments', object: 'objects', machine: 'objects', block: 'blocks', scene: 'scenes', atmosphere: 'atmospheres' }[m.category];
   $('imports').textContent = `<link rel="stylesheet" href="fui/tokens/themes/all.css">\n<script type="module" src="fui/${file}/${tag.replace('fui-', '')}.js"></script>`.replace('/atmosphere.js', '/atmosphere.js');
 }
 ['theme', 'atmos', 'preset'].forEach((id) => $(id).addEventListener('change', () => { if (id === 'theme') { $('preset').value = ''; setTheme($('theme').value); } show(current); }));

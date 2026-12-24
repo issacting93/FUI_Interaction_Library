@@ -61,9 +61,10 @@ for (const C of registry) {
     if (p.type === 'number' && !(p.min < p.max && p.step > 0)) fail(`${where}.${k}: number needs min < max and step`);
     if (p.type === 'number' && (p.default < p.min || p.default > p.max)) fail(`${where}.${k}: default outside min..max`);
     if (p.type === 'enum' && !p.options?.includes(p.default)) fail(`${where}.${k}: default not in options`);
-    if (['title', 'class', 'style', 'id', 'hidden'].includes(k)) fail(`${where}.${k}: clashes with a native attribute`);
+    if (['title', 'class', 'style', 'id', 'hidden', ...(m.category === 'machine' ? ['focus', 'blur', 'click', 'remove'] : [])].includes(k)) fail(`${where}.${k}: clashes with a native attribute`);
   }
 }
+for (const { meta: m } of registry.filter((C) => C.meta.category === 'machine')) if (!existsSync(join(root, `assets/posters/${m.tag.slice(4)}.webp`))) fail(`${m.tag}: 3D pieces need a poster in assets/posters/ for pages without WebGL`);
 ok(`${registry.length} components, ${tags.size} unique tags, meta well formed`);
 
 // 4. records

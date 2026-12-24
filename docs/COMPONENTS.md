@@ -567,32 +567,250 @@ Import: `src/instruments/waveform.js`
 | `phase` | number 0 to 10 | 0 | Where it is in time. |
 | `live` | boolean | false | Let it run. |
 
-## Objects
+## Machines
 
-### `<fui-iris>`
+### `<fui-eye>`
 
-A procedural iris on a rolling glass sphere. Every seed draws its own iris; four patterns; drag, cursor and scroll roll it.
+A living mechanical eye: a globe in a bone socket, eight muscles, rib lids and a ring of 24 vertebrae that reads as a light meter. It wanders, blinks and follows the pointer. Tap to blink, hold to lock on, tap a muscle to pull it, drag round the ring to set the light.
 
-Import: `src/objects/iris.js`
+Import: `src/objects/eye.js`
 
 ```html
-<fui-iris seed="ECO" pattern="fibre"></fui-iris>
+<fui-eye></fui-eye>
 ```
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `seed` * | string | "FUI" | Any string. The same seed always draws the same iris. |
-| `pattern` * | fibre / wisp / burst / stroma | "fibre" | Texture family. |
-| `density` * | number 0.3 to 2 | 1 | How many strands. |
-| `length` * | number 0.4 to 1.8 | 1 | How far strands reach. |
-| `wave` * | number 0 to 2.5 | 1 | How much strands wander. |
-| `pupil` | number 0.1 to 0.85 | 0.3 | Pupil size as a fraction of the iris. |
-| `contrast` | number 0.6 to 2.2 | 1.18 | Image contrast. |
-| `glass` | number 0 to 2.5 | 1 | Refraction strength of the glass. |
-| `spin` | number 0 to 8 | 1 | Slow rotation speed. |
-| `follow` | number 0 to 2 | 1 | How strongly the eye follows the cursor and scroll. 0 turns it off. |
+| `view` | whole / head / core | "whole" | Whole shows the stand; head is the ring and the eye; core is the eye and its socket alone, for the middle of a reticle. |
+| `seed` | string | "FUI" | Changes the weave and tint of the iris. The default is the original. |
+| `pupil` | number 0 to 0.85 | 0 | Pupil size. 0 lets the light decide. |
+| `light` | number 1 to 24 | 8 | Light level, lit round the ring. More light closes the pupil. |
+| `follow` | number 0 to 2 | 1 | How strongly the eye follows the pointer. 0 turns it off. |
+| `lock` | boolean | false | Hold the gaze where it is and open the ring. |
+| `asleep` | boolean | false | Close the lids. |
+| `apart` | number 0 to 1 | 0 | Pull the parts apart. |
+| `ground` | none / studio | "none" | None lets the page show through; studio adds the lit backdrop it was designed on. |
+| `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
+| `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
+| `zoom` | number 0.6 to 3 | 1 | Size in its box. |
+| `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
 
 \* Redraws the texture, so the adjust panel applies it when you release the slider.
+
+### `<fui-spine>`
+
+The spine unlock: seven flat brackets lock together, the drawing becomes a body with cord, muscle and shells, and the shells open from the middle out. Tap to play it either way, or drive progress yourself, for example from scroll.
+
+Import: `src/objects/spine.js`
+
+```html
+<fui-spine></fui-spine>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `progress` | number 0 to 1 | 1 | 0 is the flat drawing, about .45 is the body coming in, 1 is fully open. |
+| `play` | boolean | false | Run from the drawing to open when it first appears. |
+| `closeup` | number 0 to 7 | 0 | Move in on one segment, C1 to C7. 0 shows them all. |
+| `ground` | none / studio | "none" | None lets the page show through; studio adds the lit backdrop it was designed on. |
+| `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
+| `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
+| `zoom` | number 0.6 to 3 | 1 | Size in its box. |
+| `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
+
+\* Redraws the texture, so the adjust panel applies it when you release the slider.
+
+### `<fui-plated-disc>`
+
+The geared reticle as a real machine: a 72-tooth ring, four planets and a 44-tooth sun in true mesh, under bone plates that fold back as it unlocks. The sight leans toward the pointer. Tap to open or close it.
+
+Import: `src/objects/plated-disc.js`
+
+```html
+<fui-plated-disc></fui-plated-disc>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `progress` | number 0 to 1 | 1 | 0 is locked and closed, 1 is open and running. |
+| `play` | boolean | false | Unlock when it first appears. |
+| `speed` | number 0 to 4 | 1 | How fast the gears run. |
+| `lock` | boolean | false | Drop the four pawls. The rim first runs on to the next gap. |
+| `closeup` | none / ring / planet / sun / sight / pawl | "none" | Move in on one part. |
+| `ground` | none / studio | "none" | None lets the page show through; studio adds the lit backdrop it was designed on. |
+| `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
+| `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
+| `zoom` | number 0.6 to 3 | 1 | Size in its box. |
+| `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
+
+\* Redraws the texture, so the adjust panel applies it when you release the slider.
+
+### `<fui-data-ladder>`
+
+A log scale you can see: two to six counts, each a layer of a cone where one mark is one thing, from eight up to a hundred thousand. Tap for the next level; point at a mark and it lifts. Emits fui-step when it lands on a level and fui-point for the mark under the pointer.
+
+Import: `src/objects/data-ladder.js`
+
+```html
+<fui-data-ladder level="3"></fui-data-ladder>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `levels` | json | [] | Counts from 2 to 100,000, as numbers or as { n, name }. The default is the AROMA study. |
+| `level` | number 1 to 6 | 3 | Where it stands. 2.5 is halfway between the second and third. |
+| `tour` | boolean | false | Move through the levels by itself. |
+| `ground` | none / studio | "none" | None lets the page show through; studio adds the lit backdrop it was designed on. |
+| `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
+| `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
+| `zoom` | number 0.6 to 3 | 1 | Size in its box. |
+| `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
+
+\* Redraws the texture, so the adjust panel applies it when you release the slider.
+
+### `<fui-reliquary>`
+
+The Seraph reliquary: a casket of six wings closed by seven seals, inside two wheels of eyes that watch the pointer. Tap to break the next seal; the seventh opens it and lets the light out. Rest on an eye and it holds your gaze.
+
+Import: `src/objects/reliquary.js`
+
+```html
+<fui-reliquary seals="6"></fui-reliquary>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `seals` | number 0 to 7 | 0 | How many seals are broken. Each of the first six opens a wing; the seventh opens the casket. |
+| `ground` | none / studio | "none" | None lets the page show through; studio adds the lit backdrop it was designed on. |
+| `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
+| `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
+| `zoom` | number 0.6 to 3 | 1 | Size in its box. |
+| `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
+
+\* Redraws the texture, so the adjust panel applies it when you release the slider.
+
+### `<fui-winged-relic>`
+
+A sculpture grown from a flat drawing: seen from the front it is the drawing exactly, and everything behind it is relief, ribs and a lit core. Four finishes, wings that fold, and a relief you can press flat. Tap for the next finish.
+
+Import: `src/objects/winged-relic.js`
+
+```html
+<fui-winged-relic></fui-winged-relic>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `finish` | blend / bone / armour / jade | "blend" | Blend mixes all three materials. |
+| `fold` | number 0 to 1 | 0 | Fold the wings back. |
+| `relief` | number 0 to 1 | 1 | Depth. 0 presses it back into the flat drawing. |
+| `sway` | number 0 to 1 | 0.5 | How far it turns by itself. |
+| `ground` | none / studio | "none" | None lets the page show through; studio adds the lit backdrop it was designed on. |
+| `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
+| `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
+| `zoom` | number 0.6 to 3 | 1 | Size in its box. |
+| `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
+
+\* Redraws the texture, so the adjust panel applies it when you release the slider.
+
+### `<fui-living-relic>`
+
+The winged relic as a moving machine: about 690 hinged plates over beams, pistons and muscle, with a beating heart and eyes that follow the pointer. Plates lift under your hand; tap and it flinches. It rests, rouses and opens its chest.
+
+Import: `src/objects/living-relic.js`
+
+```html
+<fui-living-relic></fui-living-relic>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `mood` | auto / rest / rouse / open | "auto" | Auto moves through the three. Open shows the heart. |
+| `skin` | armour / clay / relic | "armour" | What the plates are made of. |
+| `curl` | number 0 to 1 | 0 | Curl the wings in. |
+| `sway` | number 0 to 1 | 0.5 | How far it turns by itself. |
+| `ground` | none / studio | "none" | None lets the page show through; studio adds the lit backdrop it was designed on. |
+| `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
+| `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
+| `zoom` | number 0.6 to 3 | 1 | Size in its box. |
+| `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
+
+\* Redraws the texture, so the adjust panel applies it when you release the slider.
+
+### `<fui-aquarium>`
+
+A cybernetic longfin koi swimming in a glass vessel with a holographic shoal. A scan plane divides it: flesh and armour on one side, projected light on the other. Tap the glass and it turns, comes to you and rears up. It keeps its own dark room.
+
+Import: `src/objects/aquarium.js`
+
+```html
+<fui-aquarium></fui-aquarium>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `flesh` | number 0 to 1 | 0.62 | How much of it is flesh. 0 is all projection, 1 is fully grown. |
+| `open` | boolean | false | Lift the armour to show the spine. |
+| `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
+| `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
+| `zoom` | number 0.6 to 3 | 1 | Size in its box. |
+| `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
+
+\* Redraws the texture, so the adjust panel applies it when you release the slider.
+
+### `<fui-memory-rotor>`
+
+The deep rotor in true 3D: numeral rings, etched leaves and wire hoops at their own depths, driven by a six-lens memory gimbal. Drag the lens ring and every ring turns with it; tap to advance. The project view throws the memory into the air as light. Set core to hub for the rotor alone.
+
+Import: `src/objects/memory-rotor.js`
+
+```html
+<fui-memory-rotor></fui-memory-rotor>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `view` | front / angle / side / gimbal / project | "front" | Where the camera stands. |
+| `core` | memory / hub | "memory" | The memory gimbal, or the plain counting hub. |
+| `spread` | number 0 to 1 | 0 | Pull the stages apart along the axis. |
+| `lens` | number 0 to 1 | 0.5 | Focus of the memory. The middle is sharp. |
+| `spin` | number 0 to 5 | 1 | How fast the stages turn. |
+| `run` | boolean | false | Advance through the lenses without stopping. |
+| `value` | number 0 to 99 | 55 | The number on the hub. |
+| `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
+| `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
+| `zoom` | number 0.6 to 3 | 1 | Size in its box. |
+| `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
+
+\* Redraws the texture, so the adjust panel applies it when you release the slider.
+
+### `<fui-forge-gimbal>`
+
+A mechanical iris built from two Forge dials: eight pistons push rockers, the rockers turn a cam ring, and its slots swing twelve shutter blades. Tap and it closes, indexes the ring and opens on the next of six library pieces. Two finishes, and it comes apart.
+
+Import: `src/objects/forge-gimbal.js`
+
+```html
+<fui-forge-gimbal></fui-forge-gimbal>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `iris` | number 0 to 1 | 0.74 | How far the shutter is open. |
+| `show` | number 1 to 6 | 1 | What is behind it: eye, radar, eclipse, signal wheel, heading or constellation. |
+| `finish` | machine / relic | "machine" | Machine is lit metal; relic is drawn in coral line with teal where it is live. |
+| `tilt` | number 0 to 1 | 0.35 | How far the gimbal swings. |
+| `unlatch` | number 0 to 1 | 0 | Slide the armour corners out. |
+| `explode` | number 0 to 1 | 0 | Pull the drive train apart along the axis. |
+| `run` | boolean | false | Keep advancing. |
+| `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
+| `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
+| `zoom` | number 0.6 to 3 | 1 | Size in its box. |
+| `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
+
+\* Redraws the texture, so the adjust panel applies it when you release the slider.
+
+## Objects
 
 ### `<fui-orb>`
 
@@ -912,8 +1130,7 @@ Import: `src/scenes/fragments-ladder.js`
 | `records` | json | [] | A JSON array, or a #selector of a JSON script. |
 | `src` | string | "" | URL of a records JSON file. |
 | `filter` | string | "" | key:value, for example tier:secondary. |
-| `object` | orb / iris | "orb" | The object in the middle. |
-| `pattern` | fibre / wisp / burst / stroma | "fibre" | Iris pattern (object="iris"). |
+| `object` | orb / eye | "orb" | The object in the middle. |
 | `reticle` | boolean | false | Frame the object with the reticle. |
 | `scale` | boolean | false | Add the SYS | TRG pitch scale. |
 | `adjust` | boolean | false | Show the adjust panel for the object. |
@@ -923,7 +1140,7 @@ Import: `src/scenes/fragments-ladder.js`
 
 ### `<fui-iris-read>`
 
-The Iris read scene: scroll through records while an iris on a glass sphere turns to each one. Quiet at rest; reticle and scale appear on scroll or hover.
+The Iris read scene: scroll through records while the mechanical eye blinks and takes in each one. Quiet at rest; reticle and scale appear on scroll or hover.
 
 Import: `src/scenes/iris-read.js`
 
@@ -936,8 +1153,7 @@ Import: `src/scenes/iris-read.js`
 | `records` | json | [] | A JSON array, or a #selector of a JSON script. |
 | `src` | string | "" | URL of a records JSON file. |
 | `filter` | string | "" | key:value, for example tier:secondary. |
-| `object` | orb / iris | "iris" | The object in the middle. |
-| `pattern` | fibre / wisp / burst / stroma | "fibre" | Iris pattern (object="iris"). |
+| `object` | orb / eye | "eye" | The object in the middle. |
 | `reticle` | boolean | true | Frame the object with the reticle. |
 | `scale` | boolean | true | Add the SYS | TRG pitch scale. |
 | `adjust` | boolean | false | Show the adjust panel for the object. |
@@ -980,7 +1196,7 @@ Import: `src/scenes/hybrid.js`
 | --- | --- | --- | --- |
 | `records` | json | [] | A JSON array, or a #selector of a JSON script, holding both tiers. |
 | `src` | string | "" | URL of a records JSON file with tier hero and secondary. |
-| `object` | orb / iris | "orb" | The object in the ladder. |
+| `object` | orb / eye | "orb" | The object in the ladder. |
 | `frame` | dial / reticle | "reticle" | Instrument round the hero orb. |
 | `texture` | glyph / emblem | "glyph" | Hero orb surface. |
 | `emblem` | string | "" | Emblem URL for texture="emblem". |

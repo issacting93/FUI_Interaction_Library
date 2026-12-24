@@ -15,7 +15,7 @@ export class FuiHybrid extends FuiElement {
     props: {
       records: { type: 'json', default: [], summary: 'A JSON array, or a #selector of a JSON script, holding both tiers.' },
       src: { type: 'string', default: '', summary: 'URL of a records JSON file with tier hero and secondary.' },
-      object: { type: 'enum', options: ['orb', 'iris'], default: 'orb', summary: 'The object in the ladder.' },
+      object: { type: 'enum', options: ['orb', 'eye'], default: 'orb', summary: 'The object in the ladder.' },
       frame: { type: 'enum', options: ['dial', 'reticle'], default: 'reticle', summary: 'Instrument round the hero orb.' },
       texture: { type: 'enum', options: ['glyph', 'emblem'], default: 'glyph', summary: 'Hero orb surface.' },
       emblem: { type: 'string', default: '', summary: 'Emblem URL for texture="emblem".' },

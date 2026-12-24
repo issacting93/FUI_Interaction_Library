@@ -14,10 +14,10 @@ Vendor the folder (copy `src/`, `records/`, `assets/`) or add it as a git depend
 If the site is React, wrap a component in a thin typed shim and keep the logic here:
 
 ```tsx
-export const Iris = (p: { seed: string; pattern?: string }) => <fui-iris {...p} />;
+export const Eye = (p: { seed?: string; view?: 'whole' | 'head' | 'core' }) => <fui-eye {...p} />;
 ```
 
-(Add `declare namespace JSX { interface IntrinsicElements { 'fui-iris': any } }` once.)
+(Add `declare namespace JSX { interface IntrinsicElements { 'fui-eye': any } }` once.)
 
 ## Records
 
@@ -29,6 +29,7 @@ A library-built artifact is one HTML file that inlines the modules it uses:
 
 1. Choose the scene and preset (for example `fui-iris-read` with `sodium-rain`).
 2. Bundle `src/` into one file (any bundler, or concatenate the module graph).
+   The 3D machines load their models with `import()` and read `assets/` by relative path, so publish them as files beside the page instead of inlining them.
 3. Inline `tokens.css`, the chosen theme, and the records JSON.
 4. Publish the single `index.html`.
 
@@ -44,7 +45,16 @@ The 20 Blade Runner pages become the `presets` list instead of 20 files.
 | Fragments ladder | `fui-fragments-ladder` |
 | Blade Runner variants | `fui-atmosphere` and `presets` |
 | Emblem wrap, emblem orb | `fui-orb texture="emblem"` |
-| Fragments ladder: Iris | `fui-iris`, `fui-iris-read` |
+| Fragments ladder: Iris | `fui-iris-read`; its flat iris was replaced by `fui-eye` |
+| Bone gimbal eye | `fui-eye` |
+| Spine unlock | `fui-spine` |
+| Plated disc | `fui-plated-disc` |
+| Data ladder | `fui-data-ladder` |
+| Seraph reliquary | `fui-reliquary` |
+| Memory rotor, Deep rotor | `fui-memory-rotor` (`core="hub"` for the rotor alone) |
+| Forge gimbal | `fui-forge-gimbal` |
+| Winged relic, Living relic | `fui-winged-relic`, `fui-living-relic` |
+| Koi aquarium | `fui-aquarium` |
 
 ## Ported from the artifacts
 

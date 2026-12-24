@@ -1,11 +1,37 @@
 # FUI Interaction Library
 
-Framework-free web components for futuristic UI: marks, instruments, objects, blocks, scenes and atmospheres, themed with CSS variables. Built from the portfolio artifacts (HUD Forge kit, Memory orb, Memory Archive, Fragments ladder, Iris), so every piece here has been used in a real page.
+Framework-free web components for futuristic UI: marks, instruments, objects, blocks, scenes and atmospheres, themed with CSS variables. Built from the portfolio artifacts (HUD Forge kit, Memory orb, Memory Archive, Fragments ladder, the 3D hero pieces), so every piece here has been used in a real page.
 
-- 59 components, plain ES modules, no build step, no dependencies.
+- 68 components, plain ES modules, no build step, nothing to install. The ten 3D machines use a copy of three.js kept in `src/vendor/`, loaded only when one of them comes on screen.
 - Seven themes (Ink, Night ink, Sodium, Gold, Ember, Brass, Steel). A theme is one attribute.
 - Use one small piece or a whole scene with the same three lines.
 - Every component describes itself (`meta`), so the gallery and the adjust panel build their controls automatically.
+
+## Machines: the 3D pieces
+
+```html
+<fui-eye view="core" seed="ECO"></fui-eye>
+<fui-spine progress="0"></fui-spine>            <!-- 0 is the flat drawing, 1 is open; drive it from scroll -->
+<fui-data-ladder levels='[{"n":14,"name":"Projects"},{"n":293,"name":"Papers"}]'></fui-data-ladder>
+```
+
+| Tag | What it is | What drives it |
+| --- | --- | --- |
+| `fui-eye` | Biomechanical eye in a gimbal of vertebrae | pointer, `light`, `lock`, `apart`; `view` whole, head or core |
+| `fui-spine` | A drawing that becomes a spine and unlocks | `progress`, `closeup` |
+| `fui-plated-disc` | The geared reticle in bone plating | `progress`, `closeup` |
+| `fui-data-ladder` | Counts as one cone of marks, 2 to 100,000 | `levels`, `level` |
+| `fui-reliquary` | A casket of wings inside wheels of eyes | `seals` |
+| `fui-memory-rotor` | Six-lens memory gimbal in front of the deep rotor | `advance()`, `view`, `spread` |
+| `fui-forge-gimbal` | Mechanical iris driven by eight pistons | `iris`, `advance()`, `explode` |
+| `fui-winged-relic` | A sculpture grown from a flat drawing | `finish`, `fold`, `relief` |
+| `fui-living-relic` | The relic as hinged armour over a beating heart | `mood`, `skin`, `curl` |
+| `fui-aquarium` | A koi, half flesh and half projection | `flesh`, `open`, `knock()` |
+
+- Drag, arrow keys and pinch turn and zoom every one; Enter does what a tap does. `yaw`, `pitch` and `zoom` set the view.
+- They keep their own materials and light. Seven sit on your page with a clear background (`ground="studio"` brings the backdrop back); the rotor, the Forge gimbal and the aquarium keep their own dark rooms.
+- All of them share one WebGL context. Until a piece has loaded, and where there is no WebGL, it shows a still from `assets/posters/`. `detail="poster"` keeps it there, for pages that show many.
+- Size each with `--fui-<name>-size`. How they are built: [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md#adding-a-3d-machine).
 
 ## Cinema: film-title screens
 
@@ -76,20 +102,20 @@ npm test             # static checks: themes, tokens, component meta, records
 <script type="module" src="fui/src/index.js"></script>   <!-- everything; or import single files -->
 
 <body data-fui-theme="ink">
-  <fui-iris seed="ECO" pattern="fibre"></fui-iris>
+  <fui-eye seed="ECO"></fui-eye>
 </body>
 ```
 
 Smaller pages import only what they use:
 
 ```html
-<script type="module" src="fui/src/objects/iris.js"></script>
+<script type="module" src="fui/src/objects/eye.js"></script>
 ```
 
 ### One small piece
 
 ```html
-<fui-iris seed="ECO" pattern="burst" pupil="0.3" follow></fui-iris>
+<fui-orb seed="ECO"></fui-orb>
 <fui-tick-row count="41" major="5"></fui-tick-row>
 ```
 
@@ -97,7 +123,7 @@ Smaller pages import only what they use:
 
 ```html
 <fui-reticle>
-  <fui-iris seed="ECO"></fui-iris>
+  <fui-eye view="core" seed="ECO"></fui-eye>
 </fui-reticle>
 ```
 
@@ -126,7 +152,7 @@ Each layer imports only from layers below it.
 | Core | Behaviour with no visuals | seed, shared animation loop, scroll stage, quiet states, theme helpers |
 | Marks | Static SVG shapes | `fui-tick-row`, `fui-bracket`, `fui-crosshair`, `fui-chevrons`, `fui-tag` |
 | Instruments | Marks arranged to show a value | `fui-reticle`, `fui-pitch-scale`, `fui-dial`, `fui-clock` |
-| Objects | Rendered hero elements (canvas, WebGL) | `fui-iris`, `fui-orb`, `fui-holo`, `fui-rotor` |
+| Objects | Rendered hero elements (canvas, WebGL) | `fui-orb`, `fui-holo`, `fui-rotor`, and the 3D machines such as `fui-eye` |
 | Blocks | Content layout | `fui-record-sheet`, `fui-caption`, `fui-proof-tile`, `fui-ticker`, `fui-index-list`, `fui-adjust-panel` |
 | Scenes | Complete compositions fed by records | `fui-iris-read`, `fui-fragments-ladder`, `fui-archive-hero`, `fui-cinema` |
 | Atmospheres | Effect layers over a scene | `fui-atmosphere` kinds: rain, dust, grain, scan, sweep |
@@ -139,7 +165,7 @@ Full prop tables: [docs/COMPONENTS.md](docs/COMPONENTS.md).
 | --- | --- | --- |
 | Theme | Colour, type, stroke | `ink`, `night`, `sodium`, `gold`, `ember`, `brass`, `steel` |
 | Atmosphere | Effect layers | rain, dust, grain, scan, sweep |
-| Variant | Structure of one component | `fui-iris` pattern: fibre, wisp, burst, stroma; `fui-orb` texture: glyph, emblem |
+| Variant | Structure of one component | `fui-eye` view: whole, head, core; `fui-orb` texture: glyph, emblem |
 
 A **preset** names a theme and atmospheres together (`noir`, `sodium-rain`, `golden-hour`, `gilt`, `hologram`, `furnace`, `brassworks`, `cold-steel`, `ink`): `applyPreset(el, 'noir')`. See [docs/THEMING.md](docs/THEMING.md).
 
@@ -150,11 +176,13 @@ src/
   tokens/       tokens.css, themes/{ink,night,sodium,gold,ember,brass,steel,all}.css, tokens.json
   core/         seed, theme, loop, quiet, scroll-stage, base (FuiElement)
   marks/ instruments/ objects/ blocks/ scenes/ atmospheres/
+  three/        the 3D machines: shared kit and film pass, one folder each
+  vendor/       three.js 0.160 (MIT) and clipper (Boost), kept as files
   presets.js  registry.js  index.js
 records/        projects.json, the single source of project facts
 gallery/        live docs, playground and style matrix
 demos/          the three scenes as pages
-assets/         emblem.png
+assets/         emblem.png, media, posters for the 3D machines
 docs/           THEMING, CONTRIBUTING, ADOPTING, COMPONENTS
 tests/ tools/   static checks, doc generator, screenshot script
 ```
@@ -163,7 +191,7 @@ tests/ tools/   static checks, doc generator, screenshot script
 
 - Scenes use a sticky stage, so `html, body` need `overflow-x: clip` (not `hidden`). Scenes add that rule for you.
 - All motion respects `prefers-reduced-motion`. One shared animation loop runs for the whole page and pauses when the tab is hidden.
-- Fonts are not bundled. The demos load Chakra Petch, Doto, IBM Plex Mono and Newsreader from Google Fonts; the tokens fall back to system fonts.
+- Fonts are not bundled. The demos load Chakra Petch, Doto, IBM Plex Mono and Newsreader from Google Fonts; the tokens fall back to system fonts. `fui-reliquary` letters its bands in UnifrakturMaguntia and EB Garamond when the page has them.
 - The glass sphere needs WebGL. Without it, objects fall back to the flat texture.
 - `assets/emblem.png` is the designer's own emblem artwork; replace it when reusing the library for another project.
 - No licence is set yet (`UNLICENSED` in `package.json`).

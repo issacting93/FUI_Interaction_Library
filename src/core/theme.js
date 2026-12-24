@@ -29,7 +29,7 @@ export function parseColor(str) {
   const m = v.match(/[\d.]+/g).map(Number);
   return [m[0], m[1], m[2], m[3] ?? 1];
 }
-/** Resolve semantic tokens for canvas and WebGL code: tokens(el, {ink: 'ink', sclera: 'sclera'}) gives {ink:[r,g,b,a], ...}. */
+/** Resolve semantic tokens for canvas and WebGL code: tokens(el, {ink: 'ink', panel: 'panel'}) gives {ink:[r,g,b,a], ...}. */
 export function tokens(el, map) {
   const cs = getComputedStyle(el), out = {};
   for (const k in map) out[k] = parseColor(cs.getPropertyValue('--fui-' + map[k]).trim() || '#000');

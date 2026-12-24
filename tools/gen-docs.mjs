@@ -6,7 +6,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 globalThis.HTMLElement = class {}; globalThis.CustomEvent = class {}; globalThis.customElements = { get() {}, define() {} };
 globalThis.document = { addEventListener() {}, hidden: false }; globalThis.matchMedia = () => ({ matches: false, addEventListener() {} }); globalThis.MutationObserver = class { observe() {} };
 const { registry, categories } = await import(pathToFileURL(join(root, 'src/registry.js')));
-const dir = { mark: 'marks', instrument: 'instruments', object: 'objects', block: 'blocks', scene: 'scenes', atmosphere: 'atmospheres' };
+const dir = { mark: 'marks', instrument: 'instruments', object: 'objects', machine: 'objects', block: 'blocks', scene: 'scenes', atmosphere: 'atmospheres' };
 let out = '# Component reference\n\nGenerated from each component\'s `meta` by `node tools/gen-docs.mjs`. Do not edit by hand.\n\nEvery prop is an attribute and a JavaScript property. Booleans are on when the attribute is present (`quiet="false"` turns a default-on prop off).\n';
 for (const cat of categories) {
   out += `\n## ${cat[0].toUpperCase() + cat.slice(1)}s\n`;

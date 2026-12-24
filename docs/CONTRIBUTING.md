@@ -24,7 +24,7 @@ The route from idea to library:
 - Accessibility: decorative pieces are `aria-hidden`; scenes expose the record text; focus styles visible; tap targets at least 44 px.
 - Events bubble and start with `fui-`.
 - No hard-coded facts in components. Project facts live in `records/projects.json`.
-- Do not add a dependency or a build step without a decision.
+- Do not add a dependency or a build step without a decision. three.js was one: it is a file in `src/vendor/`, for the 3D machines only.
 
 ## Bringing in a drawn SVG: import, do not redraw
 
@@ -46,3 +46,22 @@ this.querySelectorAll('.u')[3].classList.add('on');
 ```
 
 `fui-nib-dial` is the worked example. Redraw in code only when the piece is parametric (a count, a sweep, a value drives its shape), as in `fui-blade-ring`.
+
+## Adding a 3D machine
+
+A machine is two files. `src/objects/<name>.js` is the element: it extends `Fui3D` (`src/core/three-element.js`), declares its `meta` with `category: 'machine'`, and names its piece. It must not import three.js itself, so pages that never show the piece never load it.
+
+`src/three/<name>/piece.js` is loaded when the element is first on screen:
+
+```js
+export async function build({ THREE, renderer }, { fine }) { … return model; }   // built once, shared by every copy on the page
+export function live(model, V, el) {                                              // one per element
+  return { step(dt) { … }, draw(R) { … }, press() { … }, tap(p) { … } };
+}
+```
+
+- `V` is the element's own view: size in pixels, eased `yaw`, `pit` and `zoom`, `time`, the pointer, and `still` under reduced motion (`step` is then run until it settles, and drawn once).
+- Models are shared, so `draw` must set every uniform and pose it depends on. If two copies cannot share one model, export `single = true`.
+- Light it with a studio from `src/three/view.js` and finish with its `Film`, which also gives a clear background when `V.clear` is set.
+- `el.hold()` stops the loop and `el.render(seconds)` moves time on and draws once, for tests and stills.
+- Add a poster, about 720px, made in the browser console of the gallery and saved as `assets/posters/<name>.webp`: `$0.pixelRatio = 1; $0.render(1); $0.querySelector('canvas').toDataURL('image/webp', .86)`. `npm test` fails without it.

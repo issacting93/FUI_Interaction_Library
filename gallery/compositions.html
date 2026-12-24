@@ -53,19 +53,19 @@
 </section>
 
 <section class="comp" id="specimen">
-  <div class="cap"><span class="n">03</span><h2>Specimen</h2><p>The iris seen through the aperture: the diaphragm stops down as you come close, the pitch scale counts the records. A reading of a person, not a product shot.</p></div>
+  <div class="cap"><span class="n">03</span><h2>Specimen</h2><p>The eye seen through the aperture: the diaphragm stops down as you come close, the pitch scale counts the records. A reading of a person, not a product shot.</p></div>
   <div class="screen s3" data-atmos>
     <fui-dress seed="SPECIMEN" pad="14"></fui-dress>
-    <div class="bar" data-fui-bar><fui-tag>Specimen · iris</fui-tag><fui-tick-row count="81" major="10"></fui-tick-row><span>Focus f/2.8</span></div>
-    <fui-iris class="abs ctr" seed="ECO"></fui-iris>
+    <div class="bar" data-fui-bar><fui-tag>Specimen · eye</fui-tag><fui-tick-row count="81" major="10"></fui-tick-row><span>Focus f/2.8</span></div>
+    <fui-eye class="abs ctr" view="core" seed="ECO"></fui-eye>
     <fui-aperture data-fui-hero="round" class="abs ctr" blades="9"></fui-aperture>
     <fui-pitch-scale class="abs ctr" value="2" of="8" reveal></fui-pitch-scale>
-    <div class="abs l p" data-fui-panel="Subject"><fui-record-sheet part="subject"></fui-record-sheet><div class="mods" data-mods="tone spark:Focus meters:Fibre,Contrast,Pupil"></div></div>
+    <div class="abs l p" data-fui-panel="Subject"><fui-record-sheet part="subject"></fui-record-sheet><div class="mods" data-mods="tone spark:Focus meters:Weave,Contrast,Pupil"></div></div>
     <div class="abs r p" data-fui-panel="Response"><fui-record-sheet part="response"></fui-record-sheet><div class="mods" data-mods="map:Pattern spark:Saccade"></div></div>
-    <p class="abs note">Move toward the lens and it closes. The iris is drawn from the record's seed, so each project has its own eye.</p>
+    <p class="abs note">Move toward the lens and it closes. The record's seed changes the weave of the iris, so each project has its own eye.</p>
     <div class="abs stamp"><fui-bracket style="width:150px;height:44px;display:grid;place-items:center" signal><fui-tag signal>Read · 03 / 08</fui-tag></fui-bracket></div>
   </div>
-  <div class="uses" data-uses="dress iris aperture pitch-scale record-sheet bracket tag tick-row"></div>
+  <div class="uses" data-uses="dress eye aperture pitch-scale record-sheet bracket tag tick-row"></div>
 </section>
 
 <section class="comp" id="proof">
@@ -94,15 +94,15 @@
 </section>
 
 <section class="comp" id="phone">
-  <div class="cap"><span class="n">06</span><h2>Phone column</h2><p>The same parts stacked for a phone: the reticle and iris on top, the readouts in a row, the caption and the tape under the thumb.</p></div>
+  <div class="cap"><span class="n">06</span><h2>Phone column</h2><p>The same parts stacked for a phone: the reticle and eye on top, the readouts in a row, the caption and the tape under the thumb.</p></div>
   <div class="screen tall s6" data-atmos>
     <div class="bar"><fui-clock></fui-clock><fui-tick-row count="21" major="5"></fui-tick-row></div>
-    <div class="eye"><fui-dress seed="PHONE" data-max="2"></fui-dress><fui-reticle data-fui-hero="round" class="abs ctr" reveal></fui-reticle><fui-iris class="abs ctr" seed="ARO"></fui-iris></div>
+    <div class="eye"><fui-dress seed="PHONE" data-max="2"></fui-dress><fui-reticle data-fui-hero="round" class="abs ctr" reveal></fui-reticle><fui-eye class="abs ctr" view="core" seed="ARO"></fui-eye></div>
     <div class="row"><fui-record-sheet part="subject"></fui-record-sheet><fui-record-sheet part="response"></fui-record-sheet></div>
     <fui-caption></fui-caption>
     <fui-heading-tape></fui-heading-tape>
   </div>
-  <div class="uses" data-uses="dress reticle iris record-sheet caption heading-tape clock tick-row"></div>
+  <div class="uses" data-uses="dress reticle eye record-sheet caption heading-tape clock tick-row"></div>
 </section>
 
 <script type="module" src="compositions.js"></script>

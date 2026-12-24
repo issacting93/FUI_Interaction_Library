@@ -2,7 +2,7 @@ import { FuiElement, define, injectCSS, loadRecords, filterRecords, pad } from '
 import { scrollStage } from '../core/scroll-stage.js';
 import { quiet } from '../core/quiet.js';
 import { still } from '../core/loop.js';
-import '../objects/iris.js';
+import '../objects/eye.js';
 import '../objects/orb.js';
 import '../instruments/reticle.js';
 import '../instruments/pitch-scale.js';
@@ -21,7 +21,7 @@ fui-fragments-ladder,fui-iris-read{display:block;position:relative;background:va
 .fui-stick>svg.fui-lad{position:absolute;inset:0;width:100%;height:100%}
 .fui-lad .ln{fill:none;stroke:var(--fui-ink)}.fui-lad .fl{fill:var(--fui-ink);stroke:none}.fui-lad .lane{opacity:.4}
 .fui-lad .lane.on{stroke:var(--fui-signal);opacity:.95}.fui-lad .hot{fill:var(--fui-signal)}.fui-lad .tx{fill:var(--fui-ink);font-family:var(--fui-font-mono)}
-.fui-obj{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);z-index:2;--fui-iris-size:var(--iw);--fui-orb-size:var(--iw)}
+.fui-obj{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);z-index:2;--fui-eye-size:var(--iw);--fui-orb-size:var(--iw)}
 .fui-stick fui-reticle{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);--fui-reticle-width:calc(var(--iw)*1.59);z-index:3}
 .fui-stick fui-pitch-scale{position:absolute;left:50%;top:47%;transform:translate(-50%,-51.3%);--fui-pitch-width:calc(var(--iw)*2.513);z-index:3}
 .fui-head{position:absolute;left:28px;top:24px;z-index:4;background:var(--fui-surface);padding:0 12px 10px 0}
@@ -56,8 +56,7 @@ export class FuiFragmentsLadder extends FuiElement {
       records: { type: 'json', default: [], summary: 'A JSON array, or a #selector of a JSON script.' },
       src: { type: 'string', default: '', summary: 'URL of a records JSON file.' },
       filter: { type: 'string', default: '', summary: 'key:value, for example tier:secondary.' },
-      object: { type: 'enum', options: ['orb', 'iris'], default: 'orb', summary: 'The object in the middle.' },
-      pattern: { type: 'enum', options: ['fibre', 'wisp', 'burst', 'stroma'], default: 'fibre', summary: 'Iris pattern (object="iris").' },
+      object: { type: 'enum', options: ['orb', 'eye'], default: 'orb', summary: 'The object in the middle.' },
       reticle: { type: 'boolean', default: false, summary: 'Frame the object with the reticle.' },
       scale: { type: 'boolean', default: false, summary: 'Add the SYS | TRG pitch scale.' },
       adjust: { type: 'boolean', default: false, summary: 'Show the adjust panel for the object.' },
@@ -73,7 +72,7 @@ export class FuiFragmentsLadder extends FuiElement {
     if (!this._list?.length && !this.get('src')) addEventListener('DOMContentLoaded', () => this._build(), { once: true });
   }
   unmount() { this._stage?.destroy(); this._quiet?.destroy(); this._onResize && removeEventListener('resize', this._onResize); }
-  propChanged(n) { if (this.isConnected && ['records', 'src', 'filter', 'object', 'pattern', 'reticle', 'scale', 'adjust', 'heading', 'kicker'].includes(n)) { clearTimeout(this._rb); this._rb = setTimeout(() => this._build(), 0); } }
+  propChanged(n) { if (this.isConnected && ['records', 'src', 'filter', 'object', 'reticle', 'scale', 'adjust', 'heading', 'kicker'].includes(n)) { clearTimeout(this._rb); this._rb = setTimeout(() => this._build(), 0); } }
 
   async _build() {
     const bid = this._bid = (this._bid || 0) + 1;
@@ -87,8 +86,8 @@ export class FuiFragmentsLadder extends FuiElement {
     const stick = el('div', 'fui-stick'); stick.setAttribute('data-fui-atmos-host', '');
     const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'fui-lad'); svg.setAttribute('aria-hidden', 'true');
     this._svg = svg;
-    const o = document.createElement(obj === 'iris' ? 'fui-iris' : 'fui-orb'); o.className = 'fui-obj'; o.id = 'fui-obj-' + (this.id || Math.random().toString(36).slice(2, 7));
-    if (obj === 'iris') o.setAttribute('pattern', this.get('pattern'));
+    const o = document.createElement(obj === 'eye' ? 'fui-eye' : 'fui-orb'); o.className = 'fui-obj'; o.id = 'fui-obj-' + (this.id || Math.random().toString(36).slice(2, 7));
+    if (obj === 'eye') o.setAttribute('view', 'core');
     this._obj = o;
     const head = el('div', 'fui-head'); head.innerHTML = `<div class="mic">${this.get('kicker')} · <span class="n"></span></div><h2>${this.get('heading')}</h2>`;
     const L = document.createElement('fui-record-sheet'), R = document.createElement('fui-record-sheet'); L.setAttribute('part', 'subject'); R.setAttribute('part', 'response');
@@ -143,7 +142,7 @@ export class FuiFragmentsLadder extends FuiElement {
     L.record = r; R.record = r; cap.record = r; head.querySelector('.n').textContent = pad(i + 1) + ' / ' + pad(this._list.length);
     this._lanes.querySelectorAll('path').forEach((pa) => pa.classList.toggle('on', pa.dataset.k === r.cat));
     this._obj.setAttribute('seed', r.code);
-    if (this.get('object') === 'iris') this._obj.setAttribute('pupil', (.2 + .055 * i).toFixed(3));
+    if (this.get('object') === 'eye') this._obj.setAttribute('pupil', (.2 + .055 * i).toFixed(3));
     if (changed && !force) { this._quiet.scan(); this._ret?.scan(); this._obj.scan?.(); }
     this.emit('fui-step', { index: i, record: r });
   }
