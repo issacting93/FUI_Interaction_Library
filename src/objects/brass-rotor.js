@@ -3,7 +3,7 @@ import { Fui3D, VIEW, GROUND, sized } from '../core/three-element.js';
 
 export class FuiBrassRotor extends Fui3D {
   static label =
-    'A gold clockwork rotor of fourteen clamps. Press Enter to move it on; drag or use the arrow keys to turn it.';
+    'A brass winding weight swinging round an open watch movement. Press Enter to push it; drag or use the arrow keys to turn the view.';
   static piece = () => import('../three/brass/piece.js');
   static drive = { prop: 'spread', from: 0, to: 1 };
   static accents = false;
@@ -12,7 +12,7 @@ export class FuiBrassRotor extends Fui3D {
     category: 'machine',
     job: 'hero',
     summary:
-      'A champagne-gold horological rotor: fourteen black-backed clamps, a gear band, glass ring, numeral dials and a tourbillon centre. It unlocks, moves on one place and locks. Tap a clamp to hold it open.',
+      'The winding weight of a watch, made large: a half-moon of slotted brass swings round an open movement of meshing wheels, blued screws, rubies and a beating balance. Tap to push the weight; it swings and settles, and the wheels wind.',
     example: '<fui-brass-rotor></fui-brass-rotor>',
     props: {
       view: {
@@ -21,7 +21,7 @@ export class FuiBrassRotor extends Fui3D {
         default: 'front',
         summary: 'Where the camera stands.',
       },
-      run: { type: 'boolean', default: true, summary: 'Index by itself.' },
+      run: { type: 'boolean', default: true, summary: 'Swing by itself.' },
       spread: {
         type: 'number',
         min: 0,
@@ -33,7 +33,7 @@ export class FuiBrassRotor extends Fui3D {
       sound: {
         type: 'boolean',
         default: false,
-        summary: 'Ticks and clunks. A browser plays them only after a click on the page.',
+        summary: 'Ticks and a soft whirr. A browser plays them only after a click on the page.',
       },
       ground: GROUND,
       ...VIEW,
@@ -43,7 +43,7 @@ export class FuiBrassRotor extends Fui3D {
     injectCSS('brass-rotor', sized('brass-rotor'));
     super.mount();
   }
-  /** Move on by n places. Emits fui-change. */
+  /** Push the weight, n times as hard. Emits fui-change. */
   advance(n = 1) {
     this._live?.advance(n);
   }

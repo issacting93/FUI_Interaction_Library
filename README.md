@@ -63,11 +63,11 @@ dial.addEventListener('fui-change', (e) => { spine.value = e.detail.value; });
 | `fui-plated-disc` | The geared reticle in bone plating | `progress`, `closeup` |
 | `fui-data-ladder` | Counts as one cone of marks, 2 to 100,000 | `levels`, `level` |
 | `fui-reliquary` | A casket of wings inside wheels of eyes | `seals` |
-| `fui-memory-rotor` | Six-lens memory gimbal in front of the deep rotor | `advance()`, `view`, `spread` |
+| `fui-memory-rotor` | Six-lens memory gimbal in the mouth of the deep rotor, a twisting well of lobed frames | `advance()`, `view`, `spread` |
 | `fui-forge-gimbal` | Mechanical iris driven by eight pistons | `iris`, `advance()`, `explode` |
 | `fui-aquarium` | A koi, half flesh and half projection | `flesh`, `open`, `knock()` |
-| `fui-armoured-rotor` | The deep rotor in armour plate | `spread`, `count`, `advance()` |
-| `fui-brass-rotor` | A gold clockwork rotor | `spread` |
+| `fui-armoured-rotor` | Concentric rings in armour plate round a counting hub | `spread`, `count`, `advance()` |
+| `fui-brass-rotor` | A watch's swinging brass weight over open wheels | `advance()`, `spread` |
 | `fui-clockwork-orb` | The memory orb inside clockwork | `record` |
 | `fui-hex-orb` | The memory orb in a hexagonal frame | `record` |
 

@@ -3,256 +3,137 @@ import { frame, still } from '../core/loop.js';
 import { tokens, rgba } from '../core/theme.js';
 import { watchVisible, TAU, clamp } from '../core/svg.js';
 import { seed } from '../core/seed.js';
-import { glyphLines } from '../gen/stroke-font.js';
 
 const CSS = `
 fui-rotor{display:block;position:relative;width:var(--fui-rotor-width,min(92vw,720px));aspect-ratio:var(--fui-rotor-ratio,16/9);overflow:hidden;outline:none;cursor:pointer}
 fui-rotor:focus-visible{outline:2px solid var(--fui-signal);outline-offset:4px}
 fui-rotor canvas{display:block;width:100%;height:100%}`;
-const DIG = '0123456789';
+const COUNT = 14,
+  LOBE = 0.115,
+  CORNER = 1 + LOBE - 0.045;
 
-/** One ring layer: how far out it reaches, how close it is to the viewer (0 is in focus), how fast it turns, and its drawing. */
-const LAYERS = [
-  { id: 'plates-3', R: 1240, z: 1, turn: -0.012 },
-  { id: 'plates-2', R: 800, z: 0.5, turn: 0.016 },
-  { id: 'script-2', R: 700, z: 0.34, turn: -0.022 },
-  { id: 'plates-1', R: 520, z: 0.16, turn: 0.024 },
-  { id: 'script-1', R: 372, z: 0.07, turn: -0.034 },
-  { id: 'links', R: 262, z: 0.02, turn: 0.05 },
-  { id: 'bright', R: 190, z: 0, turn: -0.07 },
-  { id: 'fine', R: 122, z: -0.05, turn: 0.1 },
-];
-const DRAW = {
-  /** Digits set round a circle. */
-  script(x, c, r, R, size, a, gap = 0) {
-    const n = Math.floor((TAU * R) / (size * 1.02));
-    x.beginPath();
-    for (let i = 0; i < n; i++) {
-      if (gap && Math.sin((i / n) * TAU * 3 + gap) > 0.72) continue;
-      const t = (i * TAU) / n,
-        co = Math.cos(t),
-        si = Math.sin(t),
-        s = size / 6;
-      for (const p of glyphLines(DIG[Math.floor(r() * 10)]))
-        p.forEach(([u, v], k) => {
-          const px = (u - 2) * s,
-            py = (v - 3) * s - R,
-            q = [px * co - py * si, px * si + py * co];
-          if (k) x.lineTo(...q);
-          else x.moveTo(...q);
-        });
-    }
-    x.lineWidth = Math.max(0.9, size * 0.13);
-    x.strokeStyle = rgba(c.ink, a);
-    x.stroke();
-  },
-  ring(x, c, R, w, a, dash) {
-    x.beginPath();
-    x.setLineDash(dash || []);
-    x.arc(0, 0, R, 0, TAU);
-    x.lineWidth = w;
-    x.strokeStyle = rgba(c, a);
-    x.stroke();
-    x.setLineDash([]);
-  },
-  comb(x, c, R0, R1, n, w, a, skip = 0) {
-    x.beginPath();
-    for (let i = 0; i < n; i++) {
-      if (skip && i % skip === 0) continue;
-      const t = (i * TAU) / n;
-      x.moveTo(R0 * Math.cos(t), R0 * Math.sin(t));
-      x.lineTo(R1 * Math.cos(t), R1 * Math.sin(t));
-    }
-    x.lineWidth = w;
-    x.strokeStyle = rgba(c, a);
-    x.stroke();
-  },
-  /** Translucent leaves with a woven texture, white couplings and a wire that hooks round each one. */
-  plates(x, c, r, R0, R1, n, amp) {
-    const mid = (R0 + R1) / 2,
-      half = (TAU / n) * 0.5 * mid;
-    for (let i = 0; i < n; i++) {
-      const lit = r(),
-        a = amp * (lit > 0.62 ? 0.5 + lit * 0.4 : lit > 0.28 ? 0.24 : 0.09),
-        W = half * (0.74 + r() * 0.12),
-        h = R1 - R0,
-        k = h / 100;
-      x.save();
-      x.rotate((i * TAU) / n + (r() - 0.5) * 0.03);
-      x.translate(0, -R0);
-      const leaf = () => {
-        x.beginPath();
-        x.moveTo(-W * 0.5, -6 * k);
-        x.lineTo(-W * 0.82, -26 * k);
-        x.lineTo(-W * 0.95, -72 * k);
-        x.lineTo(-W * 0.55, -96 * k);
-        x.lineTo(W * 0.55, -96 * k);
-        x.lineTo(W * 0.95, -72 * k);
-        x.lineTo(W * 0.82, -26 * k);
-        x.lineTo(W * 0.5, -6 * k);
-        x.closePath();
-      };
-      leaf();
-      x.fillStyle = rgba(c.ink, a * 0.5);
-      x.fill();
-      x.save();
-      x.clip();
-      x.beginPath();
-      for (let q = -h; q < h; q += 3.1) {
-        x.moveTo(-W, -h + q);
-        x.lineTo(W, -h * 0.8 + q);
-      }
-      x.lineWidth = 0.9;
-      x.strokeStyle = rgba(c.sf, 0.5);
-      x.stroke();
-      x.beginPath();
-      for (let q = -W; q < W; q += 3.1) {
-        x.moveTo(q, 0);
-        x.lineTo(q + W * 0.1, -h);
-      }
-      x.strokeStyle = rgba(c.sf, 0.35);
-      x.stroke();
-      if (lit > 0.5)
-        for (let q = 0; q < 14; q++) {
-          const pw = W * (0.05 + r() * 0.3);
-          x.fillStyle = rgba(r() < 0.3 ? c.hot : c.sf, 0.12 + r() * 0.25);
-          x.fillRect((r() - 0.5) * W * 1.7, -h * r(), pw, 2 + r() * 5 * k);
-        }
-      x.restore();
-      leaf();
-      x.lineWidth = 1.1 + k * 0.3;
-      x.strokeStyle = rgba(c.ink, Math.min(1, a * 1.1));
-      x.stroke();
-      // hooked wire and couplings
-      const wr = W * 1.1;
-      x.beginPath();
-      x.moveTo(-W * 0.3, 8 * k);
-      x.lineTo(-W * 0.3, 1 * k);
-      x.arcTo(-W * 0.3, -3 * k, -W * 0.6, -3 * k, 5 * k);
-      x.lineTo(-wr + 8 * k, -14 * k);
-      x.arcTo(-wr, -17 * k, -wr, -30 * k, 8 * k);
-      x.lineTo(-wr, -88 * k);
-      x.arcTo(-wr, -104 * k, -wr + 16 * k, -104 * k, 10 * k);
-      x.lineTo(-W * 0.2, -104 * k);
-      x.lineWidth = 1.6 + k * 0.5;
-      x.strokeStyle = rgba(c.ink, amp * (0.4 + lit * 0.5));
-      x.stroke();
-      const on = lit > 0.5;
-      for (const [px, py, pw, ph] of [
-        [-W * 0.42, -5, W * 0.84, 7],
-        [-wr - 3.5 * k, -52, 7 * k, 13],
-        [W * 0.1, -106, W * 0.34, 7],
-      ]) {
-        x.fillStyle = rgba(on ? c.hot : c.ink, amp * (on ? 1 : 0.42));
-        x.fillRect(px, py * k, pw, ph * k);
-      }
-      x.fillStyle = rgba(c.sf, 0.8);
-      x.fillRect(-W * 0.3, -3.4 * k, W * 0.6, 1.6 * k);
-      x.restore();
-    }
-  },
-  'plates-3'(x, c, r) {
-    DRAW.plates(x, c, r, 770, 1150, 16, 0.9);
-    DRAW.ring(x, c.ink, 770, 9, 0.5);
-    DRAW.ring(x, c.ink, 1180, 26, 0.22, [260, 120, 60, 200]);
-  },
-  'plates-2'(x, c, r) {
-    DRAW.plates(x, c, r, 500, 742, 20, 0.85);
-    DRAW.ring(x, c.ink, 762, 3, 0.5);
-    DRAW.comb(x, c.ink, 742, 756, 180, 2, 0.4, 6);
-    DRAW.ring(x, c.ink, 520, 2, 0.5);
-  },
-  'script-2'(x, c, r) {
-    DRAW.script(x, c, r, 512, 27, 0.85, 1);
-    DRAW.script(x, c, r, 644, 23, 0.5, 4);
-    DRAW.ring(x, c.ink, 486, 2, 0.7);
-    DRAW.ring(x, c.ink, 478, 1.4, 0.4);
-    DRAW.ring(x, c.ink, 672, 1.6, 0.4, [90, 14, 6, 14]);
-  },
-  'plates-1'(x, c, r) {
-    DRAW.plates(x, c, r, 326, 476, 22, 0.95);
-    DRAW.ring(x, c.ink, 480, 2, 0.5);
-    DRAW.comb(x, c.ink, 466, 474, 240, 1.2, 0.5, 5);
-  },
-  'script-1'(x, c, r) {
-    DRAW.script(x, c, r, 346, 19, 0.95, 2);
-    DRAW.script(x, c, r, 318, 13, 0.7);
-    DRAW.ring(x, c.ink, 332, 1.4, 0.8);
-    DRAW.ring(x, c.ink, 304, 1.6, 0.8);
-    DRAW.ring(x, c.ink, 298, 1, 0.4);
-    DRAW.comb(x, c.ink, 290, 297, 300, 1, 0.5, 5);
-    DRAW.script(x, c, r, 274, 11, 0.55, 3);
-  },
-  links(x, c, r) {
-    const n = 32;
-    for (let i = 0; i < n; i++) {
-      x.save();
-      x.rotate((i * TAU) / n);
-      const w = 12,
-        big = i % 2 === 0,
-        top = big ? 258 : 244;
-      x.beginPath();
-      x.moveTo(-w * 0.55, -190);
-      x.lineTo(-w * 0.55, -205);
-      x.lineTo(-w, -212);
-      x.lineTo(-w, -top + 8);
-      x.arcTo(-w, -top, -w + 8, -top, 8);
-      x.lineTo(w - 8, -top);
-      x.arcTo(w, -top, w, -top + 8, 8);
-      x.lineTo(w, -212);
-      x.lineTo(w * 0.55, -205);
-      x.lineTo(w * 0.55, -190);
-      x.lineWidth = 1.8;
-      x.strokeStyle = rgba(c.ink, big ? 0.9 : 0.55);
-      x.stroke();
-      x.beginPath();
-      x.moveTo(0, -196);
-      x.lineTo(0, -230);
-      x.lineWidth = 1.2;
-      x.strokeStyle = rgba(c.ink, 0.6);
-      x.stroke();
-      x.fillStyle = rgba(c.hot, big ? 0.95 : 0.4);
-      x.fillRect(-3, -236, 6, 7);
-      if (r() < 0.3) {
-        x.fillStyle = rgba(c.ink, 0.35);
-        x.fillRect(-w + 3, -top + 4, w * 2 - 6, 14);
-      }
-      x.restore();
-    }
-    DRAW.ring(x, c.ink, 200, 1.2, 0.5);
-  },
-  bright(x, c, r) {
-    const n = 28;
-    for (let i = 0; i < n; i++) {
-      x.save();
-      x.rotate((i * TAU) / n);
-      const on = r() < 0.82;
-      x.beginPath();
-      x.rect(-13.5, -188, 27, 11);
-      x.fillStyle = rgba(on ? c.hot : c.ink, on ? 1 : 0.35);
-      x.fill();
-      x.fillStyle = rgba(c.sf, 0.9);
-      x.fillRect(-6, -184.5, 12, 4);
-      x.restore();
-    }
-    DRAW.ring(x, c.ink, 193, 1.6, 0.9);
-    DRAW.ring(x, c.ink, 172, 1.4, 0.8);
-    DRAW.comb(x, c.ink, 151, 169, 56, 1.6, 0.8);
-    DRAW.ring(x, c.hot, 146, 5, 0.95, [((TAU * 146) / 40) * 0.74, ((TAU * 146) / 40) * 0.26]);
-    DRAW.ring(x, c.ink, 138, 1.2, 0.7);
-    DRAW.script(x, c, r, 130, 8, 0.7);
-  },
-  fine(x, c) {
-    DRAW.ring(x, c.ink, 118, 1.4, 0.8);
-    DRAW.comb(x, c.ink, 104, 116, 120, 1, 0.6);
-    DRAW.ring(x, c.ink, 98, 5, 0.3);
-    DRAW.ring(x, c.ink, 88, 1.2, 0.8, [4, 4]);
-    DRAW.comb(x, c.ink, 62, 82, 48, 2.4, 0.5);
-    DRAW.ring(x, c.ink, 58, 1.4, 0.8);
-    DRAW.ring(x, c.ink, 46, 4, 0.55, [9, 5]);
-    DRAW.comb(x, c.ink, 34, 40, 36, 1.2, 0.7);
-  },
+/** The frames, deepest first: how far out each reaches, how close it is to the viewer (0 is the far end), and how far it is turned. */
+const FRAMES = Array.from({ length: COUNT }, (_, i) => ({
+  i,
+  R: 42 * 1.275 ** i,
+  z: (i / (COUNT - 1)) ** 2.4,
+  turn: 0.16 * i - 0.35,
+}));
+
+/** The rounded three-cornered outline, at radius R, moved out by u. The corners sit at 0, 120 and 240 degrees. */
+const point = (t, R, u = 0) => {
+  const r = R * (1 + LOBE * Math.cos(3 * t)),
+    d = -3 * R * LOBE * Math.sin(3 * t),
+    c = Math.cos(t),
+    s = Math.sin(t),
+    nx = d * s + r * c,
+    ny = r * s - d * c,
+    l = Math.hypot(nx, ny) || 1;
+  return [r * c + (nx / l) * u, r * s + (ny / l) * u];
 };
+const run = (x, R, u, t0, t1) => {
+  const n = Math.max(2, Math.ceil((t1 - t0) * 24));
+  for (let k = 0; k <= n; k++) x.lineTo(...point(t0 + ((t1 - t0) * k) / n, R, u));
+};
+/** A line that follows the outline. */
+const line = (x, R, u, w, color, t0 = 0, t1 = TAU) => {
+  x.beginPath();
+  run(x, R, u, t0, t1);
+  if (t1 - t0 >= TAU) x.closePath();
+  x.lineWidth = w;
+  x.strokeStyle = color;
+  x.stroke();
+};
+/** A piece of the frame, from u0 to u1 across it and t0 to t1 along it. */
+const piece = (x, R, u0, u1, t0, t1, fill, edge, w = 1) => {
+  const n = Math.max(2, Math.ceil((t1 - t0) * 24));
+  x.beginPath();
+  run(x, R, u1, t0, t1);
+  for (let k = n; k >= 0; k--) x.lineTo(...point(t0 + ((t1 - t0) * k) / n, R, u0));
+  x.closePath();
+  if (fill) {
+    x.fillStyle = fill;
+    x.fill();
+  }
+  if (edge) {
+    x.lineWidth = w;
+    x.strokeStyle = edge;
+    x.stroke();
+  }
+};
+const ticks = (x, R, u0, u1, t0, t1, n, w, color) => {
+  x.beginPath();
+  for (let k = 0; k <= n; k++) {
+    const t = t0 + ((t1 - t0) * k) / n;
+    x.moveTo(...point(t, R, u0));
+    x.lineTo(...point(t, R, u1));
+  }
+  x.lineWidth = w;
+  x.strokeStyle = color;
+  x.stroke();
+};
+
+/** One frame: a channelled ring, a knuckle at each corner, and what the seed hangs on its sides. */
+function drawFrame(x, c, r, { R, i }) {
+  const w = R * 0.125,
+    fine = Math.max(0.9, R * 0.0042),
+    ink = (a) => rgba(c.ink, a);
+  piece(x, R, -w, 0, 0, TAU, ink(0.1));
+  line(x, R, 0, fine * 1.8, ink(0.85));
+  line(x, R, -w * 0.26, fine, ink(0.4));
+  line(x, R, -w * 0.68, fine, ink(0.4));
+  line(x, R, -w, w * 0.12, ink(0.55));
+  for (let k = 0; k < 3; k++) {
+    const corner = (k * TAU) / 3,
+      side = corner + TAU / 6;
+    // studs in the channel, and a comb outside on every third frame
+    ticks(x, R, -w * 0.6, -w * 0.34, side - 0.72, side + 0.72, 14 + (i % 3) * 8, fine * 1.5, ink(0.5));
+    if (i % 3 === 1) ticks(x, R, w * 0.08, w * 0.26, side - 0.62, side + 0.62, 48, fine, ink(0.55));
+    // plates along the side, some hatched, some solid
+    let t = side - 0.6;
+    while (t < side + 0.46) {
+      const l = 0.05 + r() * 0.2,
+        kind = r();
+      if (kind < 0.24) piece(x, R, -w * 0.66, -w * 0.28, t, t + l, ink(0.5));
+      else if (kind < 0.44) ticks(x, R, -w * 0.66, -w * 0.28, t, t + l, Math.ceil(l * 90), fine * 1.2, ink(0.6));
+      t += l + 0.03 + r() * 0.12;
+    }
+    // now and then a carriage rides the frame
+    if (r() < 0.55) {
+      const q = side + (r() - 0.5) * 0.7,
+        h = 0.07 + r() * 0.08;
+      x.save();
+      x.globalCompositeOperation = 'destination-out';
+      piece(x, R, -w * 1.12, w * 0.34, q - h, q + h, '#000');
+      x.restore();
+      piece(x, R, -w * 1.12, w * 0.34, q - h, q + h, ink(0.16), ink(0.9), fine * 1.5);
+      for (let j = 0; j < 4; j++) {
+        const e = q + (j - 1.5) * h * 0.42;
+        piece(x, R, -w * 0.82, w * 0.06, e - h * 0.11, e + h * 0.11, j ? ink(0.6) : rgba(c.hot, 0.95));
+      }
+    }
+    // a wire carried outside, clipped to the frame at both ends
+    line(x, R, w * 0.62, fine * 1.3, ink(0.45), side - 0.56, side + 0.56);
+    for (const e of [-0.56, 0.56]) ticks(x, R, 0, w * 0.72, side + e, side + e, 1, fine * 2.4, ink(0.6));
+    // the knuckle
+    x.save();
+    x.globalCompositeOperation = 'destination-out';
+    piece(x, R, -w * 1.2, w * 0.2, corner - 0.16, corner + 0.16, '#000');
+    x.restore();
+    piece(x, R, -w * 1.2, w * 0.2, corner - 0.16, corner + 0.16, ink(0.3), ink(0.95), fine * 1.8);
+    piece(x, R, -w * 0.86, -w * 0.12, corner - 0.095, corner + 0.095, ink(0.28), ink(0.6), fine);
+    piece(x, R, -w * 0.64, -w * 0.34, corner - 0.028, corner + 0.028, rgba(c.hot, 1));
+  }
+}
+/** The same frame's light: its inner edge, broken at the corners. */
+function drawLight(x, c, r, { R }) {
+  const w = R * 0.125;
+  for (let k = 0; k < 3; k++) {
+    const side = ((k + 0.5) * TAU) / 3;
+    line(x, R, -w * 0.9, w * 0.62, rgba(c.hot, 0.14), side - 0.84, side + 0.84);
+    line(x, R, -w * 0.96, w * 0.26, rgba(c.hot, 1), side - 0.84, side + 0.84);
+  }
+}
 
 export class FuiRotor extends FuiElement {
   static drive = { prop: 'number', from: 0, to: 99, snap: true };
@@ -261,22 +142,22 @@ export class FuiRotor extends FuiElement {
     category: 'object',
     job: 'hero',
     summary:
-      'A deep radial machine seen down its axis: leaf plates, hooked wires, rings of digits and bright couplings, sharp at the hub and out of focus toward the viewer. Moving the pointer shifts the layers; number is the figure at the hub, and changing it kicks every ring round.',
+      'A twisting well seen from its mouth: fourteen three-lobed frames, each turned a little further than the last, sharp at the bottom and out of focus toward the viewer. Light climbs the frames as number rises. Moving the pointer shifts the depths, and changing number twists the well.',
     example: '<fui-rotor number="55" spin></fui-rotor>',
     props: {
-      number: { type: 'number', min: 0, max: 99, step: 1, default: 55, summary: 'The number at the hub.' },
-      seed: { type: 'string', default: 'R1', heavy: true, summary: 'Which plates are lit, and the digits.' },
+      number: { type: 'number', min: 0, max: 99, step: 1, default: 55, summary: 'How far up the light has climbed.' },
+      seed: { type: 'string', default: 'R1', heavy: true, summary: 'What hangs on each frame.' },
       focus: {
         type: 'number',
         min: 0,
         max: 1,
         step: 0.01,
         default: 0,
-        summary: 'Which depth is sharp, 0 the hub to 1 the nearest plates.',
+        summary: 'Which depth is sharp, 0 the bottom to 1 the nearest frame.',
       },
       blur: { type: 'number', min: 0, max: 2, step: 0.05, default: 1, summary: 'How soft the rest gets.' },
       zoom: { type: 'number', min: 0.4, max: 2, step: 0.05, default: 1, summary: 'Size.' },
-      spin: { type: 'boolean', default: false, summary: 'Turn the rings slowly against each other.' },
+      spin: { type: 'boolean', default: false, summary: 'Turn the well slowly, with a wave running up the twist.' },
     },
   };
   mount() {
@@ -293,6 +174,7 @@ export class FuiRotor extends FuiElement {
     this._kick = 0;
     this._kv = 0;
     this._tm ||= 0;
+    this._lv = this.get('number') / 99;
     if (this._wired) return;
     this._wired = true;
     this.addEventListener('pointermove', (e) => {
@@ -305,7 +187,7 @@ export class FuiRotor extends FuiElement {
       this.wake();
     });
     const step = (d) => {
-      this.number = (this.get('number') + d + 100) % 100;
+      this.number = (this.get('number') + d * 7 + 100) % 100;
       this.emit('fui-input', { number: this.get('number') });
     };
     this.addEventListener('click', () => step(1));
@@ -329,13 +211,14 @@ export class FuiRotor extends FuiElement {
   }
   propChanged(n) {
     if (['seed', 'blur', 'focus'].includes(n)) this._tex = null;
-    if (n === 'number' && this._tex && !still()) {
-      this._kv += 0.11;
+    if (n !== 'number') return;
+    if (this._tex && !still() && !this.pixelRatio) {
+      this._kv += 0.05;
       this.wake();
-    }
+    } else this._lv = this.get('number') / 99;
   }
   update() {
-    this.setAttribute('aria-label', `Rotor at ${this.get('number')}`);
+    this.setAttribute('aria-label', `Deep rotor, light at ${this.get('number')} of 99`);
     this.paint();
     if (this.get('spin')) this.wake();
   }
@@ -350,51 +233,58 @@ export class FuiRotor extends FuiElement {
       if (sp) this._tm += dt / 1000;
       this._kick += this._kv;
       this._kv *= 0.88;
+      this._kick *= 0.97;
+      const lv = this.get('number') / 99;
+      this._lv += (lv - this._lv) * 0.12;
       for (const i of [0, 1]) this._p[i] += (this._to[i] - this._p[i]) * 0.08;
       this.paint();
-      if (!sp && this._kv < 0.0005 && Math.abs(this._to[0] - this._p[0]) + Math.abs(this._to[1] - this._p[1]) < 0.002) {
+      if (
+        !sp &&
+        this._kick < 0.001 &&
+        Math.abs(lv - this._lv) < 0.002 &&
+        Math.abs(this._to[0] - this._p[0]) + Math.abs(this._to[1] - this._p[1]) < 0.002
+      ) {
         this._run();
         this._run = null;
+        this._lv = lv;
+        this.paint();
       }
     });
   }
-  /** Each ring is painted once, at the resolution its blur allows, then only turned. */
+  /** Each frame and its light are painted once, at the resolution their blur allows, then only turned. */
   textures(S) {
     const c = tokens(this, { ink: 'ink', hot: 'signal-3', sf: 'surface' }),
       sd = this.get('seed'),
       fc = this.get('focus'),
       bl = this.get('blur');
-    return LAYERS.map((L) => {
-      const px = Math.abs(L.z - fc) * 11 * bl,
-        res = Math.min(S, S / Math.max(1, (px * S) / 2.2), ((this.pixelRatio > 2 ? 2600 : 1500) / L.R / 2) * 1.6),
-        n = Math.max(8, Math.ceil(L.R * 2 * res)),
-        cv = document.createElement('canvas');
-      cv.width = cv.height = n;
-      const x = cv.getContext('2d');
-      x.setTransform(res, 0, 0, res, n / 2, n / 2);
-      const r = seed(sd + L.id);
-      DRAW[L.id](x, c, r);
-      let out = cv;
-      if (px * res > 0.4) {
-        // a few half-pixel offsets average into a soft disc, on any browser
-        out = document.createElement('canvas');
-        out.width = out.height = n;
-        const y = out.getContext('2d'),
-          k = 16;
-        for (let i = 0; i < k; i++) {
-          const q = Math.sqrt((i + 0.5) / k) * px * res,
-            a = i * 2.39996;
-          y.globalAlpha = 1 / (i + 1);
-          y.globalCompositeOperation = i ? 'source-over' : 'copy';
-          if (i) {
-            y.globalCompositeOperation = 'destination-out';
-            y.fillRect(0, 0, n, n);
-            y.globalCompositeOperation = 'lighter';
+    return FRAMES.map((L) => {
+      const px = Math.abs(L.z - fc) * 10 * bl,
+        half = L.R * 1.24,
+        res = Math.min(S, S / Math.max(1, (px * S) / 2.2), ((this.pixelRatio > 2 ? 2600 : 1500) / half / 2) * 1.6),
+        n = Math.max(8, Math.ceil(half * 2 * res)),
+        sheet = () => {
+          const cv = document.createElement('canvas');
+          cv.width = cv.height = n;
+          return [cv, cv.getContext('2d')];
+        },
+        bake = (draw) => {
+          const [cv, x] = sheet();
+          x.setTransform(res, 0, 0, res, n / 2, n / 2);
+          draw(x, c, seed(sd + L.i), L);
+          if (px * res <= 0.4) return cv;
+          // a few half-pixel offsets add up to a soft disc, on any browser
+          const [out, y] = sheet(),
+            k = 16;
+          y.globalCompositeOperation = 'lighter';
+          y.globalAlpha = 1 / k;
+          for (let i = 0; i < k; i++) {
+            const q = Math.sqrt((i + 0.5) / k) * px * res,
+              a = i * 2.39996;
+            y.drawImage(cv, q * Math.cos(a), q * Math.sin(a));
           }
-          y.drawImage(cv, q * Math.cos(a), q * Math.sin(a));
-        }
-      }
-      return { ...L, cv: out, c };
+          return out;
+        };
+      return { ...L, half, cv: bake(drawFrame), lit: bake(drawLight), c };
     });
   }
   paint() {
@@ -428,39 +318,60 @@ export class FuiRotor extends FuiElement {
     fog.addColorStop(1, rgba(c.ink, 0));
     x.fillStyle = fog;
     x.fillRect(0, 0, W, H);
+    const at = this._tex.map((L) => {
+      const k = (L.z * 90 + 12) * S,
+        wave = this.get('spin') ? 0.09 * Math.sin(this._tm * 0.5 - L.i * 0.45) : 0;
+      return {
+        x: cx - px * k,
+        y: cy - py * k,
+        a: L.turn + this._tm * 0.04 + wave + this._kick * (1 - L.i / COUNT),
+      };
+    });
+    // three cords run up the corners
+    for (let i = 0; i < COUNT - 1; i++) {
+      const A = at[i],
+        B = at[i + 1],
+        Ra = FRAMES[i].R * CORNER * S,
+        Rb = FRAMES[i + 1].R * CORNER * S;
+      x.beginPath();
+      for (let k = 0; k < 3; k++)
+        for (const o of [-0.05, 0.05]) {
+          const t = (k * TAU) / 3 + o;
+          x.moveTo(A.x + Ra * Math.cos(A.a + t), A.y + Ra * Math.sin(A.a + t));
+          x.lineTo(B.x + Rb * Math.cos(B.a + t), B.y + Rb * Math.sin(B.a + t));
+        }
+      x.lineWidth = Math.max(1, FRAMES[i].R * 0.012 * S);
+      x.strokeStyle = rgba(c.ink, 0.5 - 0.3 * FRAMES[i].z);
+      x.stroke();
+    }
     x.globalCompositeOperation = 'lighter';
+    const level = this._lv * COUNT;
     this._tex.forEach((L, i) => {
-      const a = this._tm * L.turn + this._kick * (i % 2 ? 1 : -1) * (0.12 + i * 0.03) + i * 0.37,
-        k = L.z * 90 * S;
+      const h = L.half * S,
+        lit = clamp(level - i, 0, 1);
       x.save();
-      x.translate(cx - px * k - px * 14 * S, cy - py * k - py * 14 * S);
-      x.rotate(a);
-      x.globalAlpha = i === 0 ? 0.7 : 1;
-      x.drawImage(L.cv, -L.R * S, -L.R * S, L.R * 2 * S, L.R * 2 * S);
+      x.translate(at[i].x, at[i].y);
+      x.rotate(at[i].a);
+      x.drawImage(L.cv, -h, -h, h * 2, h * 2);
+      if (lit) {
+        x.globalAlpha = lit;
+        x.drawImage(L.lit, -h, -h, h * 2, h * 2);
+      }
       x.restore();
     });
-    x.globalCompositeOperation = 'source-over';
+    // the ember at the bottom
     x.save();
-    x.translate(cx - px * 10 * S, cy - py * 10 * S);
+    x.translate(at[0].x, at[0].y);
+    x.rotate(at[0].a - 0.16);
     x.scale(S, S);
-    x.beginPath();
-    for (let i = 0; i < 6; i++) x.lineTo(27 * Math.cos((i * TAU) / 6), 25 * Math.sin((i * TAU) / 6));
-    x.closePath();
-    x.fillStyle = rgba(c.hot, 0.96);
-    x.fill();
-    x.beginPath();
-    x.lineWidth = 2.6;
-    x.strokeStyle = rgba(c.sf, 1);
-    const t = String(clamp(Math.round(this.get('number')), 0, 99)).padStart(2, '0');
-    [...t].forEach((ch, i) => {
-      for (const p of glyphLines(ch))
-        p.forEach(([u, v], k) => {
-          const q = [(i ? 3 : -14) + u * 2.75, (v - 3) * 2.9];
-          if (k) x.lineTo(...q);
-          else x.moveTo(...q);
-        });
-    });
-    x.stroke();
+    const glow = x.createRadialGradient(0, 0, 0, 0, 0, 62);
+    glow.addColorStop(0, rgba(c.hot, 0.5));
+    glow.addColorStop(1, rgba(c.hot, 0));
+    x.fillStyle = glow;
+    x.fillRect(-62, -62, 124, 124);
+    x.globalCompositeOperation = 'source-over';
+    line(x, 25, 0, 2, rgba(c.ink, 0.9));
+    piece(x, 14, -14, 0, 0, TAU, rgba(c.hot, 1));
     x.restore();
     // shade: the far corners fall away
     const vg = x.createRadialGradient(cx, cy, H * 0.3, cx, cy, W * 0.62);

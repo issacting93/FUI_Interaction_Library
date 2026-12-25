@@ -1,7 +1,7 @@
-/* The memory rotor as a component: a six-lens memory gimbal carried in front of a deep rotor, with its own dark lens and film.
+/* The memory rotor as a component: a six-lens memory gimbal carried in the mouth of a deep, twisting well, with its own dark lens and film.
    The machine keeps its state in the model, so every element builds its own. */
 import * as THREE from '../../vendor/three.module.min.js';
-import { TAU, EYE, rng, Mesher, polar, buildStages, buildFrame } from './parts.js';
+import { TAU, EYE, COUNT, TWIST, buildFrames, rod, ember } from './well.js';
 import { buildGimbal } from './gimbal.js';
 
 export const single = true;
@@ -13,154 +13,80 @@ export const live = (make, V) => make(V);
 
 function machine(renderer, V, el) {
   const still = V.still;
-  /* ---------- etched pattern on the leaves: traces, pads and part numbers ---------- */
-  function etching() {
-    const N = 1024,
-      c = document.createElement('canvas'),
-      x = c.getContext('2d'),
-      R = rng(9);
-    c.width = c.height = N;
-    x.fillStyle = '#6a6a6a';
-    x.fillRect(0, 0, N, N);
-    for (let q = 0; q < 4; q++) {
-      const ox = (q % 2) * 512,
-        oy = (q >> 1) * 512;
-      x.save();
-      x.beginPath();
-      x.rect(ox, oy, 512, 512);
-      x.clip();
-      x.translate(ox, oy);
-      for (let i = 0; i < 26; i++) {
-        const g = R() < 0.5 ? 60 : 140;
-        x.fillStyle = `rgba(${g},${g},${g},.28)`;
-        x.fillRect(R() * 480, R() * 480, 20 + R() * 170, 8 + R() * 70);
-      }
-      x.lineWidth = 2.5;
-      for (let i = 0; i < 34; i++) {
-        let a = R() * 512,
-          b = R() * 512;
-        x.strokeStyle = `rgba(235,235,235,${0.18 + R() * 0.5})`;
-        x.beginPath();
-        x.moveTo(a, b);
-        for (let k = 0; k < 4; k++) {
-          const d = 24 + R() * 110,
-            s = R() < 0.5 ? -1 : 1;
-          if (k % 2) {
-            a += d * 0.3;
-            b += d * 0.3 * s;
-          } else if (R() < 0.7) a += d;
-          else b += d * s;
-          x.lineTo(a, b);
-        }
-        x.stroke();
-        x.fillStyle = 'rgba(240,240,240,.6)';
-        x.fillRect(a - 4, b - 4, 8, 8);
-      }
-      for (let i = 0; i < 60; i++) {
-        x.fillStyle = `rgba(20,20,20,${0.2 + R() * 0.4})`;
-        x.fillRect(R() * 512, R() * 512, 3 + R() * 16, 3 + R() * 6);
-      }
-      x.font = '600 30px monospace';
-      x.fillStyle = 'rgba(245,245,245,.6)';
-      for (let i = 0; i < 7; i++) x.fillText(String(Math.floor(R() * 900 + 100)), R() * 440, 40 + R() * 450);
-      x.restore();
-    }
-    const t = new THREE.CanvasTexture(c);
-    t.generateMipmaps = true;
-    t.minFilter = THREE.LinearMipmapLinearFilter;
-    t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-    return t;
-  }
-
-  /* ---------- materials: one shader for metal, one for the leaves ---------- */
-  const U = { time: { value: 0 }, power: { value: 1 }, etch: { value: etching() } };
-  const VERT = `attribute vec4 mat; varying vec4 vM; varying vec3 vN, vW, vL; varying vec2 vU;
-void main(){ vM=mat; vU=uv; vL=position; vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vN=mat3(modelMatrix)*normal; gl_Position=projectionMatrix*viewMatrix*w; }`;
-  const LIGHT = `
+  /* ---------- one shader for the metal ---------- */
+  const U = { time: { value: 0 } },
+    warm = 'vec3(1.,.47,.16)';
+  const metal = (lit = 1) =>
+    new THREE.ShaderMaterial({
+      uniforms: { ...U, lit: { value: lit } },
+      side: THREE.DoubleSide,
+      vertexShader: `attribute vec4 mat; varying vec4 vM; varying vec3 vN, vW, vL;
+void main(){ vM=mat; vL=position; mat4 m=modelMatrix;
+#ifdef USE_INSTANCING
+ m=modelMatrix*instanceMatrix;
+#endif
+ vec4 w=m*vec4(position,1.); vW=w.xyz; vN=mat3(m)*normal; gl_Position=projectionMatrix*viewMatrix*w; }`,
+      fragmentShader: `uniform float time,lit; varying vec4 vM; varying vec3 vN,vW,vL;
 float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float bar(float x,float c,float w){ return smoothstep(w,w*.35,abs(x-c)); }
-/* a dark studio: one large overhead softbox, two strips, a low rim behind */
-float studio(vec3 r){ float e=.035+.05*max(r.y,0.); e+=1.5*bar(r.y,.66,.24)*bar(r.x,-.2,.75); e+=1.1*bar(r.x,-.82,.13)*step(-.9,r.y); e+=.8*bar(r.x,.86,.08); e+=.5*bar(r.y,-.72,.12)*bar(r.x,.2,.6); e+=.16*smoothstep(.55,1.,r.z); return e; }
-/* the light in the picture comes from the hub and dies away with distance */
-float core(vec3 p){ float d=length(p.xy)*.95+max(p.z,0.)*.22; return .16+1.04/(1.+pow(d/1.25,3.2)); }`;
-  const solidMat = new THREE.ShaderMaterial({
-    uniforms: U,
-    vertexShader: VERT,
-    side: THREE.DoubleSide,
-    fragmentShader: `uniform float time,power; varying vec4 vM; varying vec3 vN,vW,vL; varying vec2 vU; ${LIGHT}
-void main(){ vec3 n=normalize(vN), v=normalize(cameraPosition-vW); if(!gl_FrontFacing) n=-n; float nv=max(dot(n,v),0.); vec3 r=reflect(-v,n);
- float grain=hash(floor(vec2(length(vL.xy)*420.,vL.z*300.)))*.5+hash(floor(vL.xy*160.))*.5; float f=mix(.35,1.,pow(1.-nv,4.));
- float key=max(dot(n,normalize(vec3(-.45,.7,.6))),0.), back=max(dot(n,normalize(vec3(.5,-.25,-.8))),0.); float c=core(vW);
- float L=vM.x*(key*.55+back*.3+.1+.5*max(n.z,0.)*c)*(.86+.28*grain); L*=.35+.9*c; L+=vM.z*f*studio(r)*(.35+.65*c)*(.75+.5*grain)*(.25+vM.x); L+=vM.y*(.3+.85*c)*power*(.8+.2*nv);
- gl_FragColor=vec4(vec3(L)*mix(vec3(.80,.93,1.),vec3(1.,1.,.97),smoothstep(0.,.6,L)),1.); }`,
-  });
-  const LEAF = `uniform float time,power; uniform sampler2D etch; varying vec4 vM; varying vec3 vN,vW,vL; varying vec2 vU; ${LIGHT}
-void main(){ vec3 n=normalize(vN), v=normalize(cameraPosition-vW); if(!gl_FrontFacing) n=-n; float nv=abs(dot(n,v)); vec3 r=reflect(-v,n);
- float e=texture2D(etch,vU).r; vec2 g=vL.xy*150., fw=fwidth(g); float k=clamp(1.4-max(fw.x,fw.y)*1.6,0.,1.); vec2 s=.5+.5*sin(g*6.2832*.5); float weave=mix(.8,.55+.5*s.x*s.y+.12*s.x,k);
- float c=core(vW), glint=studio(r)*mix(.25,.9,pow(1.-nv,3.)); float pulse=1.+.35*sin(time*.6+vM.w*40.)*step(.5,fract(vM.w*7.3));
- float L=vM.x*(.04+2.3*e*e*e+.16*e)*weave*(.4+.75*c)*pulse; L+=glint*(.12+.3*vM.x)*(.4+.6*c); L+=vM.y*(.05+.42*vM.x)*(.35+.65*c);
- float a=mix(.34,.72,pow(1.-nv,2.))+vM.y*.2; gl_FragColor=vec4(vec3(L)*vec3(.86,.97,.98),a); }`;
-  const leafMat = new THREE.ShaderMaterial({
-    uniforms: U,
-    vertexShader: VERT,
-    fragmentShader: LEAF,
-    side: THREE.DoubleSide,
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.CustomBlending,
-    blendEquation: THREE.AddEquation,
-    blendSrc: THREE.OneFactor,
-    blendDst: THREE.OneMinusSrcAlphaFactor,
-  });
-  // second visit to the leaves writes depth only, so the lens can blur them by their own distance
-  const depthMat = new THREE.ShaderMaterial({
-    vertexShader: 'void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: 'void main(){gl_FragColor=vec4(1.);}',
-    side: THREE.DoubleSide,
-    colorWrite: false,
-    transparent: true,
-  });
+/* a dark studio: a softbox overhead, a strip each side, a low rim behind */
+float studio(vec3 r){ float e=.05+.07*max(r.y,0.); e+=1.6*bar(r.y,.62,.26)*bar(r.x,-.2,.8); e+=1.2*bar(r.x,-.8,.15); e+=.9*bar(r.x,.84,.1); e+=.5*bar(r.y,-.7,.14)*bar(r.x,.2,.6); e+=.14*smoothstep(.55,1.,r.z); return e; }
+void main(){ vec3 n=normalize(vN), v=normalize(cameraPosition-vW); if(dot(n,v)<0.) n=-n; float nv=dot(n,v); vec3 r=reflect(-v,n);
+ float grain=.88+.24*hash(floor(vec2(atan(vL.y,vL.x)*700.,length(vL.xy)*30.)));
+ float f=mix(.4,1.,pow(1.-nv,4.)), key=max(dot(n,normalize(vec3(-.45,.7,.6))),0.), back=max(dot(n,normalize(vec3(.5,-.25,-.8))),0.);
+ /* light wells up from the bottom, and there is a little everywhere */
+ float up=.42+.9/(1.+pow(length(vW.xy)/1.5,3.)), d=vM.x*(key*.6+back*.25+.12)*grain*up, s=vM.z*f*studio(r)*(.25+vM.x)*grain*(.45+.6*up);
+ vec3 c=mix(vec3(.80,.90,1.),vec3(1.25,.66,.42),vM.w)*(d+s);
+ /* a lit edge also warms the metal beside it */
+ c+=${warm}*vM.y*(.03+lit*1.5*(.75+.25*nv)); c+=${warm}*lit*.1*vM.x*max(0.,-dot(n,normalize(vec3(vW.xy,0.)+1e-4)));
+ gl_FragColor=vec4(c,1.); }`,
+    });
 
-  /* ---------- scene ---------- */
+  /* ---------- the well ---------- */
   const scene = new THREE.Scene(),
     cam = new THREE.PerspectiveCamera(40, 1, 0.05, 60),
-    stages = buildStages(),
-    root = new THREE.Group();
+    root = new THREE.Group(),
+    frames = buildFrames();
   scene.add(root);
-  for (const s of stages) {
-    s.g = new THREE.Group();
-    s.g.add(new THREE.Mesh(s.solid, solidMat));
-    s.a = 0;
-    s.v = 0;
-    root.add(s.g);
-    if (s.leaves) {
-      const a = new THREE.Mesh(s.leaves, leafMat),
-        b = new THREE.Mesh(s.leaves, depthMat);
-      a.renderOrder = 1;
-      b.renderOrder = 50;
-      s.g.add(a, b);
-      s.leaf = a;
-    }
+  for (const f of frames) {
+    f.mesh = new THREE.Mesh(f.geometry, metal(0));
+    f.a = 0;
+    root.add(f.mesh);
   }
-  const frame = new THREE.Mesh(buildFrame(), solidMat);
-  root.add(frame);
-  let value = 55,
-    num = null;
-  function setValue(v) {
-    value = (v + 100) % 100;
-    if (num) {
-      num.geometry.dispose();
-      stages[0].g.remove(num);
-    }
-    const M = new Mesher(),
-      s = (EYE + 0.62) / EYE;
-    [...String(value).padStart(2, '0')].forEach((c, i) =>
-      M.glyph(new THREE.Matrix4().makeTranslation((i - 0.5) * 0.062, 0, 0.059), c, 0.075, [0.01, 0, 0.1, 0], 0.16),
-    );
-    num = new THREE.Mesh(M.geometry(s), solidMat);
-    stages[0].g.add(num);
+  const bead = new THREE.Mesh(ember(), metal(1));
+  root.add(bead);
+  // three spirals of rods join the corners, and follow them as the frames turn
+  const rods = new THREE.InstancedMesh(rod(), metal(0), 3 * (COUNT - 1)),
+    from = new THREE.Vector3(),
+    to = new THREE.Vector3(),
+    size3 = new THREE.Vector3(),
+    q = new THREE.Quaternion(),
+    m4 = new THREE.Matrix4(),
+    ahead = new THREE.Vector3(0, 0, 1);
+  rods.frustumCulled = false;
+  root.add(rods);
+  function join() {
+    for (let i = 0; i < COUNT - 1; i++)
+      for (let k = 0; k < 3; k++) {
+        const a = frames[i],
+          b = frames[i + 1],
+          t = (k * TAU) / 3;
+        from.set(a.corner * Math.cos(a.a + t), a.corner * Math.sin(a.a + t), a.mesh.position.z);
+        to.set(b.corner * Math.cos(b.a + t), b.corner * Math.sin(b.a + t), b.mesh.position.z);
+        to.sub(from);
+        const l = to.length(),
+          w = 0.009 + 0.0012 * i;
+        q.setFromUnitVectors(ahead, to.divideScalar(l));
+        rods.setMatrixAt(i * 3 + k, m4.compose(from, q, size3.set(w, w, l)));
+      }
+    rods.instanceMatrix.needsUpdate = true;
   }
-  setValue(55);
+  /** Light the frames from the bottom: 0 none, 99 all of them. */
+  let level = el.get('number') / 99;
+  const light = () =>
+    frames.forEach((f, i) => {
+      f.mesh.material.uniforms.lit.value = Math.min(1, Math.max(0, level * COUNT - i));
+    });
 
   /* ---------- the memory gimbal, carried in front of the hub ---------- */
   const GZ = 1.75,
@@ -174,30 +100,19 @@ void main(){ vec3 n=normalize(vN), v=normalize(cameraPosition-vW); if(!gl_FrontF
   });
   gim.holder.scale.setScalar(GS);
   gim.holder.position.z = GZ;
-  const struts = (() => {
-    const S = new Mesher(),
-      k = (z) => (EYE - z) / EYE;
-    for (let i = 0; i < 6; i++) {
-      const t = ((i + 0.5) / 6) * TAU,
-        c = Math.cos(t),
-        sn = Math.sin(t),
-        p = (r, z) => [r * c, r * sn, z];
-      S.wire(
-        new THREE.Matrix4(),
-        [p(2.2 * GS, GZ - 0.5 * GS), p(2.9 * GS, GZ - 0.9 * GS), p(2.31 * k(1.8), 1.8)],
-        0.016,
-        [0.2, 0, 0.9],
-        0.1,
-        8,
-      );
-      for (const [r, z] of [
-        [2.2 * GS, GZ - 0.5 * GS],
-        [2.31 * k(1.8), 1.8],
-      ])
-        S.box(polar(t, r, z), -0.035, 0.035, -0.04, 0.04, -0.035, 0.035, [0.55, 0.16, 0.6]);
-    }
-    return new THREE.Mesh(S.geometry(), solidMat);
-  })();
+  // six rods carry the gimbal back into the well
+  const struts = new THREE.InstancedMesh(rod(), metal(0), 6);
+  for (let i = 0; i < 6; i++) {
+    const t = ((i + 0.5) / 6) * TAU;
+    struts.setMatrixAt(
+      i,
+      m4.compose(
+        from.set(2.2 * GS * Math.cos(t), 2.2 * GS * Math.sin(t), -0.6),
+        q.identity(),
+        size3.set(0.016, 0.016, GZ - 0.5 * GS + 0.6),
+      ),
+    );
+  }
   root.add(struts);
 
   /* ---------- lens and film ---------- */
@@ -373,30 +288,11 @@ void main(){ vec3 n=normalize(vN), v=normalize(cameraPosition-vW); if(!gl_FrontF
     now = { ...VIEWS.front };
   let clock = 0,
     kick = 0,
+    turned = 0,
     idle = 0,
     view = el.get('view');
   Object.assign(want, VIEWS[view]);
   Object.assign(now, want);
-  const GEAR = {
-    hub: 0,
-    fine: -1.5,
-    inner: 1,
-    tiles: -6 / 7,
-    outerhoops: 0.75,
-    scale1: -0.5,
-    leaves1: 0.5,
-    arc: -0.4,
-    heroes: 0.25,
-    leaves2: -0.3,
-    scale2: 0.25,
-    loom: -0.2,
-    leaves3: 0.15,
-    rim: -0.1,
-  };
-  const gear = () =>
-    stages.forEach((s) => {
-      s.g.rotation.z = s.a + gim.S.ring * (GEAR[s.id] || 0);
-    });
   function step(dt) {
     const still = V.still,
       spin = still ? 0 : el.get('spin');
@@ -406,32 +302,40 @@ void main(){ vec3 n=normalize(vN), v=normalize(cameraPosition-vW); if(!gl_FrontF
     if (view !== 'project') gim.setUser(el.get('lens'));
     gim.S.run = el.get('run') && !still;
     gim.holder.visible = struts.visible = el.get('core') === 'memory';
-    if (!gim.holder.visible && view === 'front') Object.assign(want, { focus: 0.24, aper: 0.6 });
+    if (!gim.holder.visible && view === 'front') Object.assign(want, { focus: -1.2, aper: 0.36 });
     const k = 1 - Math.exp(-dt * 5.2);
     for (const i in now) now[i] += (want[i] - now[i]) * k;
     clock += dt * spin;
     idle += dt;
     U.time.value += dt;
     kick *= Math.exp(-dt * 2.6);
-    stages.forEach((s, i) => {
-      s.a += (s.spin * spin + (i % 2 ? 1 : -1) * kick * (0.9 - i * 0.04)) * dt * (i ? 1 : 0);
-    });
-
+    turned += kick * dt;
+    level += (el.get('number') / 99 - level) * (still ? 1 : 1 - Math.exp(-dt * 5));
+    light();
     gim.S.expGoal = gim.cl(want.spread / 1.6);
     gim.S.look = view === 'project' ? 'project' : 'object';
     gim.step(dt);
-    gear();
     place();
   }
   function place() {
     const e = 1 + now.spread,
       still = V.still,
       dist = now.dist * V.zoom;
-    stages.forEach((s) => {
-      s.g.position.z = s.z * e;
-      if (s.leaf) s.leaf.renderOrder = 1;
+    frames.forEach((f, i) => {
+      // the twist breathes: a slow wave runs up the well, and the deep frames follow the lens ring the most
+      const deep = 1 - i / COUNT;
+      f.a =
+        i * TWIST +
+        clock * 0.03 +
+        0.2 * Math.sin(clock * 0.34 - i * 0.3) -
+        gim.S.ring * deep * 0.9 +
+        turned * (0.3 + deep);
+      f.mesh.rotation.z = f.a;
+      f.mesh.position.z = f.z * e;
     });
-    frame.scale.z = e;
+    bead.position.z = frames[0].z * e - 0.35;
+    bead.rotation.z = frames[0].a - TWIST;
+    join();
     struts.scale.z = e;
     gim.holder.position.z = GZ * e;
     const sway = view === 'front' && !still ? Math.min(1, idle / 3) : 0,
@@ -448,13 +352,6 @@ void main(){ vec3 n=normalize(vN), v=normalize(cameraPosition-vW); if(!gl_FrontF
     lens.aper.value = now.aper;
     pFilm.uniforms.vig.value = now.vig;
     pFilm.uniforms.gain.value = now.gain;
-    // leaves blend correctly only when the far ones are drawn first
-    stages
-      .filter((s) => s.leaf)
-      .sort((a, b) => cam.position.distanceTo(b.g.position) - cam.position.distanceTo(a.g.position))
-      .forEach((s, i) => {
-        s.leaf.renderOrder = 1 + i;
-      });
   }
 
   /* ---------- touch ---------- */
@@ -476,7 +373,7 @@ void main(){ vec3 n=normalize(vN), v=normalize(cameraPosition-vW); if(!gl_FrontF
     gim.S.iris = 1;
     gim.S.mix = 1;
   }
-  setValue(el.get('number'));
+  light();
   size();
   place();
   return {
@@ -490,7 +387,6 @@ void main(){ vec3 n=normalize(vN), v=normalize(cameraPosition-vW); if(!gl_FrontF
     },
     sound: (on) => gim.sound(on),
     set(name) {
-      if (name === 'number') setValue(el.get('number'));
       if (name === 'view') idle = 0;
     },
     down(p) {
@@ -533,7 +429,7 @@ void main(){ vec3 n=normalize(vN), v=normalize(cameraPosition-vW); if(!gl_FrontF
         if (d) gim.advance(d);
       } else if (gim.holder.visible) gim.advance();
       else {
-        el.value = (el.get('value') + 1) % 100;
+        el.number = (el.get('number') + 9) % 100;
         kick = 2.4;
       }
     },

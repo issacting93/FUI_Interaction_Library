@@ -3,7 +3,7 @@ import { Fui3D, VIEW, GROUND, sized } from '../core/three-element.js';
 
 export class FuiArmouredRotor extends Fui3D {
   static label =
-    'The deep rotor in armour plate. Press Enter to step the number on the hub; drag or use the arrow keys to turn it.';
+    'A rotor of armour-plated rings. Press Enter to step the number on the hub; drag or use the arrow keys to turn it.';
   static piece = () => import('../three/plated/piece.js');
   static drive = 'spread'; // the number on the hub is too small to read as a value
   static meta = {
@@ -11,7 +11,7 @@ export class FuiArmouredRotor extends Fui3D {
     category: 'machine',
     job: 'hero',
     summary:
-      'The deep rotor rebuilt in hard-surface armour plate, as bone or gilded metal. Rings turn at their own speeds and the hub steps its number on a tap.',
+      'Concentric rings in hard-surface armour plate, as bone or gilded metal. Rings turn at their own speeds and the hub steps its number on a tap.',
     example: '<fui-armoured-rotor></fui-armoured-rotor>',
     props: {
       view: {

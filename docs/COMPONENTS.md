@@ -1024,7 +1024,7 @@ Import: `src/objects/aquarium.js`
 
 ### `<fui-memory-rotor>`
 
-The deep rotor in true 3D: numeral rings, etched leaves and wire hoops at their own depths, driven by a six-lens memory gimbal. Drag the lens ring and every ring turns with it; tap to advance. The project view throws the memory into the air as light. Set core to hub for the rotor alone.
+The deep rotor in true 3D: a well of eighteen three-lobed steel frames, each turned a little further than the last, with a six-lens memory gimbal in its mouth. Light climbs the frames as number rises. Drag the lens ring and the deep frames turn with it; tap to advance. The project view throws the memory into the air as light. Set core to hub for the well alone.
 
 Import: `src/objects/memory-rotor.js`
 
@@ -1037,12 +1037,12 @@ Import: `src/objects/memory-rotor.js`
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `view` | front / angle / side / gimbal / project | "front" | Where the camera stands. |
-| `core` | memory / hub | "memory" | The memory gimbal, or the plain counting hub. |
-| `spread` | number 0 to 1 | 0 | Pull the stages apart along the axis. |
+| `core` | memory / hub | "memory" | The memory gimbal, or the open well. |
+| `spread` | number 0 to 1 | 0 | Pull the frames apart along the axis. |
 | `lens` | number 0 to 1 | 0.5 | Focus of the memory. The middle is sharp. |
-| `spin` | number 0 to 5 | 1 | How fast the stages turn. |
+| `spin` | number 0 to 5 | 1 | How fast the well turns. |
 | `run` | boolean | false | Advance through the lenses without stopping. |
-| `number` | number 0 to 99 | 55 | The number on the hub. |
+| `number` | number 0 to 99 | 55 | How far up the light has climbed. |
 | `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
 | `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
 | `zoom` | number 0.6 to 3 | 1 | Size in its box. |
@@ -1053,7 +1053,7 @@ Import: `src/objects/memory-rotor.js`
 
 ### `<fui-armoured-rotor>`
 
-The deep rotor rebuilt in hard-surface armour plate, as bone or gilded metal. Rings turn at their own speeds and the hub steps its number on a tap.
+Concentric rings in hard-surface armour plate, as bone or gilded metal. Rings turn at their own speeds and the hub steps its number on a tap.
 
 Import: `src/objects/armoured-rotor.js`
 
@@ -1081,7 +1081,7 @@ Import: `src/objects/armoured-rotor.js`
 
 ### `<fui-brass-rotor>`
 
-A champagne-gold horological rotor: fourteen black-backed clamps, a gear band, glass ring, numeral dials and a tourbillon centre. It unlocks, moves on one place and locks. Tap a clamp to hold it open.
+The winding weight of a watch, made large: a half-moon of slotted brass swings round an open movement of meshing wheels, blued screws, rubies and a beating balance. Tap to push the weight; it swings and settles, and the wheels wind.
 
 Import: `src/objects/brass-rotor.js`
 
@@ -1094,9 +1094,9 @@ Import: `src/objects/brass-rotor.js`
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `view` | front / angle / side / close | "front" | Where the camera stands. |
-| `run` | boolean | true | Index by itself. |
+| `run` | boolean | true | Swing by itself. |
 | `spread` | number 0 to 1 | 0 | Pull the layers apart along the axis. |
-| `sound` | boolean | false | Ticks and clunks. A browser plays them only after a click on the page. |
+| `sound` | boolean | false | Ticks and a soft whirr. A browser plays them only after a click on the page. |
 | `ground` | none / studio | "none" | None lets the page show through; studio adds the lit backdrop it was designed on. |
 | `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
 | `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
@@ -1279,7 +1279,7 @@ Import: `src/objects/eclipse.js`
 
 ### `<fui-rotor>`
 
-A deep radial machine seen down its axis: leaf plates, hooked wires, rings of digits and bright couplings, sharp at the hub and out of focus toward the viewer. Moving the pointer shifts the layers; number is the figure at the hub, and changing it kicks every ring round.
+A twisting well seen from its mouth: fourteen three-lobed frames, each turned a little further than the last, sharp at the bottom and out of focus toward the viewer. Light climbs the frames as number rises. Moving the pointer shifts the depths, and changing number twists the well.
 
 Import: `src/objects/rotor.js`
 
@@ -1291,12 +1291,12 @@ Import: `src/objects/rotor.js`
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `number` | number 0 to 99 | 55 | The number at the hub. |
-| `seed` * | string | "R1" | Which plates are lit, and the digits. |
-| `focus` | number 0 to 1 | 0 | Which depth is sharp, 0 the hub to 1 the nearest plates. |
+| `number` | number 0 to 99 | 55 | How far up the light has climbed. |
+| `seed` * | string | "R1" | What hangs on each frame. |
+| `focus` | number 0 to 1 | 0 | Which depth is sharp, 0 the bottom to 1 the nearest frame. |
 | `blur` | number 0 to 2 | 1 | How soft the rest gets. |
 | `zoom` | number 0.4 to 2 | 1 | Size. |
-| `spin` | boolean | false | Turn the rings slowly against each other. |
+| `spin` | boolean | false | Turn the well slowly, with a wave running up the twist. |
 
 \* Redraws the texture, so the adjust panel applies it when you release the slider.
 

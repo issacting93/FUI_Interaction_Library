@@ -58,7 +58,7 @@ Nothing breaks: old names work and say so once in the console. The list is at th
 | Plated disc | `fui-plated-disc` |
 | Data ladder | `fui-data-ladder` |
 | Seraph reliquary | `fui-reliquary` |
-| Memory rotor, Deep rotor | `fui-memory-rotor` (`core="hub"` for the rotor alone) |
+| Memory rotor, Deep rotor | `fui-memory-rotor` (`core="hub"` for the well alone) |
 | Forge gimbal | `fui-forge-gimbal` |
 | Winged relic, Living relic | not in the library (removed 24 December 2026); they stay as artifacts |
 | Koi aquarium | `fui-aquarium` |

@@ -1,10 +1,10 @@
-// Brass rotor. Sizes are read off the concept image: 1 unit = 100 px of its 1024 px frame. +z faces the viewer.
+// The brass rotor: the winding weight of a self-winding watch, a heavy half moon that swings round an open movement.
+// Units are free; the weight reaches 4.7. +z faces the viewer. Angles run clockwise from twelve o'clock.
 import * as THREE from '../../vendor/three.module.min.js';
-import { Bag, PAL, solid, stud, circle, stroke, cut, join, off, pieces, BOLT, rng } from '../machines/panel.js';
-import { tube, turned } from '../machines/solid.js';
+import { Bag, PAL, solid, stud, circle, stroke, cut, join, off, pieces, BOLT } from '../machines/panel.js';
+import { tube } from '../machines/solid.js';
 export const TAU = Math.PI * 2;
 const none = () => [0, 0, 0];
-// angles are measured clockwise from twelve o'clock, like the drawing
 export const pol = (r, a) => [r * Math.sin(a), r * Math.cos(a)];
 const flat = (z) => (u, v, h) => [u, v, z + h];
 const put = (g, loops, z, T, slot, c = Math.min(0.02, T * 0.35), L = 0.09) => {
@@ -66,30 +66,7 @@ const screw = (g, x, y, z, r, slot = PAL.brass) => {
     0.3,
   );
 };
-// a local frame at angle a, radius r: x across, y outward
-const at = (r, a) => {
-  const [cx, cy] = pol(r, a),
-    c = Math.cos(a),
-    s = Math.sin(a);
-  return (x, y) => [cx + x * c + y * s, cy - x * s + y * c];
-};
-const poly = (F, pts) => pts.map(([x, y]) => F(x, y));
-const rrect = (x0, y0, x1, y1, r) => {
-  const p = [];
-  for (const [cx, cy, a] of [
-    [x1 - r, y1 - r, 0],
-    [x0 + r, y1 - r, 1],
-    [x0 + r, y0 + r, 2],
-    [x1 - r, y0 + r, 3],
-  ])
-    for (let i = 0; i <= 4; i++) {
-      const t = ((a + i / 4) * Math.PI) / 2;
-      p.push([cx + r * Math.cos(t), cy + r * Math.sin(t)]);
-    }
-  return p;
-};
-
-export function gear(r, teeth, depth, rim, spokes, hub, ph = 0) {
+function gear(r, teeth, depth, rim, spokes, hub, ph = 0) {
   const out = [];
   for (let i = 0; i < teeth; i++) {
     const a = ph + (i / teeth) * TAU,
@@ -119,558 +96,274 @@ export function gear(r, teeth, depth, rim, spokes, hub, ph = 0) {
   return holes.length ? cut([out], holes) : [out];
 }
 
-// one outer clamp in pieces that move: a black shield, two jaws, and the strap that bolts into the ring.
-// Drawn pointing outward along +y about its own centre.
-export const JAW = [0.24, -0.41]; // where a jaw pivots
-function clampBase() {
+/** A wedge of a ring from angle a0 to a1, with a radius that may change along it. */
+const sector = (r0, r1, a0, a1, n = 90) => {
+  const f = (r, t) => (typeof r === 'function' ? r(t) : r),
+    out = [];
+  for (let i = 0; i <= n; i++) out.push(pol(f(r1, i / n), a0 + ((a1 - a0) * i) / n));
+  for (let i = n; i >= 0; i--) out.push(pol(f(r0, i / n), a0 + ((a1 - a0) * i) / n));
+  return out;
+};
+const D = Math.PI / 180;
+
+/* ---------- the train: where each wheel sits, how many teeth it has, how high it runs ---------- */
+export const WHEELS = [
+  { id: 'barrel', x: -1.05, y: 0.62, r: 1.36, teeth: 68, z: -0.32, spokes: 0, slot: PAL.brass },
+  { id: 'second', x: 1.0, y: -0.02, r: 0.79, teeth: 39, z: -0.32, spokes: 5, slot: PAL.brass },
+  { id: 'third', x: 1.36, y: -1.32, r: 0.56, teeth: 28, z: -0.32, spokes: 4, slot: PAL.tooth },
+];
+const ESCAPE = [0.6, -0.98];
+export const BALANCE = { x: -0.42, y: -1.42, r: 0.96, z: 0.02 };
+
+/** The weight: half a moon, thick at the rim, hung from a bearing by three curved arms. At rest it hangs straight down. */
+function weight() {
   const g = new Bag(),
-    shield = [
-      [-0.4, -0.56],
-      [0.4, -0.56],
-      [0.62, -0.34],
-      [0.67, 0.3],
-      [0.5, 0.56],
-      [-0.5, 0.56],
-      [-0.67, 0.3],
-      [-0.62, -0.34],
-    ];
-  put(g, [shield], 0, 0.2, PAL.second, 0.05);
-  for (const pc of [off([shield], -0.045)]) put(g, cut(pc, off(pc, -0.022)), 0.2, 0.025, PAL.frame, 0.006);
-  put(g, [rrect(-0.2, -0.38, 0.2, 0.38, 0.04)], 0.2, 0.03, PAL.cast, 0.008); // what shows when the jaws part
-  for (const x of [-0.135, 0.135])
-    put(g, [rrect(x - 0.014, -0.3, x + 0.014, 0.32, 0.01)], 0.23, 0.015, PAL.glow, 0.003);
-  for (let i = 0; i < 6; i++)
-    put(g, [rrect(-0.1, -0.26 + i * 0.1, 0.1, -0.22 + i * 0.1, 0.008)], 0.23, 0.02, PAL.brass, 0.004);
+    lo = 92 * D,
+    hi = 268 * D;
+  // horns: both ends sweep in to a point
+  const swell = (t) => Math.sin(Math.PI * Math.min(1, Math.max(0, t))) ** 0.42,
+    inner = (t) => 3.98 - 1.02 * swell(t),
+    outer = (t) => 4.1 + 0.42 * swell(t),
+    body = sector(inner, outer, lo, hi);
+  // a fan of leaning slots, longest in the middle
+  const slots = [],
+    lean = 0.075;
+  for (let i = 0; i < 17; i++) {
+    const t = (i + 0.5) / 17,
+      a = lo + (hi - lo) * (0.1 + 0.8 * t),
+      len = 0.2 + 0.62 * Math.sin(Math.PI * t) ** 0.7,
+      p = [];
+    for (let k = 0; k <= 8; k++) p.push(pol(3.66 - len / 2 + (len * k) / 8, a + lean * (0.5 - k / 8) * len));
+    slots.push(p);
+  }
+  const holes = stroke(slots, 0.15, true);
+  put(g, cut([body], holes), 0.42, 0.24, PAL.main, 0.05);
+  // the floor behind the slots, in dark oxide, and a bright lip round each one
+  put(g, off([body], -0.09), 0.36, 0.06, PAL.cast, 0.01);
+  put(g, cut(off(holes, 0.035, true), holes), 0.65, 0.025, PAL.brass, 0.008);
+  // a line graved just inside the edge, and a row of pin holes under the rim
+  put(g, cut(off([body], -0.1), off([body], -0.125)), 0.652, 0.012, PAL.under, 0.002);
+  for (let i = 0; i < 52; i++) {
+    const t = 0.07 + (0.86 * i) / 51;
+    disc(g, ...pol(outer(t) - 0.19, lo + (hi - lo) * t), 0.652, 0.022, 0.01, i % 4 ? PAL.under : PAL.pale, 10);
+  }
+  // the heavy rim, a second metal keyed on in five lengths
+  put(g, [sector(4.3, 4.66, 107 * D, 253 * D, 120)], 0.32, 0.3, PAL.cast, 0.02);
+  for (let i = 0; i < 5; i++) {
+    const a0 = (107 + i * 29.3) * D,
+      a1 = a0 + 28.8 * D;
+    put(g, [sector(4.36, 4.7, a0, a1, 24)], 0.3, 0.5, PAL.pale, 0.06);
+    put(g, [sector(4.43, 4.47, a0 + 0.05, a1 - 0.05, 24)], 0.79, 0.02, PAL.frame, 0.006);
+    for (const a of [a0 + 0.045, a1 - 0.045]) screw(g, ...pol(4.6, a), 0.8, 0.05, PAL.frame);
+  }
+  // a graved scale along the inner edge
+  for (let i = 0; i <= 60; i++) {
+    const t = 0.14 + (0.72 * i) / 60,
+      a = lo + (hi - lo) * t,
+      r = inner(t) + 0.07;
+    put(g, [sector(r, r + (i % 5 ? 0.06 : 0.12), a - 0.0035, a + 0.0035, 1)], 0.655, 0.014, PAL.under, 0.002);
+  }
+  // arms
+  const arm = (a, bend, w) => {
+    const p = [];
+    for (let k = 0; k <= 14; k++) p.push(pol(0.5 + (2.75 * k) / 14, a + bend * Math.sin((Math.PI * k) / 14)));
+    return stroke([p], w, true);
+  };
+  let arms = join(arm(128 * D, 0.2, 0.3), arm(232 * D, -0.2, 0.3));
+  arms = join(arms, arm(180 * D, 0, 0.2));
+  arms = join(arms, [circle(0, 0, 0.78, 60)]);
+  put(g, cut(arms, [circle(0, 0, 0.44, 48)]), 0.4, 0.17, PAL.main, 0.045);
+  put(g, off(cut(arms, [circle(0, 0, 0.8, 48)]), -0.075), 0.565, 0.02, PAL.cast, 0.006);
+  for (const a of [128, 180, 232]) screw(g, ...pol(3.14, a * D), 0.66, 0.075, PAL.frame);
+  // bearing: steel race and seven rubies
+  band(g, 0.44, 0.52, 0.57, 0.07, PAL.pale, 60);
+  band(g, 0.2, 0.27, 0.57, 0.07, PAL.pale, 48);
+  for (let i = 0; i < 7; i++) ruby(g, ...pol(0.355, (i / 7) * TAU), 0.52, 0.066);
   return g;
 }
-// the same part for the other hand
-function mirrored(a) {
-  const g = new Bag();
-  for (let i = 0; i < a.p.length; i += 9)
-    for (const q of [0, 6, 3]) {
-      const k = i + q;
-      g.p.push(-a.p[k], a.p[k + 1], a.p[k + 2]);
-      g.n.push(-a.n[k], a.n[k + 1], a.n[k + 2]);
-      g.t.push(a.t[k], a.t[k + 1], a.t[k + 2]);
-      g.b.push(0, 0, 0);
-    }
-  return g;
-}
-function clampJaw() {
-  const g = new Bag();
-  const win = [
-      [
-        [0.4, 0.34],
-        [0.14, 0.34],
-        [0.14, 0.02],
-        [0.26, -0.04],
-        [0.42, 0.12],
-      ],
-      [
-        [0.3, -0.2],
-        [0.15, -0.14],
-        [0.15, -0.34],
-      ],
+function ruby(g, x, y, z, r) {
+  stud(
+    g,
+    flat(z),
+    x,
+    y,
+    0,
+    [
+      [r, 0],
+      [r * 0.96, r * 0.5],
+      [r * 0.7, r * 0.86],
+      [0.0001, r],
     ],
-    half = [
-      [0.008, -0.43],
-      [0.3, -0.43],
-      [0.47, -0.25],
-      [0.5, 0.26],
-      [0.39, 0.42],
-      [0.008, 0.42],
-    ];
-  put(g, cut([half], win), 0.2, 0.11, PAL.main, 0.035, 0.07);
-  put(g, cut(off([win[0]], 0.035), [win[0]]), 0.31, 0.02, PAL.frame, 0.006);
-  for (const [x, y] of [
-    [0.4, -0.22],
-    [0.43, 0.34],
-  ])
-    screw(g, x, y, 0.31, 0.045);
-  screw(g, JAW[0], JAW[1], 0.31, 0.034, PAL.frame);
-  return g;
-}
-function clampStrap() {
-  const g = new Bag();
-  put(g, [rrect(-0.11, -0.72, 0.11, 0.24, 0.06)], 0.32, 0.1, PAL.main, 0.03);
-  put(g, [rrect(-0.045, -0.52, 0.045, 0.06, 0.03)], 0.42, 0.025, PAL.frame, 0.008);
-  g.add(
-    tube(
-      [
-        [-0.22, -0.55, 0.4],
-        [0.22, -0.55, 0.4],
-      ],
-      0.052,
-      { seg: 2, sides: 14 },
-    ),
-    PAL.brass,
+    20,
+    PAL.accent,
     none,
   );
-  for (const x of [-0.22, 0.22])
-    g.add(
-      tube(
-        [
-          [x - 0.02, -0.55, 0.4],
-          [x + 0.02, -0.55, 0.4],
-        ],
-        0.072,
-        { seg: 1, sides: 14 },
-      ),
-      PAL.frame,
-      none,
-    );
-  put(g, [rrect(-0.17, 0.2, 0.17, 0.36, 0.04)], 0.31, 0.09, PAL.main);
-  screw(g, 0, 0.28, 0.4, 0.045);
-  screw(g, 0, -0.38, 0.42, 0.045);
-  return g;
 }
-// the keeper on the board: a black seat, the gold U that lifts, and its latch
-function keeperSeat() {
-  const g = new Bag();
-  put(g, [rrect(-0.31, -0.34, 0.31, 0.34, 0.07)], 0, 0.07, PAL.second, 0.02);
-  put(g, [rrect(-0.16, -0.16, 0.16, 0.18, 0.03)], 0.07, 0.02, PAL.cast, 0.006);
-  for (const x of [-0.09, 0.09]) put(g, [rrect(x - 0.02, -0.09, x + 0.02, 0.11, 0.015)], 0.09, 0.02, PAL.glow, 0.004);
-  return g;
-}
-function keeperTop() {
-  const g = new Bag(),
-    slots = [
-      [
-        [-0.13, 0.14],
-        [-0.05, 0.14],
-        [-0.05, -0.12],
-        [-0.13, -0.12],
-      ],
-      [
-        [0.13, 0.14],
-        [0.05, 0.14],
-        [0.05, -0.12],
-        [0.13, -0.12],
-      ],
-    ];
-  put(
-    g,
-    cut(
-      [
-        [
-          [-0.26, -0.22],
-          [-0.16, -0.31],
-          [0.16, -0.31],
-          [0.26, -0.22],
-          [0.26, 0.25],
-          [0.17, 0.3],
-          [-0.17, 0.3],
-          [-0.26, 0.25],
-        ],
-      ],
-      slots,
-    ),
-    0.07,
-    0.1,
-    PAL.main,
-    0.032,
-    0.06,
-  );
-  for (const [x, y] of [
-    [-0.2, 0.23],
-    [0.2, 0.23],
-    [0, 0.22],
-  ])
-    screw(g, x, y, 0.17, 0.03);
-  return g;
-}
-function latch() {
-  const g = new Bag();
-  put(g, [rrect(-0.11, -0.27, 0.11, -0.18, 0.03)], 0.17, 0.035, PAL.brass, 0.01);
-  put(g, [rrect(-0.02, -0.2, 0.02, -0.02, 0.012)], 0.17, 0.03, PAL.pale, 0.008);
-  return g;
-}
-// a black circuit carrier; its four keys are pressed one after another
-function chip() {
-  const g = new Bag();
-  put(g, [rrect(-0.13, -0.36, 0.13, 0.36, 0.03)], 0, 0.09, PAL.second, 0.018);
-  for (let i = 0; i < 4; i++) {
-    const y = -0.26 + i * 0.165;
-    for (const x of [-1, 1])
-      for (let k = -1; k <= 1; k++)
-        put(
-          g,
-          [rrect(x * 0.098 - 0.018, y + k * 0.028 - 0.007, x * 0.098 + 0.018, y + k * 0.028 + 0.007, 0.003)],
-          0.09,
-          0.012,
-          PAL.brass,
-          0.002,
-        );
-  }
-  screw(g, 0, 0.33, 0.09, 0.024);
-  screw(g, 0, -0.33, 0.09, 0.024);
-  return g;
-}
-function chipKey() {
-  const g = new Bag();
-  put(g, [rrect(-0.075, -0.045, 0.075, 0.045, 0.012)], 0, 0.055, PAL.cast, 0.01);
-  put(g, [rrect(-0.045, -0.012, 0.045, 0.012, 0.006)], 0.055, 0.008, PAL.brass, 0.002);
-  return g;
-}
-function clip() {
-  const g = new Bag();
-  put(g, [rrect(-0.09, -0.05, 0.09, 0.05, 0.02)], 0, 0.05, PAL.pale, 0.012);
-  screw(g, -0.05, 0, 0.05, 0.022);
-  screw(g, 0.05, 0, 0.05, 0.022);
-  return g;
-}
-function runner() {
-  const g = new Bag();
-  put(g, [rrect(-0.09, -0.035, 0.09, 0.035, 0.02)], 0, 0.08, PAL.main, 0.015);
-  screw(g, 0, 0, 0.08, 0.026, PAL.frame);
-  return g;
-}
-function grip() {
-  const g = new Bag();
-  put(g, [rrect(-0.2, -0.075, 0.2, 0.075, 0.05)], 0, 0.1, PAL.main, 0.03);
-  put(g, [rrect(-0.13, -0.035, 0.13, 0.035, 0.025)], 0.1, 0.03, PAL.pale, 0.012);
-  for (const x of [-0.16, 0.16]) screw(g, x, 0, 0.1, 0.028);
-  return g;
-}
-function sleeper() {
-  const g = new Bag();
-  put(g, [rrect(-0.07, -0.1, 0.07, 0.1, 0.02)], 0, 0.07, PAL.second, 0.012);
-  screw(g, 0, 0.05, 0.07, 0.022);
-  put(g, [rrect(-0.03, -0.07, 0.03, -0.02, 0.008)], 0.07, 0.02, PAL.brass, 0.004);
-  return g;
-}
-// a shutter leaf, hung from its pivot at the origin and reaching inward
-function leaf() {
-  const g = new Bag();
-  put(
-    g,
-    [
-      [
-        [-0.035, 0.03],
-        [0.035, 0.03],
-        [0.1, -0.05],
-        [0.13, -0.13],
-        [0.1, -0.19],
-        [-0.02, -0.185],
-        [-0.12, -0.16],
-        [-0.13, -0.08],
-      ],
-    ],
-    0,
-    0.012,
-    PAL.main,
-    0.004,
-    0.05,
-  );
-  screw(g, 0, 0, 0.012, 0.018);
-  return g;
-}
-const knob = () => {
-  const g = new Bag();
-  disc(g, 0, 0, 0, 0.19, 0.1, PAL.main, 36);
-  ringStud(g, 0, 0, 0.1, 0.105, 0.165, 0.07, PAL.second, 36);
-  ringStud(g, 0, 0, 0.1, 0.055, 0.085, 0.09, PAL.brass, 28);
-  disc(g, 0, 0, 0.1, 0.05, 0.06, PAL.rubber);
-  for (let i = 0; i < 4; i++) screw(g, ...pol(0.135, (i / 4) * TAU + 0.8), 0.17, 0.016);
-  return g;
+/** A jewel in its gold setting. */
+const jewel = (g, x, y, z, r) => {
+  ringStud(g, x, y, z, r, r * 1.6, r * 0.45, PAL.brass, 30);
+  ruby(g, x, y, z, r);
 };
 
-export const CHAIN = { r: 3.34, n: 42, teeth: 20 },
-  WHEEL = { pitch: 0.885, teeth: 40, pinion: 8 },
-  STEPS = 14;
-// parts: { id, bag, z, layer (for opening), copies: [{ x, y, rot, a }] }; motion.js moves the ones that have an id
-export function build() {
-  const parts = [];
-  const part = (layer, z, o = {}) => {
-    const bag = new Bag();
-    parts.push({ bag, z, layer, copies: [{ x: 0, y: 0, rot: 0, a: 0 }], ...o });
-    return bag;
-  };
-  const around = (bag, layer, z, n, r, ph = 0, o = {}) =>
-    parts.push({
-      bag,
-      z,
-      layer,
-      copies: Array.from({ length: n }, (_, i) => {
-        const a = ph + (i / n) * TAU,
-          [x, y] = pol(r, a);
-        return { x, y, rot: -a, a };
-      }),
-      ...o,
-    });
-  const N = 14,
-    step = TAU / N,
-    PH = step / 2;
-  for (const [id, bag] of [
-    ['clampBase', clampBase()],
-    ['jawR', clampJaw()],
-    ['jawL', mirrored(clampJaw())],
-    ['strap', clampStrap()],
-  ])
-    around(bag, 0, -0.55, N, 4.47, PH, { id });
-  let g = part(0, -0.5);
-  band(g, 3.7, 3.9, 0, 0.2, PAL.main);
-  band(g, 3.62, 3.69, -0.02, 0.14, PAL.second);
-  for (let i = 0; i < 168; i++)
-    if (i % 4)
-      put(
-        g,
-        [
-          poly(at(3.8, (i / 168) * TAU), [
-            [-0.006, -0.04],
-            [0.006, -0.04],
-            [0.006, 0.04],
-            [-0.006, 0.04],
-          ]),
-        ],
-        0.2,
-        0.006,
-        PAL.rubber,
-        0.001,
-        0.3,
-      );
-  for (let i = 0; i < N * 2; i++) screw(g, ...pol(3.8, (i / (N * 2)) * TAU), 0.2, 0.038);
-  // one closed train of 42 equal wheels under the keepers: each really meshes with the next, so neighbours counter-turn
-  {
-    const n = N * 3,
-      pitch = CHAIN.r * Math.sin(Math.PI / n),
-      mod = (2 * pitch) / CHAIN.teeth;
-    for (const odd of [0, 1]) {
-      const bag = new Bag();
-      put(
-        bag,
-        gear(pitch + mod * 0.85, CHAIN.teeth, mod * 1.9, 0.035, odd ? 6 : 5, 0.075),
-        0,
-        0.055,
-        odd ? PAL.frame : PAL.brass,
-        0.01,
-        0.2,
-      );
-      disc(bag, 0, 0, 0.055, 0.055, 0.035, PAL.main, 16);
-      ringStud(bag, 0, 0, 0.055, 0.115, 0.135, 0.012, odd ? PAL.brass : PAL.frame, 24);
-      screw(bag, 0, 0, 0.09, 0.026);
-      around(bag, 1, -0.8, n / 2, CHAIN.r, (odd * TAU) / n, { id: odd ? 'chainB' : 'chainA' });
-    }
-  }
-  around(keeperSeat(), 2, -0.55, N, 3.35, PH);
-  around(keeperTop(), 2, -0.55, N, 3.35, PH, { id: 'keeper' });
-  around(latch(), 2, -0.55, N, 3.35, PH, { id: 'latch' });
-  around(chip(), 2, -0.6, N, 3.33, 0);
-  {
-    const bag = chipKey(),
-      copies = [];
-    for (let i = 0; i < N; i++)
-      for (let k = 0; k < 4; k++) {
-        const a = i * step,
-          [x, y] = at(3.33, a)(0, -0.26 + k * 0.165);
-        copies.push({ x, y, rot: -a, a, k, i });
-      }
-    parts.push({ bag, z: -0.51, layer: 2, id: 'key', copies });
-  }
-  // the glass ring's metal: gold bed, lit teeth
-  g = part(3, -0.36, { id: 'bed' });
-  band(g, 2.86, 3.04, 0, 0.22, PAL.main);
-  band(g, 2.915, 2.935, 0.22, 0.02, PAL.frame);
-  band(g, 2.62, 2.72, 0, 0.26, PAL.brass);
-  band(g, 2.655, 2.685, 0.26, 0.015, PAL.glow);
-  band(g, 2.71, 2.85, -0.05, 0.08, PAL.second);
-  for (let i = 0; i < 150; i++)
-    put(
-      g,
-      [
-        poly(at(2.78, (i / 150) * TAU), [
-          [-0.022, -0.065],
-          [0.022, -0.065],
-          [0.022, 0.065],
-          [-0.022, 0.065],
-        ]),
-      ],
-      0.03,
-      0.06,
-      i % 6 ? PAL.tooth : PAL.glow,
-      0.008,
-      0.3,
-    );
-  around(clip(), 3, -0.13, 12, 2.95, 0.13, { id: 'clip' });
-  g = part(3, -0.42);
-  band(g, 2.24, 2.6, -0.04, 0.05, PAL.second);
-  band(g, 2.595, 2.625, 0, 0.09, PAL.main);
-  band(g, 2.415, 2.432, 0, 0.04, PAL.frame);
-  band(g, 2.235, 2.265, 0, 0.09, PAL.main);
-  // dark track with gold rails and little sleepers
-  g = part(4, -0.62, { id: 'track' });
-  band(g, 1.76, 2.22, -0.08, 0.05, PAL.under);
-  for (const [r, w, s] of [
-    [1.79, 0.025, PAL.frame],
-    [1.97, 0.018, PAL.brass],
-    [2.04, 0.018, PAL.frame],
-    [2.19, 0.025, PAL.main],
-  ])
-    band(g, r, r + w, -0.03, 0.06, s);
-  around(sleeper(), 4, -0.65, 36, 2.1, 0, { id: 'sleeper' });
-  for (let i = 0; i < 72; i++)
-    put(
-      g,
-      [
-        poly(at(1.88, (i / 72) * TAU), [
-          [-0.018, -0.075],
-          [0.018, -0.075],
-          [0.018, 0.075],
-          [-0.018, 0.075],
-        ]),
-      ],
-      -0.03,
-      0.045,
-      i % 3 ? PAL.cast : PAL.frame,
-      0.006,
-      0.3,
-    );
-  g = part(5, -0.46);
-  band(g, 1.66, 1.75, 0, 0.14, PAL.tooth);
-  band(g, 1.745, 1.775, 0, 0.1, PAL.main);
-  band(g, 1.625, 1.655, 0, 0.1, PAL.main);
-  // the two great wheels
-  g = part(6, -0.42, { id: 'great' });
-  put(g, cut(gear(1.6, 46, 0.14, 0, 0, 0), [circle(0, 0, 1.3, 90)]), 0, 0.02, PAL.under);
-  put(g, cut(gear(1.6, 46, 0.13, 0, 0, 0), [circle(0, 0, 1.3, 90)]), 0.02, 0.11, PAL.main, 0.028, 0.07);
-  band(g, 1.34, 1.38, 0.12, 0.05, PAL.frame);
-  g = part(7, -0.54, { id: 'ringwheel' });
-  put(g, cut(gear(1.27, 54, 0.07, 0, 0, 0), [circle(0, 0, 1.04, 80)]), 0, 0.09, PAL.brass, 0.018, 0.07);
-  for (let i = 0; i < 24; i++) {
-    const [x, y] = pol(1.12, (i / 24) * TAU);
-    disc(g, x, y, 0.09, 0.028, 0.025, i % 2 ? PAL.rubber : PAL.main, 10);
-  }
-  // the centre wheel and the six pinions it drives, cut to one module so the teeth engage
-  {
-    const m = (2 * WHEEL.pitch) / WHEEL.teeth,
-      pr = (m * WHEEL.pinion) / 2;
-    g = part(7, -0.36, { id: 'wheel' });
-    put(g, gear(WHEEL.pitch + m * 0.85, WHEEL.teeth, m * 1.8, 0.09, 8, 0.56), 0, 0.09, PAL.main, 0.018, 0.07);
-    const bag = new Bag();
-    put(bag, gear(pr + m * 0.85, WHEEL.pinion, m * 1.8, 0.05, 0, 0.04), 0, 0.1, PAL.brass, 0.014, 0.1);
-    disc(bag, 0, 0, 0.1, 0.075, 0.03, PAL.main, 18);
-    screw(bag, 0, 0, 0.13, 0.035);
-    around(bag, 8, -0.365, 6, WHEEL.pitch + pr, TAU / 12, { id: 'pinion' });
-  }
-  // the six-arm gimbal
-  g = part(9, -0.05, { id: 'gimbal' });
-  band(g, 0.7, 0.77, 0, 0.09, PAL.main);
-  band(g, 1.3, 1.335, -0.04, 0.07, PAL.main);
-  for (let i = 0; i < 6; i++) {
-    const a = (i / 6) * TAU,
-      F = at(0, a);
-    for (const x of [-0.045, 0.045])
-      put(
-        g,
-        [
-          poly(F, [
-            [x - 0.016, 0.72],
-            [x + 0.016, 0.72],
-            [x + 0.016, 1.52],
-            [x - 0.016, 1.52],
-          ]),
-        ],
-        -0.01,
-        0.07,
-        PAL.main,
-        0.01,
-      );
-  }
-  {
-    const bag = runner(),
-      copies = [];
-    for (let i = 0; i < 6; i++)
-      for (const k of [0, 1, 2]) {
-        const a = (i / 6) * TAU,
-          [x, y] = pol(0.9 + k * 0.21, a);
-        copies.push({ x, y, rot: -a, a, k, i });
-      }
-    parts.push({ bag, z: -0.05, layer: 9, id: 'runner', copies });
-  }
-  around(knob(), 9, 0.0, 6, 1.58, 0, { id: 'knob' });
-  around(grip(), 9, 0.04, 2, 1.12, TAU / 4, { id: 'grip' });
-  // centre movement
-  g = part(10, -0.34);
-  disc(g, 0, 0, -0.12, 0.7, 0.12, PAL.second, 80);
-  band(g, 0.64, 0.72, 0, 0.14, PAL.brass);
-  for (let i = 0; i < 16; i++) screw(g, ...pol(0.68, (i / 16) * TAU), 0.14, 0.024);
-  for (const [x, y, r, sp] of [
-    [-0.34, 0.24, 0.25, 0.7],
-    [0.38, 0.15, 0.22, -0.8],
-    [0.12, -0.4, 0.27, 0.55],
-    [-0.33, -0.27, 0.2, -0.9],
+/** What stands still: a plate shaped only by what it has to carry, and the bridges over the wheels. */
+function movement() {
+  const g = new Bag();
+  let plate = [circle(0, 0, 1.0, 60)];
+  for (const w of WHEELS) plate = join(plate, [circle(w.x, w.y, w.r + 0.2, 90)]);
+  plate = join(plate, [circle(BALANCE.x, BALANCE.y, BALANCE.r + 0.16, 80)]);
+  plate = off(off(plate, 0.22, true), -0.22, true); // fillets where two circles meet
+  const windows = [
+    [circle(1.0, -0.02, 0.5, 50)],
+    [circle(BALANCE.x, BALANCE.y, 0.74, 60)],
+    [circle(1.36, -1.32, 0.3, 40)],
+  ].flat();
+  put(g, cut(plate, windows), -0.62, 0.2, PAL.second, 0.05);
+  put(g, cut(off(plate, -0.06), off(plate, -0.1)), -0.425, 0.015, PAL.brass, 0.004);
+  put(g, plate, -0.8, 0.16, PAL.cast, 0.03);
+  // feet and blued screws round the edge
+  for (const [x, y] of [
+    [-2.36, 1.12],
+    [-1.9, -0.55],
+    [-0.1, 1.72],
+    [1.72, 0.55],
+    [1.98, -1.62],
+    [0.62, -2.02],
+    [-1.32, -2.02],
   ]) {
-    const bag = new Bag();
-    put(bag, gear(r, Math.round(r * 110), 0.03, 0.028, 4, r * 0.22), 0, 0.045, PAL.brass, 0.009, 0.12);
-    disc(bag, 0, 0, 0.045, 0.035, 0.05, PAL.pale, 10);
-    parts.push({ bag, z: -0.3 + r * 0.1, layer: 10, id: 'small', rate: sp, copies: [{ x, y, rot: 0 }] });
+    disc(g, x, y, -0.44, 0.17, 0.05, PAL.second, 30);
+    screw(g, x, y, -0.4, 0.105, PAL.frame);
   }
-  g = part(11, -0.08, { id: 'balance' });
-  band(g, 0.47, 0.54, 0, 0.07, PAL.main, 80);
-  for (let i = 0; i < 3; i++)
+  // bridges: one over the train, one finger for the balance
+  const [A, B, C] = WHEELS;
+  let train = stroke(
+    [
+      [
+        [A.x - 0.95, A.y + 0.72],
+        [A.x, A.y],
+        [B.x, B.y],
+        [C.x, C.y],
+        [C.x + 0.5, C.y - 0.32],
+      ],
+    ],
+    0.42,
+    true,
+  );
+  train = join(train, [circle(A.x, A.y, 0.46, 50)]);
+  train = join(train, [circle(B.x, B.y, 0.3, 40)]);
+  train = off(off(train, 0.16, true), -0.16, true);
+  put(g, train, -0.12, 0.16, PAL.second, 0.045);
+  const cock = join(
+    stroke(
+      [
+        [
+          [-1.72, -1.9],
+          [-1.1, -1.72],
+          [BALANCE.x, BALANCE.y],
+        ],
+      ],
+      0.3,
+      true,
+    ),
+    [circle(BALANCE.x, BALANCE.y, 0.24, 40)],
+  );
+  put(g, off(off(cock, 0.1, true), -0.1, true), 0.2, 0.13, PAL.second, 0.04);
+  disc(g, -1.6, -1.86, -0.44, 0.2, 0.66, PAL.second, 30);
+  jewel(g, BALANCE.x, BALANCE.y, 0.33, 0.085);
+  jewel(g, B.x, B.y, 0.04, 0.09);
+  jewel(g, C.x, C.y, 0.04, 0.075);
+  screw(g, A.x - 0.95, A.y + 0.72, 0.04, 0.12, PAL.frame);
+  screw(g, C.x + 0.5, C.y - 0.32, 0.04, 0.1, PAL.frame);
+  screw(g, -1.6, -1.86, 0.33, 0.1, PAL.frame);
+  // the escape wheel between the train and the balance, and its fork
+  const teeth = [];
+  for (let i = 0; i < 15; i++)
+    for (const [t, q] of [
+      [0, 0.25],
+      [0.55, 0.36],
+      [0.66, 0.36],
+      [0.7, 0.25],
+    ])
+      teeth.push(pol(q, ((i + t) / 15) * TAU).map((v, k) => v + ESCAPE[k]));
+  put(g, cut([teeth], [circle(...ESCAPE, 0.17, 30)]), -0.34, 0.05, PAL.pale, 0.01);
+  put(
+    g,
+    stroke(
+      [
+        [
+          [ESCAPE[0] - 0.2, ESCAPE[1]],
+          [ESCAPE[0] + 0.2, ESCAPE[1]],
+        ],
+        [
+          [ESCAPE[0], ESCAPE[1] - 0.2],
+          [ESCAPE[0], ESCAPE[1] + 0.2],
+        ],
+      ],
+      0.05,
+    ),
+    -0.34,
+    0.05,
+    PAL.pale,
+    0.01,
+  );
+  jewel(g, ...ESCAPE, -0.28, 0.05);
+  // a register to set the spring by
+  for (let i = 0; i < 13; i++) {
+    const a = 3.9 + i * 0.075;
     put(
       g,
       [
-        poly(at(0, (i / 3) * TAU), [
-          [-0.022, 0.1],
-          [0.022, 0.1],
-          [0.018, 0.49],
-          [-0.018, 0.49],
+        sector(BALANCE.r + 0.05, BALANCE.r + (i % 3 ? 0.1 : 0.14), a - 0.008, a + 0.008, 1).map(([x, y]) => [
+          x + BALANCE.x,
+          y + BALANCE.y,
         ]),
       ],
-      0.01,
-      0.04,
-      PAL.main,
-      0.008,
+      -0.42,
+      0.014,
+      PAL.under,
+      0.002,
     );
-  for (let i = 0; i < 14; i++) screw(g, ...pol(0.505, (i / 14) * TAU), 0.07, 0.024, PAL.brass);
-  g = part(11, -0.12, { id: 'hairspring' });
-  for (let j = 0; j < 1; j++)
-    g.add(
-      tube(
-        Array.from({ length: 200 }, (_, i) => {
-          const t = (i / 199) * 5 * TAU,
-            r = 0.09 + (0.32 * i) / 199;
-          return [...pol(r, t), 0.06];
-        }),
-        0.007,
-        { seg: 400, sides: 5 },
-      ),
-      PAL.pale,
-      none,
-    );
-  around(leaf(), 12, 0.03, 10, 0.5, 0, { id: 'leaf' });
-  g = part(12, 0.0, { id: 'dome' });
-  {
-    const dome = [[0.0001, 0]];
-    for (let i = 8; i >= 0; i--) {
-      const t = ((i / 8) * Math.PI) / 2;
-      dome.push([0.27 * Math.sin(t), 0.21 * Math.cos(t)]);
-    }
-    stud(g, flat(0), 0, 0, 0, dome.reverse(), 44, PAL.pale, none);
-    ringStud(g, 0, 0, 0.19, 0.075, 0.115, 0.035, PAL.pale, 32);
-    ringStud(g, 0, 0, 0, 0.27, 0.33, 0.09, PAL.brass, 56);
-    for (let i = 0; i < 8; i++) screw(g, ...pol(0.3, (i / 8) * TAU + 0.2), 0.09, 0.018);
   }
-  g = part(13, 0.2, { id: 'hand' });
-  {
-    const F = at(0, TAU / 8);
-    put(g, [poly(F, rrect(-0.035, -0.46, 0.035, 0.46, 0.03))], 0.215, 0.04, PAL.pale, 0.012);
-    for (const y of [-0.42, 0, 0.42]) {
-      disc(g, ...F(0, y), y ? 0.03 : 0.23, y ? 0.075 : 0.1, y ? 0.075 : 0.05, PAL.brass, 20);
-      screw(g, ...F(0, y), y ? 0.105 : 0.28, y ? 0.04 : 0.045);
-    }
+  // the post the weight turns on
+  disc(g, 0, 0, -0.42, 0.3, 0.72, PAL.second, 40);
+  band(g, 0.0001, 0.19, 0.5, 0.16, PAL.brass, 40);
+  screw(g, 0, 0, 0.66, 0.13, PAL.frame);
+  return g;
+}
+function wheel(w) {
+  const g = new Bag(),
+    p = TAU / w.teeth;
+  put(g, gear(w.r + 0.045, w.teeth, 0.09, w.spokes ? 0.11 : 0.2, w.spokes, 0.17, -0.31 * p), 0, 0.09, w.slot, 0.014);
+  if (!w.spokes) {
+    // the barrel: a closed drum with its ratchet on top
+    band(g, 0.0001, w.r - 0.16, 0.09, 0.05, PAL.main, 90);
+    band(g, w.r - 0.28, w.r - 0.23, 0.14, 0.015, PAL.cast, 90);
+    put(g, gear(0.62, 30, 0.07, 0.2, 0, 0.2), 0.14, 0.05, PAL.frame, 0.01);
+    for (let i = 0; i < 3; i++) screw(g, ...pol(0.86, (i / 3) * TAU + 0.4), 0.14, 0.07, PAL.frame);
+  } else band(g, 0.0001, 0.12, 0.09, 0.05, PAL.pale, 24);
+  return g;
+}
+/** The balance: a rim with weights on two arms. */
+function balance() {
+  const g = new Bag(),
+    r = BALANCE.r;
+  band(g, r - 0.11, r - 0.01, 0, 0.09, PAL.brass, 110);
+  put(g, stroke([[pol(r - 0.06, 0.5), pol(r - 0.06, 0.5 + Math.PI)]], 0.1, true), 0.015, 0.06, PAL.brass, 0.014);
+  for (let i = 0; i < 12; i++) disc(g, ...pol(r - 0.06, (i / 12) * TAU + 0.24), 0.09, 0.042, 0.03, PAL.pale, 14);
+  disc(g, 0, 0, 0.06, 0.1, 0.06, PAL.frame, 24);
+  return g;
+}
+/** The hairspring, wound flat. It breathes with the balance, so it is its own mesh. */
+export function hairspring() {
+  const p = [];
+  for (let i = 0; i <= 190; i++) {
+    const t = i / 190;
+    p.push([...pol(0.1 + 0.46 * t, t * TAU * 6.5), 0]);
   }
-  g = part(13, 0.02);
-  for (const [a, r] of [
-    [3.9, 0.55],
-    [1.9, 0.58],
-    [0.3, 0.56],
-  ]) {
-    const [x, y] = pol(r, a);
-    ringStud(g, x, y, 0, 0.03, 0.075, 0.09, PAL.main, 20);
-    disc(g, x, y, 0, 0.034, 0.1, PAL.accent, 14);
-    put(g, stroke([[pol(r + 0.05, a), pol(0.7, a + 0.16)]], 0.075, true), -0.02, 0.05, PAL.main, 0.012);
-  }
-  return parts;
+  return tube(p, 0.0085, { seg: 620, sides: 5 });
+}
+export const parts = () => ({ weight: weight(), movement: movement(), balance: balance(), wheels: WHEELS.map(wheel) });
+/** The clockwise angle that lets wheel b mesh with wheel a when a stands at angle A. */
+export function mesh(a, b, A) {
+  const f = Math.atan2(b.x - a.x, b.y - a.y);
+  return f + Math.PI - Math.PI / b.teeth + ((f - A) * a.teeth) / b.teeth;
 }
