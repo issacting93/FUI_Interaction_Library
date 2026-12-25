@@ -1,7 +1,8 @@
 /* One WebGL context for every 3D piece on the page. A piece draws here at its own size, and the picture is copied into the element's
    own canvas, so a page can hold many pieces without running out of contexts. Loaded only when a 3D piece is first seen. */
 import * as THREE from '../vendor/three.module.min.js';
-export { THREE };
+import { wear, LIGHT } from './finish.js';
+export { THREE, wear, LIGHT };
 
 let R = null,
   cw = 0,
@@ -38,19 +39,20 @@ export const built = (key) => models.has(key);
 /* Every piece is lit in ember orange. This last pass turns those lights and accents, and nothing else, to the colour of the
    theme: it looks for strong orange to red that is also bright, so bone, steel, gold and dark muscle stay as they are. */
 let grade = null;
-function tinted(W, H, { rgb, amount }) {
+function tinted(W, H, { rgb, amount, floor = 0.42 }) {
   if (!grade) {
     const mat = new THREE.ShaderMaterial({
-      uniforms: { t: { value: null }, c: { value: new THREE.Vector3() }, k: { value: 1 } },
+      uniforms: { t: { value: null }, c: { value: new THREE.Vector3() }, k: { value: 1 }, least: { value: 0.42 } },
       depthTest: false,
       depthWrite: false,
       vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
-      fragmentShader: `varying vec2 u;uniform sampler2D t;uniform vec3 c;uniform float k;
+      fragmentShader: `varying vec2 u;uniform sampler2D t;uniform vec3 c;uniform float k,least;
         void main(){
           vec4 p=texture2D(t,u);vec3 o=p.rgb/max(p.a,.004);
           float hi=max(o.r,max(o.g,o.b)),lo=min(o.r,min(o.g,o.b)),d=hi-lo,s=d/max(hi,.001);
           float hue=o.r>=hi?(o.g-o.b)/max(d,.001)*60.:180.;
-          float m=smoothstep(.62,.8,s)*smoothstep(.42,.66,hi)*(1.-smoothstep(26.,36.,hue))*smoothstep(-28.,-14.,hue)*k;
+          // a finish has no gold or bone, so there the range is wider
+          bool f=least<.4;float m=smoothstep(f?mix(.14,.36,smoothstep(24.,38.,hue)):.62,f?mix(.3,.55,smoothstep(24.,38.,hue)):.8,s)*smoothstep(least,least*1.57,hi)*(1.-smoothstep(f?52.:26.,f?62.:36.,hue))*smoothstep(-28.,-14.,hue)*k;
           float top=max(c.r,max(c.g,c.b));vec3 q=mix(vec3(1.),c/max(top,.01),s)*hi*max(top,.35);
           gl_FragColor=vec4(mix(o,q,m)*p.a,p.a);
         }`,
@@ -71,6 +73,7 @@ function tinted(W, H, { rgb, amount }) {
   mat.uniforms.t.value = grade.tex;
   mat.uniforms.c.value.set(...rgb);
   mat.uniforms.k.value = amount;
+  mat.uniforms.least.value = floor;
   R.setViewport(0, 0, W, H);
   R.setClearColor(0, 0);
   R.clear();

@@ -99,8 +99,9 @@ for (const C of registry) {
   }
 }
 for (const { meta: m } of registry.filter((C) => C.meta.category === 'machine'))
-  if (!existsSync(join(root, `assets/posters/${m.tag.slice(4)}.webp`)))
-    fail(`${m.tag}: 3D pieces need a poster in assets/posters/ for pages without WebGL`);
+  for (const look of ['', '-ceramic', '-carbon'])
+    if (!existsSync(join(root, `assets/posters/${m.tag.slice(4)}${look}.webp`)))
+      fail(`${m.tag}: 3D pieces need assets/posters/${m.tag.slice(4)}${look}.webp for pages without WebGL`);
 // what a piece is for, and which of its props the shared value moves
 const { fromShare, toShare } = await import(pathToFileURL(join(root, 'src/core/contract.js')));
 for (const C of registry) {

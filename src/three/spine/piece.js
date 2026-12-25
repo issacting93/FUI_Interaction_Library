@@ -1,13 +1,16 @@
 /* The spine unlock as a component. One number runs it: a flat drawing locks together, becomes a body, and its shells open. */
 import { buildSpine, N, INK } from './spine.js';
 import { day, Film } from '../view.js';
+import { suit } from '../finish.js';
 import { tokens } from '../../core/theme.js';
 
 export async function build({ THREE, renderer }, { fine, progress }) {
   const scene = new THREE.Scene(),
     set = day(renderer(), scene),
     cam = new THREE.PerspectiveCamera(24, 1, 0.1, 90);
-  return { THREE, scene, set, cam, sp: await buildSpine(scene, { step: 0.0155 * (fine > 1 ? 1.4 : 1), progress }) };
+  const sp = await buildSpine(scene, { step: 0.0155 * (fine > 1 ? 1.4 : 1), progress });
+  suit(scene);
+  return { THREE, scene, set, cam, sp };
 }
 const END = 11.4,
   LOCK = [0.5, 1.06, 1.62, 2.18];

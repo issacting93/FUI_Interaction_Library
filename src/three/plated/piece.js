@@ -2,6 +2,7 @@
 import * as THREE from '../../vendor/three.module.min.js';
 import { build as rotorParts, number, TAU, D } from './rotor.js';
 import { stage } from '../machines/stage.js';
+import { suit } from '../finish.js';
 
 export const single = true;
 export async function build(kit, _, el) {
@@ -171,7 +172,7 @@ c *= .88 + .18 * gr; if (k == 7) c = uPal[7]; diffuseColor.rgb = c;`,
     turn = 0,
     goal = null;
   function setLook(v) {
-    const L = LOOKS[v];
+    const L = LOOKS[v] || LOOKS.bone;
     L.p.forEach((c, i) => U.uPal.value[i].set(c));
     L.m.forEach((x, i) => (U.uM.value[i] = x));
     L.r.forEach((x, i) => (U.uRg.value[i] = x));
@@ -207,6 +208,7 @@ c *= .88 + .18 * gr; if (k == 7) c = uPal[7]; diffuseColor.rgb = c;`,
     side: { yaw: -1.12, pitch: 0.16, d: D * 1.9, c: [0, 0, 0.7] },
     close: { yaw: -0.42, pitch: 0.3, d: 4.4, c: [0, 0, -0.2] },
   };
+  suit(scene);
   return stage(R, V, el, {
     scene,
     cam,

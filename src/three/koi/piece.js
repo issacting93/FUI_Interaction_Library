@@ -5,6 +5,7 @@ import { U } from './look.js';
 import { TANK, Lens } from './water.js';
 import { vessel, reef, drift } from './tank.js';
 import { Shoal } from './shoal.js';
+import { suit } from '../finish.js';
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z),
   clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)),
   ease = (t) => t * t * (3 - 2 * t);
@@ -79,6 +80,7 @@ export async function build({ renderer }, { fine }) {
   scene.add(shoal.group);
   const snow = drift(fine > 1 ? 700 : 1500);
   scene.add(snow);
+  suit(scene);
   return { scene, cam, fish, tank, shoal, snow, fill, under };
 }
 

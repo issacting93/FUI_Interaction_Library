@@ -5,6 +5,7 @@ import { pol, TAU } from './kit.js';
 import { movement, voice } from './motion.js';
 import { RECORDS, shelf, face, ROMAN } from './memories.js';
 import { stage } from '../machines/stage.js';
+import { suit } from '../finish.js';
 
 const ROOT = new URL('../../../', import.meta.url);
 export const single = true;
@@ -582,6 +583,7 @@ void main(){ vec3 v = normalize(vV); vec2 p = vP.xy / 1.42; float r = length(p);
   sfx.set(el.get('sound'));
   const choose = (i) => move.pick(((i % N) + N) % N);
   let since = 0;
+  suit(scene, { tint: '#3fd0ff' });
   return stage(R, V, el, {
     scene,
     cam,

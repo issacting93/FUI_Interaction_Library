@@ -1,5 +1,5 @@
 import { define, injectCSS } from '../core/base.js';
-import { Fui3D, VIEW, GROUND, sized } from '../core/three-element.js';
+import { Fui3D, VIEW, finishes, GROUND, sized } from '../core/three-element.js';
 
 export class FuiArmouredRotor extends Fui3D {
   static label =
@@ -20,12 +20,6 @@ export class FuiArmouredRotor extends Fui3D {
         default: 'front',
         summary: 'Where the camera stands.',
       },
-      finish: {
-        type: 'enum',
-        options: ['bone', 'gilded'],
-        default: 'bone',
-        summary: 'White ceramic plate, or gilt openwork with violet inlay.',
-      },
       count: { type: 'number', min: 0, max: 99, step: 1, default: 55, summary: 'The number on the hub.' },
       spin: { type: 'number', min: 0, max: 5, step: 0.1, default: 1, summary: 'How fast the rings turn.' },
       spread: {
@@ -38,6 +32,7 @@ export class FuiArmouredRotor extends Fui3D {
       },
       ground: GROUND,
       ...VIEW,
+      finish: finishes(['bone', 'gilded'], 'Bone is pale plate; gilded is gilt openwork with violet inlay.'),
     },
   };
   mount() {

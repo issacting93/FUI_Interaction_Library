@@ -2,6 +2,7 @@
    The machine keeps its state in the model, so every element builds its own. */
 import * as THREE from '../../vendor/three.module.min.js';
 import { TAU, EYE, COUNT, TWIST, buildFrames, rod, ember } from './well.js';
+import { suit, FIN } from '../finish.js';
 import { buildGimbal } from './gimbal.js';
 
 export const single = true;
@@ -18,7 +19,7 @@ function machine(renderer, V, el) {
     warm = 'vec3(1.,.47,.16)';
   const metal = (lit = 1) =>
     new THREE.ShaderMaterial({
-      uniforms: { ...U, lit: { value: lit } },
+      uniforms: { ...U, uFin: FIN, lit: { value: lit } },
       side: THREE.DoubleSide,
       vertexShader: `attribute vec4 mat; varying vec4 vM; varying vec3 vN, vW, vL;
 void main(){ vM=mat; vL=position; mat4 m=modelMatrix;
@@ -26,7 +27,7 @@ void main(){ vM=mat; vL=position; mat4 m=modelMatrix;
  m=modelMatrix*instanceMatrix;
 #endif
  vec4 w=m*vec4(position,1.); vW=w.xyz; vN=mat3(m)*normal; gl_Position=projectionMatrix*viewMatrix*w; }`,
-      fragmentShader: `uniform float time,lit; varying vec4 vM; varying vec3 vN,vW,vL;
+      fragmentShader: `uniform float time,lit,uFin; varying vec4 vM; varying vec3 vN,vW,vL;
 float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float bar(float x,float c,float w){ return smoothstep(w,w*.35,abs(x-c)); }
 /* a dark studio: a softbox overhead, a strip each side, a low rim behind */
@@ -37,8 +38,11 @@ void main(){ vec3 n=normalize(vN), v=normalize(cameraPosition-vW); if(dot(n,v)<0
  /* light wells up from the bottom, and there is a little everywhere */
  float up=.42+.9/(1.+pow(length(vW.xy)/1.5,3.)), d=vM.x*(key*.6+back*.25+.12)*grain*up, s=vM.z*f*studio(r)*(.25+vM.x)*grain*(.45+.6*up);
  vec3 c=mix(vec3(.80,.90,1.),vec3(1.25,.66,.42),vM.w)*(d+s);
+ /* ceramic: the plates go white and the channels stay black; carbon: everything goes black but the bright edges */
+ if(uFin>.5){float w=uFin<1.5?smoothstep(.15,.3,vM.x)*(1.-.6*smoothstep(.55,.68,vM.x)):0.;c=vec3(.96,.99,1.)*(uFin<1.5?mix(d*.45+s*.7,(key*.75+back*.3+.2)*up*.8+s*.35,w):d*.3+s*.75);c=mix(c,vec3(1.,.36,.05)*(key*.8+.35)*up,vM.w);}
+ vec3 warm=uFin>.5?vec3(1.,.26,.04):${warm};
  /* a lit edge also warms the metal beside it */
- c+=${warm}*vM.y*(.03+lit*1.5*(.75+.25*nv)); c+=${warm}*lit*.1*vM.x*max(0.,-dot(n,normalize(vec3(vW.xy,0.)+1e-4)));
+ c+=warm*vM.y*(.03+lit*1.5*(.75+.25*nv)); c+=warm*lit*.1*vM.x*max(0.,-dot(n,normalize(vec3(vW.xy,0.)+1e-4)));
  gl_FragColor=vec4(c,1.); }`,
     });
 
@@ -373,6 +377,7 @@ void main(){ vec3 n=normalize(vN), v=normalize(cameraPosition-vW); if(dot(n,v)<0
     gim.S.iris = 1;
     gim.S.mix = 1;
   }
+  suit(scene);
   light();
   size();
   place();

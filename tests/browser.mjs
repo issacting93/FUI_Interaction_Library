@@ -325,6 +325,15 @@ async function gallerySuite() {
     'gallery: the state does not reach the wall',
   );
 
+  await page.click('#jobs button[value=""]');
+  await page.fill('#find', 'spine');
+  await page.selectOption('#finish', 'ceramic');
+  await page.waitForFunction(() =>
+    document.querySelector('[data-id=spine] fui-spine > img')?.src.endsWith('/spine-ceramic.webp'),
+  );
+  await page.selectOption('#finish', 'original');
+  await page.fill('#find', '');
+
   await page.click('.card[data-id=radar] .name');
   await page.waitForSelector('#stage fui-radar');
   await page.locator('#panel [data-k=value]').fill('1');
@@ -415,6 +424,14 @@ async function machinesSuite(part = '1/1') {
       if (empty) fail(`${tag}: drew nothing`);
       const d = await compare(page, a, b);
       if (drives && d.worst < 0.8) fail(`${tag}: value 0 and value 1 look the same (${d.worst.toFixed(2)})`);
+      let was = b;
+      for (const finish of ['ceramic', 'carbon']) {
+        await page.evaluate((f) => window.el.setAttribute('finish', f), finish);
+        const now = await shot(null);
+        const { worst } = await compare(page, was, now);
+        if (worst < 8) fail(`${tag}: the ${finish} finish changes nothing (${worst.toFixed(2)})`);
+        was = now;
+      }
     } catch (e) {
       fail(`${tag}: ${e.message.split('\n')[0]}`);
     }
@@ -422,7 +439,7 @@ async function machinesSuite(part = '1/1') {
     if (problems.length) fail(`${tag}: ${[...new Set(problems)].join(' | ')}`);
     console.log(`     ${tag} ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   }
-  ok(`${mine.length} 3D pieces build and follow their value`);
+  ok(`${mine.length} 3D pieces build, follow their value and change finish`);
   await page.close();
 }
 

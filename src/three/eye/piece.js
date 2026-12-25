@@ -1,6 +1,7 @@
 /* The bone gimbal eye as a component: it looks about, blinks, answers the pointer and locks on. */
 import { build as model, N, M, pullAngle, FLOOR } from './eye.js';
 import { day, Film } from '../view.js';
+import { suit } from '../finish.js';
 import { hash, rng } from '../../core/seed.js';
 
 export async function build({ THREE, renderer }, { fine, progress }) {
@@ -10,7 +11,9 @@ export async function build({ THREE, renderer }, { fine, progress }) {
   Object.assign(set.key.shadow.camera, { left: -6.2, right: 6.2, top: 6.4, bottom: -7.4 });
   set.key.shadow.camera.updateProjectionMatrix();
   set.floor.position.y = FLOOR;
-  return { THREE, scene, set, cam, rig: await model(scene, { fine, progress }) };
+  const rig = await model(scene, { fine, progress });
+  suit(scene);
+  return { THREE, scene, set, cam, rig };
 }
 
 // how much of the machine is in the picture: its radius, and the height of its middle

@@ -3,6 +3,7 @@ import * as THREE from '../../vendor/three.module.min.js';
 import { parts, hairspring, mesh, WHEELS, BALANCE } from './rotor.js';
 import { movement, voice } from './motion.js';
 import { stage } from '../machines/stage.js';
+import { suit } from '../finish.js';
 
 export const single = true;
 export async function build(kit, _, el) {
@@ -152,6 +153,7 @@ diffuseColor.rgb = c;`,
       side: { yaw: -1.2, pitch: 0.14, d: DIST, c: [0, 0, 0] },
       close: { yaw: -0.3, pitch: 0.3, d: 15, c: [0, -0.4, 0] },
     };
+  suit(scene);
   return stage(R, V, el, {
     scene,
     cam,

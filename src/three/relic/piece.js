@@ -1,6 +1,7 @@
 /* The Seraph reliquary as a component: seven seals, six wings, two wheels of eyes, and what happens as each seal breaks. */
 import { createRelic } from './relic.js';
 import { day, Film } from '../view.js';
+import { suit } from '../finish.js';
 
 export async function build({ THREE, renderer, fonts }, { fine, progress }) {
   await fonts('80px UnifrakturMaguntia', '17px "EB Garamond"');
@@ -9,6 +10,7 @@ export async function build({ THREE, renderer, fonts }, { fine, progress }) {
     cam = new THREE.PerspectiveCamera(24, 1, 0.1, 90),
     relic = await createRelic(scene, { step: fine > 1 ? 0.03 : 0.022, progress });
   set.floor.position.y = -3.75;
+  suit(scene);
   return { THREE, scene, set, cam, relic };
 }
 export function live(m, V, el) {

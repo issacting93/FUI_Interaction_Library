@@ -8,6 +8,7 @@ export class FuiClockworkOrb extends Fui3D {
   static piece = () => import('../three/clockwork/piece.js');
   static drive = { prop: 'record', list: ARCHIVE };
   static accents = false;
+  static ownLight = true;
   static meta = {
     tag: 'fui-clockwork-orb',
     category: 'machine',

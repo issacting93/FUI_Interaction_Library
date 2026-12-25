@@ -8,6 +8,7 @@ export class FuiHexOrb extends Fui3D {
   static piece = () => import('../three/hexorb/piece.js');
   static drive = { prop: 'record', list: ARCHIVE };
   static accents = false;
+  static ownLight = true;
   static meta = {
     tag: 'fui-hex-orb',
     category: 'machine',

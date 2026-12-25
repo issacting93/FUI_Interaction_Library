@@ -1,6 +1,7 @@
 /* The device. From the outside in: a pelvis-like cradle; a spine bent into a ring that pitches on two hip joints; a bone socket
    that yaws inside it; rib lids; and an eye held by muscle strands. pose(S) puts every part where the state says. */
 import * as THREE from '../../vendor/three.module.min.js';
+import { FIN } from '../finish.js';
 import { mesh as vertebra } from '../vertebra.js';
 import { net, lid, plate, cradle, LID, HIP } from './sculpt.js';
 import {
@@ -597,7 +598,15 @@ float tk=step(abs(fract(an/6.28318*72.)-.5),.07)*step(.8,th)*step(th,.83);diffus
     clearcoatRoughness: 0.2,
   });
   irisM.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, { uP: pupil, uSeed: seed, uTint: tint, uT: G.time, uLive: G.live, uHot: G.hot });
+    Object.assign(s.uniforms, {
+      uP: pupil,
+      uSeed: seed,
+      uTint: tint,
+      uT: G.time,
+      uLive: G.live,
+      uHot: G.hot,
+      uFin: FIN,
+    });
     s.vertexShader = s.vertexShader
       .replace(
         '#include <common>',
@@ -616,15 +625,18 @@ vec3 path(float u){float r=mix(.765,uP+.012,u),sl=smoothstep(.14,.52,uP),w=sin(u
     s.fragmentShader = s.fragmentShader
       .replace(
         '#include <common>',
-        '#include <common>\nvarying vec4 vS;varying float vL;uniform float uLive;uniform vec3 uHot,uTint;',
+        '#include <common>\nvarying vec4 vS;varying float vL;uniform float uLive,uFin;uniform vec3 uHot,uTint;',
       )
       .replace(
         '#include <color_fragment>',
-        `float u=vS.x,col=smoothstep(.62,.8,u);vec3 c=mix(vec3(.36,.35,.34),vec3(.93,.88,.8),pow(vS.w,1.3));c*=mix(.5,1.,smoothstep(0.,.4,u));c=mix(c,mix(vec3(.2,.014,.01),vec3(.5,.06,.035),vS.w),col*.92);c*=(1.-.27*vL)*mix(uTint,vec3(1.),col*.6);diffuseColor.rgb*=c;`,
+        `float u=vS.x,col=smoothstep(.62,.8,u);vec3 c=mix(vec3(.36,.35,.34),vec3(.93,.88,.8),pow(vS.w,1.3));c*=mix(.5,1.,smoothstep(0.,.4,u));c=mix(c,mix(vec3(.2,.014,.01),vec3(.5,.06,.035),vS.w),col*.92);c*=(1.-.27*vL)*mix(uTint,vec3(1.),col*.6);
+// in the other finishes the strands are black, with lit rings cut across them
+float an=fract(vS.y/6.2832),rg=0.;if(uFin>.5){c=vec3(.03+.05*vS.w);rg=step(abs(u-.3),.045)*step(.3,fract(an*40.))+step(abs(u-.5),.03)*step(.16,fract(an*3.+.1))+step(abs(u-.88),.06)+.7*step(abs(u-.08),.02);}
+diffuseColor.rgb*=c;`,
       )
       .replace(
         '#include <emissivemap_fragment>',
-        '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=uHot*uLive*col*(.12+.3*vS.w);',
+        '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=uHot*uLive*col*(.12+.3*vS.w)+vec3(1.,.28,.05)*rg*(1.1+.5*vS.w);',
       );
   };
   irisM.customProgramCacheKey = () => 'iris';

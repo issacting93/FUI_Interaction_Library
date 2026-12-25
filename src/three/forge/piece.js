@@ -2,6 +2,7 @@
    cam ring, and each radial slot in the cam ring carries a pin that swings one shutter blade on its pivot.
    The machine keeps its state in the model, so every element builds its own. */
 import * as T from '../../vendor/three.module.min.js';
+import { dressed } from '../finish.js';
 import {
   PI,
   TAU,
@@ -663,6 +664,7 @@ function machine(R, V, el) {
       emissiveIntensity: 0.32,
     }),
   };
+  for (const m of [...lit, ...Object.values(MACHINE)]) if (m !== MACHINE.num) dressed(m);
   /* Relic is drawn, not lit: three line weights in coral, filled keystones and planets, and teal only on what is active. */
   const CORAL = new T.Color('#ff5a40'),
     TEAL = new T.Color('#2ff0d4'),

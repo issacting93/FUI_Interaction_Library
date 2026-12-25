@@ -18,12 +18,19 @@ export const VIEW = {
   yaw: { type: 'number', min: -180, max: 180, step: 1, default: 0, summary: 'Turn from its best view, in degrees.' },
   pitch: { type: 'number', min: -60, max: 60, step: 1, default: 0, summary: 'Tilt from its best view, in degrees.' },
   zoom: { type: 'number', min: 0.6, max: 3, step: 0.05, default: 1, summary: 'Size in its box.' },
+  finish: {
+    type: 'enum',
+    options: ['original', 'ceramic', 'carbon'],
+    default: 'original',
+    summary:
+      'What it is made of. Original is the material it was designed in; ceramic is white shell over black carbon; carbon is all black with bright accents.',
+  },
   tint: {
     type: 'enum',
-    options: ['theme', 'own'],
-    default: 'theme',
+    options: ['auto', 'theme', 'own'],
+    default: 'auto',
     summary:
-      'Theme gives its lights and accents the colour of the theme; own keeps ember orange. Bone and metal never change.',
+      'The colour of its lights and accents. Auto is the theme, or the green that comes with a ceramic or carbon finish; theme is always the theme; own keeps ember orange.',
   },
   detail: {
     type: 'enum',
@@ -34,6 +41,13 @@ export const VIEW = {
       'How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL.',
   },
 };
+/** The finish prop for a piece that has looks of its own beside the shared two. */
+export const finishes = (own, summary) => ({
+  ...VIEW.finish,
+  options: [...own, ...VIEW.finish.options.slice(1)],
+  default: own[0],
+  summary: `${summary} Ceramic is white shell over black carbon; carbon is all black with bright accents.`,
+});
 export const GROUND = {
   type: 'enum',
   options: ['none', 'studio'],
@@ -59,10 +73,7 @@ export class Fui3D extends FuiElement {
     this._img = new Image();
     this._img.alt = '';
     this._img.decoding = 'async';
-    this._img.src = new URL(
-      `../../assets/posters/${this.constructor.poster?.(this) || this.localName.slice(4)}.webp`,
-      import.meta.url,
-    ).href;
+    this._still();
     this._cv = document.createElement('canvas');
     this._cv.setAttribute('aria-hidden', 'true');
     this.append(this._img, this._cv);
@@ -109,6 +120,14 @@ export class Fui3D extends FuiElement {
     );
     this._io.observe(this);
   }
+  /** The poster for this look: assets/posters/<name>.webp, or <name>-ceramic and <name>-carbon in those finishes. */
+  _still() {
+    const finish = this.get('finish');
+    const name =
+      this.constructor.poster?.(this) ||
+      this.localName.slice(4) + (VIEW.finish.options.indexOf(finish) > 0 ? `-${finish}` : '');
+    this._img.src = new URL(`../../assets/posters/${name}.webp`, import.meta.url).href;
+  }
   unmount() {
     this._un();
     this._ro.disconnect();
@@ -126,6 +145,7 @@ export class Fui3D extends FuiElement {
   propChanged(name) {
     const V = this._V;
     if (!V) return;
+    if (name === 'finish') this._still();
     if (name === 'yaw') V.wy = this.get('yaw') * D;
     else if (name === 'pitch') V.wp = this.get('pitch') * D;
     else if (name === 'zoom') V.wz = 1 / this.get('zoom');
@@ -174,12 +194,17 @@ export class Fui3D extends FuiElement {
   }
   /** The theme's lead colour, for the lights and accents. A piece whose own metal is that colour says `static accents = false`. */
   _tint() {
-    if (this.get('tint') === 'own' || !this.constructor.accents) return null;
+    const tint = this.get('tint'),
+      light = this._kit.LIGHT[this.get('finish')];
+    if (tint === 'own' || (!this.constructor.accents && (!light || this.constructor.ownLight))) return null;
+    // a finish has no brown or bone in it, so even its dark orange is an accent
+    if (light && tint === 'auto' && this.get('state') !== 'alert' && this.get('state') !== 'idle')
+      return { rgb: light.map((v) => v * (0.25 + 0.75 * this.get('intensity'))), amount: 1, floor: 0.06 };
     if (!this._glow) {
       const [r, g, b, a] = tokens(this, { c: 'signal' }).c;
       this._glow = { rgb: [r, g, b].map((v) => (v / 255) * a), amount: 1 };
     }
-    return this._glow;
+    return light ? { ...this._glow, floor: 0.06 } : this._glow;
   }
 
   /** Runs after a prop, theme or size change. With reduced motion there is no loop, so the piece settles and is drawn once. */
@@ -257,6 +282,7 @@ export class Fui3D extends FuiElement {
     V.W = Math.max(2, Math.round(V.w * s));
     V.H = Math.max(2, Math.round(V.h * s));
     V.clear = this.constructor.meta.props.ground ? this.get('ground') === 'none' : false;
+    this._kit.wear(this.get('finish'));
     if (this._kit.paint(this._cv, V.W, V.H, (R) => this._live.draw(R), this._tint()))
       this.setAttribute('data-live', '');
   }

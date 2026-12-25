@@ -1,4 +1,5 @@
 import { jobs, setTheme, STATES } from '../src/index.js';
+import { VIEW } from '../src/core/three-element.js';
 import { cards, make, pieceIn, tagOf, importsOf, size, fit, SCREENS } from './pieces.js';
 
 const $ = (id) => document.getElementById(id);
@@ -26,6 +27,7 @@ let job = '';
 $('theme').innerHTML = options(THEMES);
 $('state').innerHTML = options(STATES);
 $('state').value = 'reading';
+$('finish').innerHTML = options(VIEW.finish.options);
 $('jobs').innerHTML =
   '<button type="button" value="" aria-pressed="true">All</button>' +
   Object.entries(jobs)
@@ -46,6 +48,14 @@ const touched = { value: false, state: false };
 function tune(el) {
   if (touched.value && 'value' in el.constructor.meta.props) el.value = $('value').value;
   if (touched.state) el.state = $('state').value;
+  dress(el);
+}
+/** Put a 3D piece in the finish picked above. Original is each piece's own, whatever that piece calls it. */
+function dress(el) {
+  const { finish } = el.constructor.meta.props;
+  if (el.constructor.meta.category !== 'machine') return;
+  const pick = $('finish').value;
+  el.setAttribute('finish', finish.options.includes(pick) ? pick : finish.default);
 }
 async function fill(node) {
   const card = byId[node.dataset.id];
@@ -121,6 +131,7 @@ $('state').addEventListener('change', () => {
   touched.state = true;
   onWall().forEach(tune);
 });
+$('finish').addEventListener('change', () => onWall().forEach(tune));
 $('value').addEventListener('input', () => {
   touched.value = true;
   $('out').textContent = (+$('value').value).toFixed(2);
@@ -186,6 +197,7 @@ function draw() {
     }
   }
   if ('reveal' in meta.props) el.setAttribute('reveal', '');
+  if ($('finish').selectedIndex) stage.querySelectorAll(tag).forEach(dress);
   const panel = document.createElement('fui-adjust-panel');
   panel.setAttribute('open', '');
   panel.setAttribute('label', 'Controls');

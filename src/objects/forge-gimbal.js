@@ -1,5 +1,5 @@
 import { define, injectCSS } from '../core/base.js';
-import { Fui3D, VIEW, sized } from '../core/three-element.js';
+import { Fui3D, VIEW, finishes, sized } from '../core/three-element.js';
 
 export class FuiForgeGimbal extends Fui3D {
   static label =
@@ -23,12 +23,6 @@ export class FuiForgeGimbal extends Fui3D {
         default: 1,
         summary: 'What is behind it: eye, radar, eclipse, signal wheel, heading or constellation.',
       },
-      finish: {
-        type: 'enum',
-        options: ['machine', 'relic'],
-        default: 'machine',
-        summary: 'Machine is lit metal; relic is drawn in coral line with teal where it is live.',
-      },
       tilt: { type: 'number', min: 0, max: 1, step: 0.01, default: 0.35, summary: 'How far the gimbal swings.' },
       unlatch: { type: 'number', min: 0, max: 1, step: 0.01, default: 0, summary: 'Slide the armour corners out.' },
       explode: {
@@ -41,6 +35,10 @@ export class FuiForgeGimbal extends Fui3D {
       },
       run: { type: 'boolean', default: false, summary: 'Keep advancing.' },
       ...VIEW,
+      finish: finishes(
+        ['machine', 'relic'],
+        'Machine is lit metal; relic is drawn in coral line with teal where it is live.',
+      ),
     },
   };
   mount() {

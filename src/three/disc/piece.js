@@ -1,6 +1,7 @@
 /* The plated disc as a component. T says how far it has unlocked; the sun gear's angle drives the rest of the train. */
 import { buildDisc, LAYER, OUT, IN, LID, RING, SUN, TRAIN, CASTLE } from './disc.js';
 import { day, Film } from '../view.js';
+import { suit } from '../finish.js';
 
 export async function build({ THREE, renderer, fonts }, { fine, progress }) {
   await fonts('600 104px "Chakra Petch"');
@@ -9,6 +10,7 @@ export async function build({ THREE, renderer, fonts }, { fine, progress }) {
     cam = new THREE.PerspectiveCamera(24, 1, 0.1, 90),
     disc = await buildDisc(scene, { step: fine > 1 ? 0.017 : 0.0125, progress });
   set.floor.position.y = disc.floorY;
+  suit(scene);
   return { THREE, scene, set, cam, disc };
 }
 const END = 10,

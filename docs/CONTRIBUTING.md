@@ -77,4 +77,5 @@ export function live(model, V, el) {                                            
 - Models are shared, so `draw` must set every uniform and pose it depends on. If two copies cannot share one model, export `single = true`.
 - Light it with a studio from `src/three/view.js` and finish with its `Film`, which also gives a clear background when `V.clear` is set.
 - `el.hold()` stops the loop and `el.render(seconds)` moves time on and draws once, for tests and stills.
-- Add a poster, about 720px, made in the browser console of the gallery and saved as `assets/posters/<name>.webp`: `$0.pixelRatio = 1; $0.render(1); $0.querySelector('canvas').toDataURL('image/webp', .86)`. `npm test` fails without it.
+- Add a poster, about 720px, made in the browser console of the gallery and saved as `assets/posters/<name>.webp`: `$0.pixelRatio = 1; $0.render(1); $0.querySelector('canvas').toDataURL('image/webp', .86)`. Do the same with `finish="ceramic"` and `finish="carbon"`, saved as `<name>-ceramic.webp` and `<name>-carbon.webp`. `npm test` fails without them.
+- Call `suit(scene)` (`src/three/finish.js`) once the model is built. It sorts each material by colour and metalness into shell, frame, metal and accent, and gives the piece both finishes. Look at both; `slots` sets the parts by hand for a model that numbers them.
