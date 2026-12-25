@@ -8,11 +8,8 @@
   --fui-signal: var(--fui-flame-300);
   --fui-signal-2: var(--fui-scarlet-500);
   --fui-signal-3: var(--fui-cream-100);
+  --fui-alert: var(--fui-alarm-400);
   --fui-plate: .07;
-  --fui-sclera: #2a0f08;
-  --fui-iris-ground: #050101;
-  --fui-fibre: #ffc2a0;
-  --fui-hair: #b0452a;
   --fui-glass-edge: #000000;
   --fui-glass-shine: .9;
   --fui-glass-chroma: .5;

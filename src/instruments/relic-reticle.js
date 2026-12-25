@@ -20,15 +20,21 @@ fui-relic-reticle .rl-ind{animation:fui-rl-pulse 1.15s ease-in-out infinite alte
 @media (prefers-reduced-motion:reduce){fui-relic-reticle .rl-ind{animation:none}fui-relic-reticle .g-rel{transition:none}}
 `;
 export class FuiRelicReticle extends FuiElement {
-  static meta = { drawn: 'imported',
-    tag: 'fui-relic-reticle', category: 'instrument',
-    summary: "Zac's Relic Telemetry Reticle HUD: scrolls, lobes, a notched frame, a gear-ringed reticle and a lens core, with live readouts. Quiet at rest (reticle and core only); scan() or reveal brings up the rest.",
+  static modes = { locked: 'locked' };
+  static renamed = { value: 'reading' };
+  static meta = {
+    drawn: 'imported',
+    tag: 'fui-relic-reticle',
+    category: 'instrument',
+    job: 'point',
+    summary:
+      "Zac's Relic Telemetry Reticle HUD: scrolls, lobes, a notched frame, a gear-ringed reticle and a lens core, with live readouts. Quiet at rest (reticle and core only); scan() or reveal brings up the rest.",
     example: '<fui-relic-reticle code="ARC-01 · PSC" year="2025"></fui-relic-reticle>',
     props: {
       code: { type: 'string', default: 'ARC-01', summary: 'Top-left readout.' },
       year: { type: 'string', default: '2025', summary: 'Top-right readout and the side labels.' },
       role: { type: 'string', default: 'ROLE', summary: 'Bottom-left readout.' },
-      value: { type: 'string', default: '7', summary: 'Bottom-right readout.' },
+      reading: { type: 'string', default: '7', summary: 'Bottom-right readout.' },
       index: { type: 'string', default: '01', summary: 'Small index on the upper left of the frame.' },
       lock: { type: 'string', default: 'LOCK 16% · Δ +0.42°', summary: 'Line under the reticle.' },
       quiet: { type: 'boolean', default: true, summary: 'Show only the reticle and core until scan or reveal.' },
@@ -36,12 +42,28 @@ export class FuiRelicReticle extends FuiElement {
       locked: { type: 'boolean', default: false, summary: 'Brighten the micro-detail and pulse the indicators.' },
     },
   };
-  mount() { injectCSS('relic-reticle', CSS); this.setAttribute('aria-hidden', 'true'); }
-  scan() { this.classList.add('fui-scan'); clearTimeout(this._t); this._t = setTimeout(() => this.classList.remove('fui-scan'), 1600); }
-  propChanged() { this.invalidate(); }
+  mount() {
+    injectCSS('relic-reticle', CSS);
+    this.setAttribute('aria-hidden', 'true');
+  }
+  scan() {
+    this.classList.add('fui-scan');
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.classList.remove('fui-scan'), 1600);
+  }
+  propChanged() {
+    this.invalidate();
+  }
   update() {
     const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-    const m = { T1: `${this.get('code')}`, T2: this.get('year'), T3: this.get('role'), T4: this.get('value'), N: this.get('index'), LOCK: this.get('lock') };
+    const m = {
+      T1: `${this.get('code')}`,
+      T2: this.get('year'),
+      T3: this.get('role'),
+      T4: this.get('reading'),
+      N: this.get('index'),
+      LOCK: this.get('lock'),
+    };
     const svg = RELIC_SVG.replace(/@@(\w+)@@/g, (_, k) => esc(m[k]));
     this.innerHTML = `<svg viewBox="0 0 700 700">${svg}</svg>`;
   }

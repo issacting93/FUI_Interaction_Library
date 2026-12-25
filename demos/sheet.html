@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drawing sheets · FUI Interaction Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../src/tokens/themes/all.css">
+<link rel="stylesheet" href="sheet.css">
+</head>
+<body>
+<header>
+  <h1>Drawing sheets</h1>
+  <button id="prev" type="button">Previous</button>
+  <label><span>Piece</span> <select id="piece"></select></label>
+  <button id="next" type="button">Next</button>
+  <label><span>Paper</span> <select id="paper"></select></label>
+  <label class="tick"><input id="notes" type="checkbox" checked> Notes</label>
+  <button id="save" type="button">Save PNG</button>
+  <span id="said" role="status"></span>
+</header>
+<main><fui-sheet data-scene></fui-sheet></main>
+<script type="module" src="sheet.js"></script>
+</body>
+</html>

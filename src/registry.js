@@ -42,7 +42,17 @@ import { FuiReticle } from './instruments/reticle.js';
 import { FuiPitchScale } from './instruments/pitch-scale.js';
 import { FuiDial } from './instruments/dial.js';
 import { FuiClock } from './instruments/clock.js';
-import { FuiIris } from './objects/iris.js';
+import { FuiEye } from './objects/eye.js';
+import { FuiSpine } from './objects/spine.js';
+import { FuiPlatedDisc } from './objects/plated-disc.js';
+import { FuiReliquary } from './objects/reliquary.js';
+import { FuiAquarium } from './objects/aquarium.js';
+import { FuiMemoryRotor } from './objects/memory-rotor.js';
+import { FuiArmouredRotor } from './objects/armoured-rotor.js';
+import { FuiBrassRotor } from './objects/brass-rotor.js';
+import { FuiClockworkOrb } from './objects/clockwork-orb.js';
+import { FuiHexOrb } from './objects/hex-orb.js';
+import { FuiForgeGimbal } from './objects/forge-gimbal.js';
 import { FuiOrb } from './objects/orb.js';
 import { FuiRecordSheet } from './blocks/record-sheet.js';
 import { FuiCaption } from './blocks/caption.js';
@@ -55,16 +65,94 @@ import { FuiIrisRead } from './scenes/iris-read.js';
 import { FuiArchiveHero } from './scenes/archive-hero.js';
 import { FuiHybrid } from './scenes/hybrid.js';
 import { FuiCinema } from './scenes/cinema.js';
+import { FuiSheet } from './scenes/sheet.js';
 import { FuiAtmosphere } from './atmospheres/atmosphere.js';
 import { FuiDress } from './atmospheres/dress.js';
 import { FuiLens } from './atmospheres/lens.js';
 
 export const registry = [
-  FuiTickRow, FuiBracket, FuiCrosshair, FuiChevrons, FuiTag, FuiFrame, FuiBadge, FuiStencil, FuiRail, FuiNode, FuiDataBlock, FuiBarStack, FuiLattice,
-  FuiReticle, FuiRelicReticle, FuiPitchScale, FuiDial, FuiClock, FuiGearedReticle, FuiCyberpunkDial, FuiSignalWheel, FuiRadar, FuiHeadingTape, FuiCompass, FuiLuopan, FuiBearingStack, FuiHelmDial, FuiRangeRing, FuiWingReticle, FuiFan, FuiChrono, FuiConstellation, FuiWaveform,
-  FuiIris, FuiOrb, FuiAperture, FuiHalo, FuiKarbandi, FuiEmblem, FuiBladeRing, FuiNibDial, FuiForge, FuiHolo, FuiEclipse, FuiRotor,
-  FuiRecordSheet, FuiCaption, FuiProofTile, FuiTicker, FuiIndexList, FuiAdjustPanel,
-  FuiFragmentsLadder, FuiIrisRead, FuiArchiveHero, FuiHybrid, FuiCinema,
-  FuiAtmosphere, FuiDress, FuiLens,
+  FuiTickRow,
+  FuiBracket,
+  FuiCrosshair,
+  FuiChevrons,
+  FuiTag,
+  FuiFrame,
+  FuiBadge,
+  FuiStencil,
+  FuiRail,
+  FuiNode,
+  FuiDataBlock,
+  FuiBarStack,
+  FuiLattice,
+  FuiReticle,
+  FuiRelicReticle,
+  FuiPitchScale,
+  FuiDial,
+  FuiClock,
+  FuiGearedReticle,
+  FuiCyberpunkDial,
+  FuiSignalWheel,
+  FuiRadar,
+  FuiHeadingTape,
+  FuiCompass,
+  FuiLuopan,
+  FuiBearingStack,
+  FuiHelmDial,
+  FuiRangeRing,
+  FuiWingReticle,
+  FuiFan,
+  FuiChrono,
+  FuiConstellation,
+  FuiWaveform,
+  FuiEye,
+  FuiSpine,
+  FuiPlatedDisc,
+  FuiReliquary,
+  FuiAquarium,
+  FuiMemoryRotor,
+  FuiArmouredRotor,
+  FuiBrassRotor,
+  FuiClockworkOrb,
+  FuiHexOrb,
+  FuiForgeGimbal,
+  FuiOrb,
+  FuiAperture,
+  FuiHalo,
+  FuiKarbandi,
+  FuiEmblem,
+  FuiBladeRing,
+  FuiNibDial,
+  FuiForge,
+  FuiHolo,
+  FuiEclipse,
+  FuiRotor,
+  FuiRecordSheet,
+  FuiCaption,
+  FuiProofTile,
+  FuiTicker,
+  FuiIndexList,
+  FuiAdjustPanel,
+  FuiFragmentsLadder,
+  FuiIrisRead,
+  FuiArchiveHero,
+  FuiHybrid,
+  FuiSheet,
+  FuiCinema,
+  FuiAtmosphere,
+  FuiDress,
+  FuiLens,
 ];
-export const categories = ['mark', 'instrument', 'object', 'block', 'scene', 'atmosphere'];
+export const categories = ['mark', 'instrument', 'machine', 'object', 'block', 'scene', 'atmosphere'];
+
+/** What a piece is for. The gallery and the docs are ordered by this. */
+export const jobs = {
+  read: { name: 'Read a value', note: 'Shows a number, a heading, a time or a signal.' },
+  point: { name: 'Point at something', note: 'Aims at a place or marks a target.' },
+  choose: { name: 'Choose', note: 'Lets a person pick one of several things.' },
+  frame: { name: 'Frame content', note: 'Holds, labels or divides words and pictures.' },
+  mood: { name: 'Set the mood', note: 'Sits behind or over everything else.' },
+  hero: { name: 'Be the hero', note: 'The one large thing on a screen.' },
+  screen: { name: 'Whole screens', note: 'Finished screens made from the other pieces.' },
+};
+/** Every piece except the old tags that another piece has replaced. */
+export const current = registry.filter((C) => !C.meta.replacedBy);
