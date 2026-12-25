@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: ['looks', 'controls gallery pages', 'machines:1/3', 'machines:2/3', 'machines:3/3']
+        suite: ['looks', 'controls gallery pages sheet', 'machines:1/3', 'machines:2/3', 'machines:3/3']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

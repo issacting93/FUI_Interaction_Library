@@ -62,6 +62,11 @@ async function fill(node) {
   const show = node.querySelector('.show');
   const box = show.firstElementChild;
   await loaded;
+  if (card.C.still) {
+    const src = new URL(`../assets/posters/${card.C.still}.webp`, import.meta.url).href;
+    show.innerHTML = `<img alt="" src="${src}" style="width:100%;height:100%;object-fit:cover">`;
+    return;
+  }
   if (card.job === 'screen') {
     // a whole page, drawn at its own width and scaled down
     const w = 1200;

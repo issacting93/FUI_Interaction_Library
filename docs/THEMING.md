@@ -45,7 +45,7 @@ Other token groups: type roles (`--fui-font-display`, `-numeral`, `-mono`, `-asi
 
 ## Canvas and WebGL read tokens too
 
-Pieces that draw into a canvas call `tokens(el, {ink: 'ink', panel: 'panel'})` from `core/theme.js`. It resolves the semantic colours for that element, and `FuiElement` redraws when any `data-fui-theme` attribute changes. Nothing in a component hard-codes a colour, with one exception: the 3D machines (`fui-eye`, `fui-spine` and the rest) are bone, steel and glass in every theme. They sit on the theme's surface with a clear background, and their lights and orange accents take the theme's `signal` colour. `tint="own"` keeps the original accents. Their material is a separate choice: `finish="ceramic"` and `finish="carbon"` bring a green light of their own, and `tint="theme"` puts the theme's colour back.
+Pieces that draw into a canvas call `tokens(el, {ink: 'ink', panel: 'panel'})` from `core/theme.js`. It resolves the semantic colours for that element, and `FuiElement` redraws when any `data-fui-theme` attribute changes. Nothing in a component hard-codes a colour, with one exception: the 3D machines (`fui-eye`, `fui-spine` and the rest) are bone, steel and glass in every theme. They sit on the theme's surface with a clear background, and their lights and orange accents take the theme's `signal` colour. `tint="own"` keeps the original accents. Their material is a separate choice: `finish="ceramic"` and `finish="carbon"` bring a green light of their own, and `tint="theme"` puts the theme's colour back. `finish="drawing"` uses only the theme's `ink`.
 
 ## State, intensity and rank
 

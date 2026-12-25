@@ -99,7 +99,7 @@ for (const C of registry) {
   }
 }
 for (const { meta: m } of registry.filter((C) => C.meta.category === 'machine'))
-  for (const look of ['', '-ceramic', '-carbon'])
+  for (const look of ['', '-ceramic', '-carbon', '-drawing'])
     if (!existsSync(join(root, `assets/posters/${m.tag.slice(4)}${look}.webp`)))
       fail(`${m.tag}: 3D pieces need assets/posters/${m.tag.slice(4)}${look}.webp for pages without WebGL`);
 // what a piece is for, and which of its props the shared value moves

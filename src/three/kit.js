@@ -2,7 +2,8 @@
    own canvas, so a page can hold many pieces without running out of contexts. Loaded only when a 3D piece is first seen. */
 import * as THREE from '../vendor/three.module.min.js';
 import { wear, LIGHT } from './finish.js';
-export { THREE, wear, LIGHT };
+import { trace } from './trace.js';
+export { THREE, wear, LIGHT, trace };
 
 let R = null,
   cw = 0,

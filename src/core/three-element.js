@@ -12,6 +12,7 @@ const CSS = `
 [data-fui3d][data-live]>img{opacity:0}
 `;
 const D = Math.PI / 180;
+const BLANK = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E';
 
 /** Props every 3D piece has. A piece spreads these after its own. */
 export const VIEW = {
@@ -20,10 +21,10 @@ export const VIEW = {
   zoom: { type: 'number', min: 0.6, max: 3, step: 0.05, default: 1, summary: 'Size in its box.' },
   finish: {
     type: 'enum',
-    options: ['original', 'ceramic', 'carbon'],
+    options: ['original', 'ceramic', 'carbon', 'drawing'],
     default: 'original',
     summary:
-      'What it is made of. Original is the material it was designed in; ceramic is white shell over black carbon; carbon is all black with bright accents.',
+      'What it is made of. Original is the material it was designed in; ceramic is white shell over black carbon; carbon is all black with bright accents; drawing is line work in the ink of the theme.',
   },
   tint: {
     type: 'enum',
@@ -46,7 +47,7 @@ export const finishes = (own, summary) => ({
   ...VIEW.finish,
   options: [...own, ...VIEW.finish.options.slice(1)],
   default: own[0],
-  summary: `${summary} Ceramic is white shell over black carbon; carbon is all black with bright accents.`,
+  summary: `${summary} Ceramic is white shell over black carbon; carbon is all black with bright accents; drawing is line work in the ink of the theme.`,
 });
 export const GROUND = {
   type: 'enum',
@@ -120,13 +121,19 @@ export class Fui3D extends FuiElement {
     );
     this._io.observe(this);
   }
-  /** The poster for this look: assets/posters/<name>.webp, or <name>-ceramic and <name>-carbon in those finishes. */
+  /** The poster for this look: assets/posters/<name>.webp, or <name>-ceramic and so on in the other finishes. */
   _still() {
     const finish = this.get('finish');
     const name =
       this.constructor.poster?.(this) ||
       this.localName.slice(4) + (VIEW.finish.options.indexOf(finish) > 0 ? `-${finish}` : '');
-    this._img.src = new URL(`../../assets/posters/${name}.webp`, import.meta.url).href;
+    const url = new URL(`../../assets/posters/${name}.webp`, import.meta.url).href;
+    // a drawing is kept as white ink on nothing, and takes the ink of the theme by being a mask
+    const line = finish === 'drawing' && name.endsWith(finish);
+    this._img.src = line ? BLANK : url;
+    this._img.style.cssText = line
+      ? `background:var(--fui-ink);-webkit-mask:url("${url}") center/contain no-repeat;mask:url("${url}") center/contain no-repeat`
+      : '';
   }
   unmount() {
     this._un();
@@ -191,6 +198,7 @@ export class Fui3D extends FuiElement {
 
   themeChanged() {
     this._glow = null;
+    this._pen = null;
   }
   /** The theme's lead colour, for the lights and accents. A piece whose own metal is that colour says `static accents = false`. */
   _tint() {
@@ -283,8 +291,18 @@ export class Fui3D extends FuiElement {
     V.H = Math.max(2, Math.round(V.h * s));
     V.clear = this.constructor.meta.props.ground ? this.get('ground') === 'none' : false;
     this._kit.wear(this.get('finish'));
-    if (this._kit.paint(this._cv, V.W, V.H, (R) => this._live.draw(R), this._tint()))
-      this.setAttribute('data-live', '');
+    const line = this.get('finish') === 'drawing';
+    const draw = line ? (R) => (this.seen = this._trace(R, V.W, V.H)) : (R) => this._live.draw(R);
+    if (this._kit.paint(this._cv, V.W, V.H, draw, line ? null : this._tint())) this.setAttribute('data-live', '');
+  }
+
+  /** The piece as lines, in the theme's ink. See src/three/trace.js for the options. */
+  _trace(R, W, H, more) {
+    if (!this._pen)
+      this._pen = tokens(this, { ink: 'ink' })
+        .ink.slice(0, 3)
+        .map((v) => v / 255);
+    return this._kit.trace(R, W, H, (r) => this._live.draw(r), { ink: this._pen, px: W / this._V.w, ...more });
   }
 
   _at(e) {

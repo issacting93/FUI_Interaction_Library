@@ -889,7 +889,7 @@ Import: `src/objects/eye.js`
 | `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
 | `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
 | `zoom` | number 0.6 to 3 | 1 | Size in its box. |
-| `finish` | original / ceramic / carbon | "original" | What it is made of. Original is the material it was designed in; ceramic is white shell over black carbon; carbon is all black with bright accents. |
+| `finish` | original / ceramic / carbon / drawing | "original" | What it is made of. Original is the material it was designed in; ceramic is white shell over black carbon; carbon is all black with bright accents; drawing is line work in the ink of the theme. |
 | `tint` | auto / theme / own | "auto" | The colour of its lights and accents. Auto is the theme, or the green that comes with a ceramic or carbon finish; theme is always the theme; own keeps ember orange. |
 | `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
 
@@ -916,7 +916,7 @@ Import: `src/objects/spine.js`
 | `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
 | `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
 | `zoom` | number 0.6 to 3 | 1 | Size in its box. |
-| `finish` | original / ceramic / carbon | "original" | What it is made of. Original is the material it was designed in; ceramic is white shell over black carbon; carbon is all black with bright accents. |
+| `finish` | original / ceramic / carbon / drawing | "original" | What it is made of. Original is the material it was designed in; ceramic is white shell over black carbon; carbon is all black with bright accents; drawing is line work in the ink of the theme. |
 | `tint` | auto / theme / own | "auto" | The colour of its lights and accents. Auto is the theme, or the green that comes with a ceramic or carbon finish; theme is always the theme; own keeps ember orange. |
 | `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
 
@@ -945,7 +945,7 @@ Import: `src/objects/plated-disc.js`
 | `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
 | `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
 | `zoom` | number 0.6 to 3 | 1 | Size in its box. |
-| `finish` | original / ceramic / carbon | "original" | What it is made of. Original is the material it was designed in; ceramic is white shell over black carbon; carbon is all black with bright accents. |
+| `finish` | original / ceramic / carbon / drawing | "original" | What it is made of. Original is the material it was designed in; ceramic is white shell over black carbon; carbon is all black with bright accents; drawing is line work in the ink of the theme. |
 | `tint` | auto / theme / own | "auto" | The colour of its lights and accents. Auto is the theme, or the green that comes with a ceramic or carbon finish; theme is always the theme; own keeps ember orange. |
 | `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
 
@@ -970,7 +970,7 @@ Import: `src/objects/reliquary.js`
 | `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
 | `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
 | `zoom` | number 0.6 to 3 | 1 | Size in its box. |
-| `finish` | original / ceramic / carbon | "original" | What it is made of. Original is the material it was designed in; ceramic is white shell over black carbon; carbon is all black with bright accents. |
+| `finish` | original / ceramic / carbon / drawing | "original" | What it is made of. Original is the material it was designed in; ceramic is white shell over black carbon; carbon is all black with bright accents; drawing is line work in the ink of the theme. |
 | `tint` | auto / theme / own | "auto" | The colour of its lights and accents. Auto is the theme, or the green that comes with a ceramic or carbon finish; theme is always the theme; own keeps ember orange. |
 | `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
 
@@ -995,7 +995,7 @@ Import: `src/objects/aquarium.js`
 | `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
 | `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
 | `zoom` | number 0.6 to 3 | 1 | Size in its box. |
-| `finish` | original / ceramic / carbon | "original" | What it is made of. Original is the material it was designed in; ceramic is white shell over black carbon; carbon is all black with bright accents. |
+| `finish` | original / ceramic / carbon / drawing | "original" | What it is made of. Original is the material it was designed in; ceramic is white shell over black carbon; carbon is all black with bright accents; drawing is line work in the ink of the theme. |
 | `tint` | auto / theme / own | "auto" | The colour of its lights and accents. Auto is the theme, or the green that comes with a ceramic or carbon finish; theme is always the theme; own keeps ember orange. |
 | `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
 
@@ -1025,7 +1025,7 @@ Import: `src/objects/memory-rotor.js`
 | `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
 | `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
 | `zoom` | number 0.6 to 3 | 1 | Size in its box. |
-| `finish` | original / ceramic / carbon | "original" | What it is made of. Original is the material it was designed in; ceramic is white shell over black carbon; carbon is all black with bright accents. |
+| `finish` | original / ceramic / carbon / drawing | "original" | What it is made of. Original is the material it was designed in; ceramic is white shell over black carbon; carbon is all black with bright accents; drawing is line work in the ink of the theme. |
 | `tint` | auto / theme / own | "auto" | The colour of its lights and accents. Auto is the theme, or the green that comes with a ceramic or carbon finish; theme is always the theme; own keeps ember orange. |
 | `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
 
@@ -1053,7 +1053,7 @@ Import: `src/objects/armoured-rotor.js`
 | `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
 | `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
 | `zoom` | number 0.6 to 3 | 1 | Size in its box. |
-| `finish` | bone / gilded / ceramic / carbon | "bone" | Bone is pale plate; gilded is gilt openwork with violet inlay. Ceramic is white shell over black carbon; carbon is all black with bright accents. |
+| `finish` | bone / gilded / ceramic / carbon / drawing | "bone" | Bone is pale plate; gilded is gilt openwork with violet inlay. Ceramic is white shell over black carbon; carbon is all black with bright accents; drawing is line work in the ink of the theme. |
 | `tint` | auto / theme / own | "auto" | The colour of its lights and accents. Auto is the theme, or the green that comes with a ceramic or carbon finish; theme is always the theme; own keeps ember orange. |
 | `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
 
@@ -1081,7 +1081,7 @@ Import: `src/objects/brass-rotor.js`
 | `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
 | `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
 | `zoom` | number 0.6 to 3 | 1 | Size in its box. |
-| `finish` | original / ceramic / carbon | "original" | What it is made of. Original is the material it was designed in; ceramic is white shell over black carbon; carbon is all black with bright accents. |
+| `finish` | original / ceramic / carbon / drawing | "original" | What it is made of. Original is the material it was designed in; ceramic is white shell over black carbon; carbon is all black with bright accents; drawing is line work in the ink of the theme. |
 | `tint` | auto / theme / own | "auto" | The colour of its lights and accents. Auto is the theme, or the green that comes with a ceramic or carbon finish; theme is always the theme; own keeps ember orange. |
 | `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
 
@@ -1110,7 +1110,7 @@ Import: `src/objects/clockwork-orb.js`
 | `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
 | `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
 | `zoom` | number 0.6 to 3 | 1 | Size in its box. |
-| `finish` | original / ceramic / carbon | "original" | What it is made of. Original is the material it was designed in; ceramic is white shell over black carbon; carbon is all black with bright accents. |
+| `finish` | original / ceramic / carbon / drawing | "original" | What it is made of. Original is the material it was designed in; ceramic is white shell over black carbon; carbon is all black with bright accents; drawing is line work in the ink of the theme. |
 | `tint` | auto / theme / own | "auto" | The colour of its lights and accents. Auto is the theme, or the green that comes with a ceramic or carbon finish; theme is always the theme; own keeps ember orange. |
 | `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
 
@@ -1139,7 +1139,7 @@ Import: `src/objects/hex-orb.js`
 | `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
 | `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
 | `zoom` | number 0.6 to 3 | 1 | Size in its box. |
-| `finish` | original / ceramic / carbon | "original" | What it is made of. Original is the material it was designed in; ceramic is white shell over black carbon; carbon is all black with bright accents. |
+| `finish` | original / ceramic / carbon / drawing | "original" | What it is made of. Original is the material it was designed in; ceramic is white shell over black carbon; carbon is all black with bright accents; drawing is line work in the ink of the theme. |
 | `tint` | auto / theme / own | "auto" | The colour of its lights and accents. Auto is the theme, or the green that comes with a ceramic or carbon finish; theme is always the theme; own keeps ember orange. |
 | `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
 
@@ -1168,7 +1168,7 @@ Import: `src/objects/forge-gimbal.js`
 | `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
 | `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
 | `zoom` | number 0.6 to 3 | 1 | Size in its box. |
-| `finish` | machine / relic / ceramic / carbon | "machine" | Machine is lit metal; relic is drawn in coral line with teal where it is live. Ceramic is white shell over black carbon; carbon is all black with bright accents. |
+| `finish` | machine / relic / ceramic / carbon / drawing | "machine" | Machine is lit metal; relic is drawn in coral line with teal where it is live. Ceramic is white shell over black carbon; carbon is all black with bright accents; drawing is line work in the ink of the theme. |
 | `tint` | auto / theme / own | "auto" | The colour of its lights and accents. Auto is the theme, or the green that comes with a ceramic or carbon finish; theme is always the theme; own keeps ember orange. |
 | `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
 
@@ -1380,6 +1380,24 @@ It has no `value`.
 | `frame` | dial / reticle | "reticle" | Instrument round the hero orb. |
 | `texture` | glyph / emblem | "glyph" | Hero orb surface. |
 | `emblem` | string | "" | Emblem URL for texture="emblem". |
+
+### `<fui-sheet>`
+
+An engineering drawing of a 3D piece, ruled live from the model: a main view you can turn, a section with the cut hatched, a side view, a magnified detail, part names, and dimensions measured as it moves.
+
+Import: `src/scenes/sheet.js`
+
+It has no `value`.
+
+```html
+<fui-sheet piece="eye" paper="black"></fui-sheet>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `piece` | eye / spine / plated-disc / reliquary / memory-rotor / forge-gimbal / aquarium / armoured-rotor / brass-rotor / clockwork-orb / hex-orb | "eye" | The 3D piece to draw. |
+| `paper` | black / blue / white / theme | "black" | Paper and ink. Theme takes both from the page. |
+| `notes` | boolean | true | Show part names, dimensions and degrees. |
 
 ### `<fui-cinema>`
 

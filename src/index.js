@@ -30,6 +30,7 @@ import './blocks/adjust-panel.js';
 import './scenes/fragments-ladder.js';
 import './scenes/iris-read.js';
 import './scenes/archive-hero.js';
+import './scenes/sheet.js';
 import './scenes/cinema.js'; // brings the cinematic marks, instruments, objects and the lens with it
 import './atmospheres/atmosphere.js';
 import './atmospheres/dress.js';

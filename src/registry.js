@@ -65,6 +65,7 @@ import { FuiIrisRead } from './scenes/iris-read.js';
 import { FuiArchiveHero } from './scenes/archive-hero.js';
 import { FuiHybrid } from './scenes/hybrid.js';
 import { FuiCinema } from './scenes/cinema.js';
+import { FuiSheet } from './scenes/sheet.js';
 import { FuiAtmosphere } from './atmospheres/atmosphere.js';
 import { FuiDress } from './atmospheres/dress.js';
 import { FuiLens } from './atmospheres/lens.js';
@@ -135,6 +136,7 @@ export const registry = [
   FuiIrisRead,
   FuiArchiveHero,
   FuiHybrid,
+  FuiSheet,
   FuiCinema,
   FuiAtmosphere,
   FuiDress,

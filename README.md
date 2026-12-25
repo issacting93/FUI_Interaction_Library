@@ -72,11 +72,21 @@ dial.addEventListener('fui-change', (e) => { spine.value = e.detail.value; });
 `value` works on all of them too.
 
 - Drag, arrow keys and pinch turn and zoom every one; Enter does what a tap does. `yaw`, `pitch` and `zoom` set the view.
-- `finish` changes what a piece is made of. The default is its own bone, steel and brass. `finish="ceramic"` is white shell over black carbon, and `finish="carbon"` is all black with bright accents; both light up green, except the two orbs, which stay blue-white. The armoured rotor also has `gilded`, and the Forge gimbal `relic`.
+- `finish` changes what a piece is made of. The default is its own bone, steel and brass. `finish="ceramic"` is white shell over black carbon, and `finish="carbon"` is all black with bright accents; both light up green, except the two orbs, which stay blue-white. `finish="drawing"` turns the piece into line work in the ink of the theme, still moving. The armoured rotor also has `gilded`, and the Forge gimbal `relic`.
 - Lights and accents follow the theme and `state` in the original finish. In the other two, `tint="theme"` swaps the green for the theme's colour. `tint="own"` keeps the ember orange.
 - Most sit on your page with a clear background (`ground="studio"` brings the backdrop back); the memory rotor, the Forge gimbal and the aquarium keep their own dark rooms.
 - All of them share one WebGL context. Until a piece has loaded, and where there is no WebGL, it shows a still from `assets/posters/`. `detail="poster"` keeps it there, for pages that show many.
 - Size each with `--fui-<name>-size`. How they are built: [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md#adding-a-3d-machine).
+
+## Drawing sheets
+
+`demos/sheet.html` turns any 3D piece into an engineering drawing: a main view you can turn, a section with the cut hatched, a side view, a magnified detail, part names and a width measured as it moves. Every line is ruled live from the model. Black, blue or white paper, and a PNG at 3200 px.
+
+```html
+<fui-sheet piece="spine" paper="blue"></fui-sheet>
+```
+
+On a narrow page it stacks and numbers the parts instead. Names, places and sizes for each piece are in `src/scenes/sheet-notes.js`; the line work is `src/three/trace.js`.
 
 ## Cinema: film-title screens
 

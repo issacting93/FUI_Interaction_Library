@@ -3,6 +3,7 @@
      controls   value, state, intensity, rank, fui-change and the old names
      gallery    search, filters, the tag to copy, the import paths
      pages      every page in demos/ and gallery/ loads clean and fits a phone
+     sheet      an engineering drawing fills all its views, changes piece and can be saved
      machines   every 3D piece builds and follows its value. machines:1/2 runs the first half
    With no suite it runs all of them. Add --update to save new pictures for looks.
    Needs Playwright (npm install). 3D runs in software, so machines is the slow one. */
@@ -384,6 +385,41 @@ async function pagesSuite() {
   ok(`${pages.length} pages load clean`);
 }
 
+/* ---------- sheet ---------- */
+async function sheetSuite() {
+  const page = await open('/demos/sheet.html?piece=brass-rotor');
+  const drawn = async (piece) => {
+    await page.waitForFunction(
+      (p) => {
+        const s = document.querySelector('fui-sheet');
+        return s.piece3d?.localName === `fui-${p}` && s._at && s.querySelector('[data-live] text');
+      },
+      piece,
+      { timeout: 90000 },
+    );
+    const empty = await page.evaluate(() =>
+      [...document.querySelectorAll('fui-sheet .box canvas')]
+        .filter((cv) => {
+          const c = new OffscreenCanvas(60, 60).getContext('2d');
+          c.drawImage(cv, 0, 0, 60, 60);
+          return c.getImageData(0, 0, 60, 60).data.filter((v, i) => i % 4 === 3 && v > 20).length < 60;
+        })
+        .map((cv) => cv.parentElement.className || cv.parentElement.localName),
+    );
+    if (empty.length) fail(`sheet: ${piece} left these views empty: ${empty.join(', ')}`);
+  };
+  await drawn('brass-rotor');
+  await page.click('#next');
+  await drawn('clockwork-orb');
+  const saved = page.waitForEvent('download');
+  await page.click('#save');
+  expect((await saved).suggestedFilename() === 'clockwork-orb-sheet.png', 'sheet: the picture has the wrong name');
+  const problems = drain(page);
+  if (problems.length) fail(`sheet: ${[...new Set(problems)].join(' | ')}`);
+  ok('a sheet fills its views, changes piece and saves');
+  await page.close();
+}
+
 /* ---------- machines ---------- */
 async function machinesSuite(part = '1/1') {
   const [nth, of] = part.split('/').map(Number);
@@ -425,7 +461,7 @@ async function machinesSuite(part = '1/1') {
       const d = await compare(page, a, b);
       if (drives && d.worst < 0.8) fail(`${tag}: value 0 and value 1 look the same (${d.worst.toFixed(2)})`);
       let was = b;
-      for (const finish of ['ceramic', 'carbon']) {
+      for (const finish of ['ceramic', 'carbon', 'drawing']) {
         await page.evaluate((f) => window.el.setAttribute('finish', f), finish);
         const now = await shot(null);
         const { worst } = await compare(page, was, now);
@@ -448,6 +484,7 @@ const suites = {
   controls: controlsSuite,
   gallery: gallerySuite,
   pages: pagesSuite,
+  sheet: sheetSuite,
   machines: machinesSuite,
 };
 for (const name of asked.length ? asked : Object.keys(suites)) {

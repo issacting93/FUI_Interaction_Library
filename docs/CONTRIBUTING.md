@@ -28,7 +28,7 @@ A new look for the dial is one file in `src/instruments/dial/` and one line in `
 
 ## Tests
 
-`npm test` needs no browser. `npm run test:browser` runs five suites, and each can run alone (`npm run test:browser -- looks`): `looks` compares every piece with its picture, `controls` tries the shared controls and old names, `gallery` uses the gallery, `pages` opens every page at phone width, and `machines` builds every 3D piece. When a look changes on purpose, run `npm run looks` and commit the new pictures. What failed is saved in `tests/out/`.
+`npm test` needs no browser. `npm run test:browser` runs six suites, and each can run alone (`npm run test:browser -- looks`): `looks` compares every piece with its picture, `controls` tries the shared controls and old names, `gallery` uses the gallery, `pages` opens every page at phone width, `sheet` draws an engineering sheet, and `machines` builds every 3D piece. When a look changes on purpose, run `npm run looks` and commit the new pictures. What failed is saved in `tests/out/`.
 
 ## Rules that keep it consistent
 
@@ -77,5 +77,5 @@ export function live(model, V, el) {                                            
 - Models are shared, so `draw` must set every uniform and pose it depends on. If two copies cannot share one model, export `single = true`.
 - Light it with a studio from `src/three/view.js` and finish with its `Film`, which also gives a clear background when `V.clear` is set.
 - `el.hold()` stops the loop and `el.render(seconds)` moves time on and draws once, for tests and stills.
-- Add a poster, about 720px, made in the browser console of the gallery and saved as `assets/posters/<name>.webp`: `$0.pixelRatio = 1; $0.render(1); $0.querySelector('canvas').toDataURL('image/webp', .86)`. Do the same with `finish="ceramic"` and `finish="carbon"`, saved as `<name>-ceramic.webp` and `<name>-carbon.webp`. `npm test` fails without them.
+- Add a poster, about 720px, made in the browser console of the gallery and saved as `assets/posters/<name>.webp`: `$0.pixelRatio = 1; $0.render(1); $0.querySelector('canvas').toDataURL('image/webp', .86)`. Do the same with `finish="ceramic"` and `finish="carbon"`, saved as `<name>-ceramic.webp` and `<name>-carbon.webp`, and with `finish="drawing" style="--fui-ink:#fff"` as `<name>-drawing.webp`. Add the piece to `src/scenes/sheet-notes.js` and `sheet.js` so it gets a drawing sheet. `npm test` fails without them.
 - Call `suit(scene)` (`src/three/finish.js`) once the model is built. It sorts each material by colour and metalness into shell, frame, metal and accent, and gives the piece both finishes. Look at both; `slots` sets the parts by hand for a model that numbers them.
