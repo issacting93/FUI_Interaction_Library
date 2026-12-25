@@ -258,32 +258,6 @@ Import: `src/instruments/waveform.js`
 | `phase` | number 0 to 10 | 0 | Where it is in time. |
 | `live` | boolean | false | Let it run. |
 
-### `<fui-data-ladder>`
-
-A log scale you can see: two to six counts, each a layer of a cone where one mark is one thing, from eight up to a hundred thousand. Tap for the next level; point at a mark and it lifts. Emits fui-step when it lands on a level and fui-point for the mark under the pointer.
-
-Import: `src/objects/data-ladder.js`
-
-`value` moves `level`.
-
-```html
-<fui-data-ladder level="3"></fui-data-ladder>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `levels` | json | [] | Counts from 2 to 100,000, as numbers or as { n, name }. The default is the AROMA study. |
-| `level` | number 1 to 6 | 3 | Where it stands. 2.5 is halfway between the second and third. |
-| `tour` | boolean | false | Move through the levels by itself. |
-| `ground` | none / studio | "none" | None lets the page show through; studio adds the lit backdrop it was designed on. |
-| `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
-| `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
-| `zoom` | number 0.6 to 3 | 1 | Size in its box. |
-| `tint` | theme / own | "theme" | Theme gives its lights and accents the colour of the theme; own keeps ember orange. Bone and metal never change. |
-| `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
-
-\* Redraws the texture, so the adjust panel applies it when you release the slider.
-
 ## Point at something
 
 Aims at a place or marks a target.

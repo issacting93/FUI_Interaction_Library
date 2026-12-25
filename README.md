@@ -2,7 +2,7 @@
 
 Framework-free web components for futuristic UI: marks, instruments, objects, blocks, scenes and atmospheres, themed with CSS variables. Built from the portfolio artifacts (HUD Forge kit, Memory orb, Memory Archive, Fragments ladder, the 3D hero pieces), so every piece here has been used in a real page.
 
-- 66 components, plain ES modules, no build step, nothing to install to use it. The twelve 3D machines use a copy of three.js kept in `src/vendor/`, loaded only when one of them comes on screen.
+- 65 components, plain ES modules, no build step, nothing to install to use it. The eleven 3D machines use a copy of three.js kept in `src/vendor/`, loaded only when one of them comes on screen.
 - Seven themes (Ink, Night ink, Sodium, Gold, Ember, Brass, Steel). A theme is one attribute.
 - Use one small piece or a whole scene with the same three lines.
 - Every component describes itself (`meta`), so the gallery and the adjust panel build their controls automatically.
@@ -36,7 +36,7 @@ dial.addEventListener('fui-change', (e) => { spine.value = e.detail.value; });
 
 | Job | Some of the pieces |
 | --- | --- |
-| Read a value | `fui-radar`, `fui-range-ring`, `fui-compass`, `fui-heading-tape`, `fui-waveform`, `fui-data-ladder` |
+| Read a value | `fui-radar`, `fui-range-ring`, `fui-compass`, `fui-heading-tape`, `fui-waveform` |
 | Point at something | `fui-reticle`, `fui-geared-reticle`, `fui-crosshair`, `fui-helm-dial` |
 | Choose | `fui-dial`, `fui-index-list`, `fui-badge`, `fui-constellation` |
 | Frame content | `fui-frame`, `fui-caption`, `fui-tag`, `fui-record-sheet`, `fui-stencil` |
@@ -53,7 +53,6 @@ dial.addEventListener('fui-change', (e) => { spine.value = e.detail.value; });
 ```html
 <fui-eye view="core" seed="ECO"></fui-eye>
 <fui-spine progress="0"></fui-spine>            <!-- 0 is the flat drawing, 1 is open; drive it from scroll -->
-<fui-data-ladder levels='[{"n":14,"name":"Projects"},{"n":293,"name":"Papers"}]'></fui-data-ladder>
 ```
 
 | Tag | What it is | What drives it |
@@ -61,7 +60,6 @@ dial.addEventListener('fui-change', (e) => { spine.value = e.detail.value; });
 | `fui-eye` | Biomechanical eye in a gimbal of vertebrae | pointer, `light`, `lock`, `apart`; `view` whole, head or core |
 | `fui-spine` | A drawing that becomes a spine and unlocks | `progress`, `closeup` |
 | `fui-plated-disc` | The geared reticle in bone plating | `progress`, `closeup` |
-| `fui-data-ladder` | Counts as one cone of marks, 2 to 100,000 | `levels`, `level` |
 | `fui-reliquary` | A casket of wings inside wheels of eyes | `seals` |
 | `fui-memory-rotor` | Six-lens memory gimbal in the mouth of the deep rotor, a twisting well of lobed frames | `advance()`, `view`, `spread` |
 | `fui-forge-gimbal` | Mechanical iris driven by eight pistons | `iris`, `advance()`, `explode` |

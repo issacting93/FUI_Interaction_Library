@@ -104,7 +104,7 @@ export const SCREENS = {
 /** Every piece fills the box it is given: its size comes from one of these. */
 const NAMES =
   'dial reticle radar aperture halo karbandi emblem badge wing blade nib forge orb relic crosshair eclipse holo ' +
-  'eye spine plated-disc data-ladder reliquary memory-rotor forge-gimbal aquarium ' +
+  'eye spine plated-disc reliquary memory-rotor forge-gimbal aquarium ' +
   'armoured-rotor brass-rotor clockwork-orb hex-orb';
 export function size(box, px) {
   for (const n of NAMES.split(' ')) box.style.setProperty(`--fui-${n}-size`, `${px}px`);

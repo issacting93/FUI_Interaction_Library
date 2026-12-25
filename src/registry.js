@@ -45,7 +45,6 @@ import { FuiClock } from './instruments/clock.js';
 import { FuiEye } from './objects/eye.js';
 import { FuiSpine } from './objects/spine.js';
 import { FuiPlatedDisc } from './objects/plated-disc.js';
-import { FuiDataLadder } from './objects/data-ladder.js';
 import { FuiReliquary } from './objects/reliquary.js';
 import { FuiAquarium } from './objects/aquarium.js';
 import { FuiMemoryRotor } from './objects/memory-rotor.js';
@@ -107,7 +106,6 @@ export const registry = [
   FuiEye,
   FuiSpine,
   FuiPlatedDisc,
-  FuiDataLadder,
   FuiReliquary,
   FuiAquarium,
   FuiMemoryRotor,

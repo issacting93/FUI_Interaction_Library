@@ -13,7 +13,6 @@ import './objects/orb.js';
 import './objects/eye.js';
 import './objects/spine.js';
 import './objects/plated-disc.js';
-import './objects/data-ladder.js';
 import './objects/reliquary.js';
 import './objects/memory-rotor.js';
 import './objects/armoured-rotor.js';

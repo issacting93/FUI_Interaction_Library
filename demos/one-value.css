@@ -20,7 +20,6 @@ figcaption { color: var(--fui-dim); letter-spacing: 0.08em; }
   --fui-dial-size: min(100%, 34vh);
   --fui-radar-size: min(100%, 34vh);
   --fui-spine-size: min(100%, 34vh);
-  --fui-data-ladder-size: min(100%, 44vh);
 }
 .hero { position: relative; display: grid; place-items: center; min-width: 0; }
 .hero fui-reticle { --fui-reticle-width: min(100%, 100vh); }
