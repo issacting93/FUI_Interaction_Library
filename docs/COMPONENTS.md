@@ -998,60 +998,6 @@ Import: `src/objects/reliquary.js`
 
 \* Redraws the texture, so the adjust panel applies it when you release the slider.
 
-### `<fui-winged-relic>`
-
-A sculpture grown from a flat drawing: seen from the front it is the drawing exactly, and everything behind it is relief, ribs and a lit core. Four finishes, wings that fold, and a relief you can press flat. Tap for the next finish.
-
-Import: `src/objects/winged-relic.js`
-
-`value` moves `fold`.
-
-```html
-<fui-winged-relic></fui-winged-relic>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `finish` | blend / bone / armour / jade | "blend" | Blend mixes all three materials. |
-| `fold` | number 0 to 1 | 0 | Fold the wings back. |
-| `relief` | number 0 to 1 | 1 | Depth. 0 presses it back into the flat drawing. |
-| `sway` | number 0 to 1 | 0.5 | How far it turns by itself. |
-| `ground` | none / studio | "none" | None lets the page show through; studio adds the lit backdrop it was designed on. |
-| `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
-| `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
-| `zoom` | number 0.6 to 3 | 1 | Size in its box. |
-| `tint` | theme / own | "theme" | Theme gives its lights and accents the colour of the theme; own keeps ember orange. Bone and metal never change. |
-| `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
-
-\* Redraws the texture, so the adjust panel applies it when you release the slider.
-
-### `<fui-living-relic>`
-
-The winged relic as a moving machine: about 690 hinged plates over beams, pistons and muscle, with a beating heart and eyes that follow the pointer. Plates lift under your hand; tap and it flinches. It rests, rouses and opens its chest.
-
-Import: `src/objects/living-relic.js`
-
-`value` moves `curl`.
-
-```html
-<fui-living-relic></fui-living-relic>
-```
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `mood` | auto / rest / rouse / open | "auto" | Auto moves through the three. Open shows the heart. |
-| `skin` | armour / clay / relic | "armour" | What the plates are made of. |
-| `curl` | number 0 to 1 | 0 | Curl the wings in. |
-| `sway` | number 0 to 1 | 0.5 | How far it turns by itself. |
-| `ground` | none / studio | "none" | None lets the page show through; studio adds the lit backdrop it was designed on. |
-| `yaw` | number -180 to 180 | 0 | Turn from its best view, in degrees. |
-| `pitch` | number -60 to 60 | 0 | Tilt from its best view, in degrees. |
-| `zoom` | number 0.6 to 3 | 1 | Size in its box. |
-| `tint` | theme / own | "theme" | Theme gives its lights and accents the colour of the theme; own keeps ember orange. Bone and metal never change. |
-| `detail` * | auto / fine / coarse / poster | "auto" | How finely the model is built. Auto goes by size on the page; poster shows a still picture and never starts WebGL. |
-
-\* Redraws the texture, so the adjust panel applies it when you release the slider.
-
 ### `<fui-aquarium>`
 
 A cybernetic longfin koi swimming in a glass vessel with a holographic shoal. A scan plane divides it: flesh and armour on one side, projected light on the other. Tap the glass and it turns, comes to you and rears up. It keeps its own dark room.

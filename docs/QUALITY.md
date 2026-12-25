@@ -26,7 +26,7 @@ A component is **imported** when its look is artwork: the source SVG is kept pat
 | `fui-tick-row`, `fui-chevrons`, `fui-frame`, `fui-badge` | count, size, sides, label length |
 | `fui-pitch-scale`, `fui-heading-tape`, `fui-compass`, `fui-luopan`, `fui-bearing-stack` | steps, heading, bearing arithmetic |
 | `fui-dial` (ring, strata), `fui-geared-reticle`, `fui-range-ring`, `fui-signal-wheel`, `fui-radar`, `fui-helm-dial` | count, teeth, rings, value, sweep |
-| `fui-eye`, `fui-spine`, `fui-plated-disc`, `fui-data-ladder`, `fui-reliquary`, `fui-memory-rotor`, `fui-forge-gimbal`, `fui-winged-relic`, `fui-living-relic`, `fui-aquarium`, `fui-armoured-rotor`, `fui-brass-rotor`, `fui-clockwork-orb`, `fui-hex-orb` | progress, seals, level, pose, light. Check 5 does not apply: they keep their own materials |
+| `fui-eye`, `fui-spine`, `fui-plated-disc`, `fui-data-ladder`, `fui-reliquary`, `fui-memory-rotor`, `fui-forge-gimbal`, `fui-aquarium`, `fui-armoured-rotor`, `fui-brass-rotor`, `fui-clockwork-orb`, `fui-hex-orb` | progress, seals, level, pose, light. Check 5 does not apply: they keep their own materials |
 | `fui-orb`, `fui-aperture`, `fui-halo`, `fui-karbandi` | seed, blades, divisions, noise |
 | `fui-dial` (blade, forge) | cell count, generated bands |
 | `fui-stencil`, `fui-rail`, `fui-node`, `fui-data-block`, `fui-bar-stack`, `fui-lattice` | text, box size, rows, value, spacing |

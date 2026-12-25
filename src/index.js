@@ -21,8 +21,6 @@ import './objects/brass-rotor.js';
 import './objects/clockwork-orb.js';
 import './objects/hex-orb.js';
 import './objects/forge-gimbal.js';
-import './objects/winged-relic.js';
-import './objects/living-relic.js';
 import './objects/aquarium.js';
 import './blocks/record-sheet.js';
 import './blocks/caption.js';

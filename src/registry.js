@@ -47,8 +47,6 @@ import { FuiSpine } from './objects/spine.js';
 import { FuiPlatedDisc } from './objects/plated-disc.js';
 import { FuiDataLadder } from './objects/data-ladder.js';
 import { FuiReliquary } from './objects/reliquary.js';
-import { FuiWingedRelic } from './objects/winged-relic.js';
-import { FuiLivingRelic } from './objects/living-relic.js';
 import { FuiAquarium } from './objects/aquarium.js';
 import { FuiMemoryRotor } from './objects/memory-rotor.js';
 import { FuiArmouredRotor } from './objects/armoured-rotor.js';
@@ -111,8 +109,6 @@ export const registry = [
   FuiPlatedDisc,
   FuiDataLadder,
   FuiReliquary,
-  FuiWingedRelic,
-  FuiLivingRelic,
   FuiAquarium,
   FuiMemoryRotor,
   FuiArmouredRotor,

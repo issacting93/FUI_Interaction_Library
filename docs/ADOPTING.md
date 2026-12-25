@@ -60,7 +60,7 @@ Nothing breaks: old names work and say so once in the console. The list is at th
 | Seraph reliquary | `fui-reliquary` |
 | Memory rotor, Deep rotor | `fui-memory-rotor` (`core="hub"` for the rotor alone) |
 | Forge gimbal | `fui-forge-gimbal` |
-| Winged relic, Living relic | `fui-winged-relic`, `fui-living-relic` |
+| Winged relic, Living relic | not in the library (removed 24 December 2026); they stay as artifacts |
 | Koi aquarium | `fui-aquarium` |
 | Armoured rotor, Brass rotor | `fui-armoured-rotor`, `fui-brass-rotor` |
 | Clockwork memory orb, Hex memory orb | `fui-clockwork-orb`, `fui-hex-orb` |

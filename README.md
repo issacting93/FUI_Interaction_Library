@@ -2,7 +2,7 @@
 
 Framework-free web components for futuristic UI: marks, instruments, objects, blocks, scenes and atmospheres, themed with CSS variables. Built from the portfolio artifacts (HUD Forge kit, Memory orb, Memory Archive, Fragments ladder, the 3D hero pieces), so every piece here has been used in a real page.
 
-- 68 components, plain ES modules, no build step, nothing to install to use it. The fourteen 3D machines use a copy of three.js kept in `src/vendor/`, loaded only when one of them comes on screen.
+- 66 components, plain ES modules, no build step, nothing to install to use it. The twelve 3D machines use a copy of three.js kept in `src/vendor/`, loaded only when one of them comes on screen.
 - Seven themes (Ink, Night ink, Sodium, Gold, Ember, Brass, Steel). A theme is one attribute.
 - Use one small piece or a whole scene with the same three lines.
 - Every component describes itself (`meta`), so the gallery and the adjust panel build their controls automatically.
@@ -65,8 +65,6 @@ dial.addEventListener('fui-change', (e) => { spine.value = e.detail.value; });
 | `fui-reliquary` | A casket of wings inside wheels of eyes | `seals` |
 | `fui-memory-rotor` | Six-lens memory gimbal in front of the deep rotor | `advance()`, `view`, `spread` |
 | `fui-forge-gimbal` | Mechanical iris driven by eight pistons | `iris`, `advance()`, `explode` |
-| `fui-winged-relic` | A sculpture grown from a flat drawing | `finish`, `fold`, `relief` |
-| `fui-living-relic` | The relic as hinged armour over a beating heart | `mood`, `skin`, `curl` |
 | `fui-aquarium` | A koi, half flesh and half projection | `flesh`, `open`, `knock()` |
 | `fui-armoured-rotor` | The deep rotor in armour plate | `spread`, `count`, `advance()` |
 | `fui-brass-rotor` | A gold clockwork rotor | `spread` |
