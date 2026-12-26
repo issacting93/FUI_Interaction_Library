@@ -1,0 +1,21 @@
+/* Red: the Memory Archive's first look. Hot red line work on warm black, with a cold signal. */
+[data-fui-theme="red"] {
+  --fui-surface: var(--fui-rust-900);
+  --fui-panel: var(--fui-rust-700);
+  --fui-ink: var(--fui-red-300);
+  --fui-dim: rgba(255, 112, 96, .74);
+  --fui-line: rgba(255, 90, 74, .28);
+  --fui-signal: var(--fui-aqua-400);
+  --fui-signal-2: var(--fui-straw-300);
+  --fui-signal-3: var(--fui-cream-100);
+  --fui-alert: var(--fui-alarm-400);
+  --fui-plate: .08;
+  --fui-metal-dark: #120807;
+  --fui-metal-light: #ffb5a6;
+  --fui-glass-edge: #120807;
+  --fui-glass-shine: .9;
+  --fui-glass-chroma: 0;
+  --fui-grain-opacity: .13;
+  --fui-grain-blend: screen;
+  --fui-scanline-opacity: .08;
+}

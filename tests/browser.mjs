@@ -167,7 +167,7 @@ async function looksSuite() {
       html: `<fui-range-ring ${a}></fui-range-ring>`,
       tag: 'fui-range-ring',
     }));
-    const themes = ['night', 'sodium', 'gold', 'ember', 'brass', 'steel'].map((t) => ({
+    const themes = ['night', 'sodium', 'gold', 'ember', 'brass', 'steel', 'blueprint', 'red'].map((t) => ({
       id: `theme-${t}`,
       html: '<fui-radar></fui-radar>',
       tag: 'fui-radar',
@@ -271,6 +271,7 @@ async function controlsSuite() {
     for (const look of ['ring', 'strata', 'blade', 'forge'])
       await press(`<fui-dial look="${look}"></fui-dial>`, 'End', { value: 1, state: 'reading' });
     await press('<fui-range-ring></fui-range-ring>', 'End', { value: 1, state: 'reading' });
+    await press('<fui-knob stops="5"></fui-knob>', 'End', { value: 1, stop: 4, state: 'reading' });
     // each old dial still answers to its old names
     const olds = registry.filter((c) => c.meta.replacedBy);
     for (const C of olds) {

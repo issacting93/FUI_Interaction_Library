@@ -12,6 +12,7 @@ import { FuiNode } from './marks/node.js';
 import { FuiDataBlock } from './marks/data-block.js';
 import { FuiBarStack } from './marks/bar-stack.js';
 import { FuiLattice } from './marks/lattice.js';
+import { FuiBezel } from './marks/bezel.js';
 import { FuiGearedReticle } from './instruments/geared-reticle.js';
 import { FuiCyberpunkDial } from './instruments/cyberpunk-dial.js';
 import { FuiSignalWheel } from './instruments/signal-wheel.js';
@@ -27,6 +28,9 @@ import { FuiFan } from './instruments/fan.js';
 import { FuiChrono } from './instruments/chrono.js';
 import { FuiConstellation } from './instruments/constellation.js';
 import { FuiWaveform } from './instruments/waveform.js';
+import { FuiKnob } from './instruments/knob.js';
+import { FuiToggle } from './instruments/toggle.js';
+import { FuiKey } from './instruments/key.js';
 import { FuiHolo } from './objects/holo.js';
 import { FuiEclipse } from './objects/eclipse.js';
 import { FuiRotor } from './objects/rotor.js';
@@ -37,6 +41,10 @@ import { FuiEmblem } from './objects/emblem.js';
 import { FuiBladeRing } from './objects/blade-ring.js';
 import { FuiNibDial } from './objects/nib-dial.js';
 import { FuiForge } from './objects/forge.js';
+import { FuiGimbal } from './objects/gimbal.js';
+import { FuiEmblemFrame } from './objects/emblem-frame.js';
+import { FuiArchiveSettings } from './blocks/archive-settings.js';
+import { FuiBlueprint } from './objects/blueprint.js';
 import { FuiRelicReticle } from './instruments/relic-reticle.js';
 import { FuiReticle } from './instruments/reticle.js';
 import { FuiPitchScale } from './instruments/pitch-scale.js';
@@ -63,6 +71,7 @@ import { FuiAdjustPanel } from './blocks/adjust-panel.js';
 import { FuiFragmentsLadder } from './scenes/fragments-ladder.js';
 import { FuiIrisRead } from './scenes/iris-read.js';
 import { FuiArchiveHero } from './scenes/archive-hero.js';
+import { FuiMemoryArchive } from './scenes/memory-archive.js';
 import { FuiHybrid } from './scenes/hybrid.js';
 import { FuiCinema } from './scenes/cinema.js';
 import { FuiSheet } from './scenes/sheet.js';
@@ -84,6 +93,7 @@ export const registry = [
   FuiDataBlock,
   FuiBarStack,
   FuiLattice,
+  FuiBezel,
   FuiReticle,
   FuiRelicReticle,
   FuiPitchScale,
@@ -104,6 +114,9 @@ export const registry = [
   FuiChrono,
   FuiConstellation,
   FuiWaveform,
+  FuiKnob,
+  FuiToggle,
+  FuiKey,
   FuiEye,
   FuiSpine,
   FuiPlatedDisc,
@@ -126,15 +139,20 @@ export const registry = [
   FuiHolo,
   FuiEclipse,
   FuiRotor,
+  FuiGimbal,
+  FuiBlueprint,
+  FuiEmblemFrame,
   FuiRecordSheet,
   FuiCaption,
   FuiProofTile,
   FuiTicker,
   FuiIndexList,
   FuiAdjustPanel,
+  FuiArchiveSettings,
   FuiFragmentsLadder,
   FuiIrisRead,
   FuiArchiveHero,
+  FuiMemoryArchive,
   FuiHybrid,
   FuiSheet,
   FuiCinema,

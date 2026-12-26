@@ -2,10 +2,8 @@
 import { STATES, setTheme } from '../src/index.js';
 
 const $ = (id) => document.getElementById(id);
-const pieces = document.querySelectorAll(
-  'fui-dial, fui-radar, fui-reticle, fui-eye, fui-spine, fui-heading-tape',
-);
-const themes = ['ink', 'night', 'sodium', 'gold', 'ember', 'brass', 'steel'];
+const pieces = document.querySelectorAll('fui-dial, fui-radar, fui-reticle, fui-eye, fui-spine, fui-heading-tape');
+const themes = ['ink', 'night', 'sodium', 'gold', 'ember', 'brass', 'steel', 'blueprint', 'red'];
 
 function setValue(v, from) {
   $('value').value = v;

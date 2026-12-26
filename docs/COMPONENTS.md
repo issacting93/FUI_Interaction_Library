@@ -464,6 +464,61 @@ Import: `src/instruments/constellation.js`
 | `sparks` | number 0 to 14 | 5 | Sparks at each corner. |
 | `inner` | boolean | true | A second polygon inside, turned half a step. |
 
+### `<fui-knob>`
+
+A knurled metal knob that clicks between stops. Drag up or down, scroll, tap to step, or use the arrow keys.
+
+Import: `src/instruments/knob.js`
+
+`value` moves `stop`.
+
+```html
+<fui-knob label="Year" options='["2023","2024","2025","2026"]' stop="3"></fui-knob>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `stop` | number 0 to 100 | 0 | Current stop, counted from 0. |
+| `stops` | number 2 to 101 | 8 | How many stops, when there are no named options. |
+| `options` | json | [] | Names for the stops, as a JSON array. |
+| `sweep` | number 60 to 340 | 270 | Degrees between the first and last stop. |
+| `label` | string | "Level" | Name shown under the knob and read aloud. |
+
+### `<fui-toggle>`
+
+A two-position ball switch. The ball rises and lights in the signal colour when it is on.
+
+Import: `src/instruments/toggle.js`
+
+It has no `value`.
+
+```html
+<fui-toggle label="Power" on></fui-toggle>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `on` | boolean | false | Whether it is on. |
+| `label` | string | "Switch" | Name shown under the switch and read aloud. |
+
+### `<fui-key>`
+
+A metal push key with travel and a small lamp. Round keys keep their label for screen readers only.
+
+Import: `src/instruments/key.js`
+
+It has no `value`.
+
+```html
+<fui-key label="Open record" lit></fui-key>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | string | "Go" | Text on the key. |
+| `lit` | boolean | false | Light the lamp. |
+| `shape` | bar / round | "bar" | Bar with a label, or a round key with only the lamp. |
+
 ### `<fui-karbandi>`
 
 Karbandi geometry from Persian vaulting: n points on a circle, each joined to the one k steps along, leaving a medallion at the centre. Move across it to change k; it cycles through divisions on its own.
@@ -535,6 +590,23 @@ It has no `value`.
 | `for` | string | "" | Selector of the component to control. |
 | `open` | boolean | false | Start expanded. |
 | `label` | string | "Adjust" | Panel label. |
+
+### `<fui-archive-settings>`
+
+The switchboard for the Memory Archive: presets, one choice for each slot, a switch for each layer, and the link that gives the same page back.
+
+Import: `src/blocks/archive-settings.js`
+
+It has no `value`.
+
+```html
+<fui-archive-settings open choices='{"preset":"wreath"}'></fui-archive-settings>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `choices` | json | object | The choices in force, as an object. |
+| `open` | boolean | false | Show the panel, not only its button. |
 
 ## Frame content
 
@@ -690,6 +762,40 @@ Import: `src/marks/data-block.js`
 | `align` | start / end | "start" | Which side the lines hang from. |
 | `tone` | ink / signal-2 / signal-3 | "ink" | Colour of the plain text. |
 
+### `<fui-bezel>`
+
+A machined metal border with chamfered corners, ribs and side bolts. The corners keep their shape at any size. Put a whole page or one panel inside.
+
+Import: `src/marks/bezel.js`
+
+It has no `value`.
+
+```html
+<fui-bezel style="width:320px;height:200px"><p style="margin:12px">Content</p></fui-bezel>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `margin` | number 16 to 60 | 28 | Border thickness in px. |
+| `live` | boolean | true | Light the right-hand bolt in the signal colour. |
+
+### `<fui-emblem-frame>`
+
+Zac's line emblem wrapped round a clear centre: bent into a wreath, mirrored into a four-part crown, or standing straight as a housing.
+
+Import: `src/objects/emblem-frame.js`
+
+`value` moves `angle`.
+
+```html
+<fui-emblem-frame shape="wreath"></fui-emblem-frame>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `shape` | wreath / crown / housing | "wreath" | How the emblem is wrapped. |
+| `angle` | number -3600 to 3600 | 0 | Rotation in degrees. It turns smoothly to a new value. |
+
 ### `<fui-record-sheet>`
 
 The record readout: category and organisation, a big year in dot-matrix numerals and the code; or the headline figure.
@@ -808,7 +914,7 @@ Import: `src/objects/halo.js`
 
 ### `<fui-atmosphere>`
 
-An effect layer over a scene: rain, dust, grain, scanlines or a sweep, or the ink wash (a vignette and inverted scan that multiply into the paper, with data-fui-ink to print photographs as greyscale ink). It reads the theme for colour and defines none of its own.
+An effect layer over a scene: rain, dust, grain, scanlines, a sweep, slow contour lines, or the ink wash (a vignette and inverted scan that multiply into the paper, with data-fui-ink to print photographs as greyscale ink). It reads the theme for colour and defines none of its own.
 
 Import: `src/atmospheres/atmosphere.js`
 
@@ -820,7 +926,7 @@ It has no `value`.
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `kind` | rain / dust / grain / scan / sweep / ink | "grain" | Which effect. |
+| `kind` | rain / dust / grain / scan / sweep / ink / contours | "grain" | Which effect. |
 | `intensity` | number 0.2 to 2 | 1 | How strong. |
 
 ### `<fui-dress>`
@@ -1176,7 +1282,7 @@ Import: `src/objects/forge-gimbal.js`
 
 ### `<fui-orb>`
 
-A glass sphere with a surface texture: seeded contour rings with a record code, or an engraved emblem. Drag to roll.
+A glass sphere with a surface texture: seeded contour rings with a record code, an engraved emblem, or a picture or clip. Drag to roll.
 
 Import: `src/objects/orb.js`
 
@@ -1188,9 +1294,12 @@ Import: `src/objects/orb.js`
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `texture` * | glyph / emblem | "glyph" | Surface texture. |
+| `texture` * | glyph / emblem / media | "glyph" | Surface texture. media shows a picture or clip through the glass, and falls back to glyph without one. |
 | `seed` * | string | "FUI" | Record code printed on the plate; also seeds the rings. |
 | `emblem` * | string | "" | URL of a white-on-transparent emblem image (texture="emblem"). |
+| `media` * | string | "" | Image URL (texture="media"). Also stands in while a clip loads. |
+| `video` * | string | "" | Clip URL (texture="media"). Plays silently; skipped under reduced motion. |
+| `invert` | boolean | false | Invert the picture, for dark footage on a light theme. |
 | `glass` | number 0 to 2.5 | 1 | Refraction strength. |
 | `spin` | number 0 to 8 | 1 | Slow turning. |
 | `follow` | number 0 to 2 | 1 | Cursor and scroll roll. 0 turns it off. |
@@ -1283,6 +1392,47 @@ Import: `src/objects/rotor.js`
 
 \* Redraws the texture, so the adjust panel applies it when you release the slider.
 
+### `<fui-gimbal>`
+
+A 3D gyroscope whose core opens like an eye onto whatever you put inside: an orb, a picture, a clip. It draws itself, spins up and locks. Drag to spin it.
+
+Import: `src/objects/gimbal.js`
+
+`value` moves `time`.
+
+```html
+<fui-gimbal open><fui-orb seed="REL"></fui-orb></fui-gimbal>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `open` | boolean | false | Open the core. Turning it off shuts it again. |
+| `intro` | boolean | false | Play the opening from a bare drawing when it first appears. |
+| `turn` | number -50 to 50 | 0 | Ring position in whole turns. The rings tumble to a new value and click home. |
+| `time` | number -1 to 7 | -1 | Scrub the opening by hand, in seconds. -1 lets it run. |
+| `solid` | number 0 to 1 | 1 | Shading strength. 0 leaves only the ink lines. |
+| `wire` | boolean | false | Lines only: no fill, no shading. White on black in the blueprint theme. |
+| `spin` | boolean | true | Let a pointer spin it. |
+| `src` | string | "" | URL of another model baked by tools/bake-model.py. Empty uses the built-in one. |
+
+### `<fui-blueprint>`
+
+Technical drawings of the Orbital Iris Core and the Gripper Claw, one part at a time. Several parts move: blades turn, rods extend, jaws close.
+
+Import: `src/objects/blueprint.js`
+
+`value` moves `amount`.
+
+```html
+<fui-blueprint part="blades" amount="0.5"></fui-blueprint>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `part` | housing / blades / bearing / actuator / actuator-ring / manifold / drive-section / piston-section / cutaway / gripper / pivot-section | "blades" | Which drawing to show. |
+| `amount` | number 0 to 1 | 0 | How far the part has moved. Parts with nothing to move ignore it. |
+| `notes` | boolean | true | Show dimensions and callouts. |
+
 ## Whole screens
 
 Finished screens made from the other pieces.
@@ -1359,6 +1509,39 @@ It has no `value`.
 | `emblem` | string | "" | Emblem image URL for texture="emblem". |
 | `frame` | dial / reticle | "dial" | Instrument round the orb. A dial turns through records; a reticle frames the orb and the list and arrow keys step. |
 | `headline` | string | "If you'd indulge me, I'd like to design the future." | Opening line. |
+
+### `<fui-memory-archive>`
+
+The Memory Archive as one page with parts you swap: an orb, the frame round it, a way to move between records, a look, and layers that switch on and off. Presets name the combinations.
+
+Import: `src/scenes/memory-archive.js`
+
+`value` moves `index`.
+
+```html
+<fui-memory-archive records="#projects" preset="gimbal"></fui-memory-archive>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `records` | json | [] | A JSON array, or a #selector of a JSON script. |
+| `src` | string | "" | URL of a records JSON file. |
+| `filter` | string | "" | key:value filter for the records round the orb, for example tier:hero. The index always lists all of them. |
+| `base` | string | "" | Prefix for the records’ image and video paths. |
+| `index` | number 0 to 99 | 0 | Current record. |
+| `preset` | gimbal / six / relic / halo / reticle / ladder / hybrid / wreath / crown / housing / bare | "relic" | A named set of choices. See src/archive/options.js. |
+| `orb` |  / glass / glyph / emblem | "" | Surface of the orb. Empty follows the preset. |
+| `frame` |  / gimbal / relic / reticle / halo / wreath / crown / housing / none | "" | What stands round it. Empty follows the preset. |
+| `nav` |  / ring / orbs / ladder / dial | "" | How to move between records. Empty follows the preset. |
+| `look` |  / white / ink / red | "" | Colours. Empty follows the preset. |
+| `hardware` |  / on / off | "" | Metal border and knobs. Wide screens only. Empty follows the preset. |
+| `readouts` |  / on / off | "" | Title and record count. Empty follows the preset. |
+| `background` |  / on / off | "" | Contours and grain. Empty follows the preset. |
+| `intro` |  / on / off | "" | Play the opening. Empty follows the preset. |
+| `list` |  / on / off | "" | All projects, under the archive. Empty follows the preset. |
+| `fragments` |  / on / off | "" | The smaller projects on a ladder, under the archive. Empty follows the preset. |
+| `settings` | boolean | false | Show the settings panel. For designing, not for visitors. |
+| `link` | boolean | false | Read choices from the page address, and keep the address up to date. |
 
 ### `<fui-hybrid>`
 

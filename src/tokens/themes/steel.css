@@ -10,6 +10,8 @@
   --fui-signal-3: var(--fui-frost-50);
   --fui-alert: var(--fui-alarm-400);
   --fui-plate: .08;
+  --fui-metal-dark: #040607;
+  --fui-metal-light: #cedce0;
   --fui-glass-edge: #000000;
   --fui-glass-shine: .9;
   --fui-glass-chroma: .15;

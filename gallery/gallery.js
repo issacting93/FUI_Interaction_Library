@@ -3,7 +3,7 @@ import { VIEW } from '../src/core/three-element.js';
 import { cards, make, pieceIn, tagOf, importsOf, size, fit, SCREENS } from './pieces.js';
 
 const $ = (id) => document.getElementById(id);
-const THEMES = ['ink', 'night', 'sodium', 'gold', 'ember', 'brass', 'steel'];
+const THEMES = ['ink', 'night', 'sodium', 'gold', 'ember', 'brass', 'steel', 'blueprint', 'red'];
 const RANKS = { hero: 0.48, support: 0.29, quiet: 0.19 };
 /** Scenes run as a page of their own. */
 const pageOf = (tag) => new URL(`../demos/${tag.slice(4)}.html`, import.meta.url).href;

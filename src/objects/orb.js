@@ -74,6 +74,29 @@ function emblem(w, img, c) {
   return L;
 }
 
+/** A picture or a clip frame, cropped square, with the record code and a tick band cut into the glass. */
+function media(w, shot, code, inv, c, L = document.createElement('canvas')) {
+  if (L.width !== w) L.width = L.height = w;
+  const g = L.getContext('2d'),
+    sw = shot.videoWidth || shot.naturalWidth,
+    sh = shot.videoHeight || shot.naturalHeight,
+    k = Math.min(sw, sh);
+  g.fillStyle = rgba(c.panel);
+  g.fillRect(0, 0, w, w);
+  g.filter = inv ? 'invert(1)' : 'none';
+  g.drawImage(shot, (sw - k) / 2, (sh - k) / 2, k, k, 0, 0, w, w);
+  g.filter = 'none';
+  g.fillStyle = rgba(c.panel, 0.62);
+  g.fillRect(0, w * 0.7, w, w * 0.13);
+  g.fillStyle = rgba(c.ink);
+  g.font = `700 ${w * 0.085}px "Chakra Petch", sans-serif`;
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillText(code, w / 2, w * 0.767);
+  for (let i = 0; i <= 48; i++) g.fillRect((w * i) / 48, w * 0.7, Math.max(1, w * 0.002), w * (i % 4 ? 0.012 : 0.024));
+  return L;
+}
+
 export class FuiOrb extends FuiElement {
   static drive = { prop: 'glass', from: 0, to: 2.5 };
   static meta = {
@@ -81,14 +104,15 @@ export class FuiOrb extends FuiElement {
     category: 'object',
     job: 'hero',
     summary:
-      'A glass sphere with a surface texture: seeded contour rings with a record code, or an engraved emblem. Drag to roll.',
+      'A glass sphere with a surface texture: seeded contour rings with a record code, an engraved emblem, or a picture or clip. Drag to roll.',
     example: '<fui-orb texture="glyph" seed="AROMA"></fui-orb>',
     props: {
       texture: {
         type: 'enum',
-        options: ['glyph', 'emblem'],
+        options: ['glyph', 'emblem', 'media'],
         default: 'glyph',
-        summary: 'Surface texture.',
+        summary:
+          'Surface texture. media shows a picture or clip through the glass, and falls back to glyph without one.',
         heavy: true,
       },
       seed: {
@@ -103,6 +127,19 @@ export class FuiOrb extends FuiElement {
         summary: 'URL of a white-on-transparent emblem image (texture="emblem").',
         heavy: true,
       },
+      media: {
+        type: 'string',
+        default: '',
+        summary: 'Image URL (texture="media"). Also stands in while a clip loads.',
+        heavy: true,
+      },
+      video: {
+        type: 'string',
+        default: '',
+        summary: 'Clip URL (texture="media"). Plays silently; skipped under reduced motion.',
+        heavy: true,
+      },
+      invert: { type: 'boolean', default: false, summary: 'Invert the picture, for dark footage on a light theme.' },
       glass: { type: 'number', min: 0, max: 2.5, step: 0.01, default: 1, summary: 'Refraction strength.' },
       spin: { type: 'number', min: 0, max: 8, step: 0.1, default: 1, summary: 'Slow turning.' },
       follow: {
@@ -151,6 +188,8 @@ export class FuiOrb extends FuiElement {
   }
   unmount() {
     this._unloop?.();
+    this._clip?.pause();
+    this._clip = this._pic = null;
     this._ro?.disconnect();
     this._io?.disconnect();
     this._rollc?.destroy();
@@ -167,7 +206,12 @@ export class FuiOrb extends FuiElement {
     }
   }
   propChanged(n) {
-    if (n === 'seed' || n === 'texture' || n === 'emblem') this._tex = null;
+    if (/^(seed|texture|emblem|media|video|invert)$/.test(n)) this._tex = null;
+    if (n === 'media') this._pic = null;
+    if (n === 'video') {
+      this._clip?.pause();
+      this._clip = null;
+    }
     if (n === 'emblem') {
       this._img = null;
     }
@@ -178,9 +222,46 @@ export class FuiOrb extends FuiElement {
   update() {
     this.render();
   }
+  /** What the media texture shows right now: the clip once it runs, else the picture, else nothing. */
+  _shot() {
+    const pic = this.get('media'),
+      vid = still() ? '' : this.get('video');
+    if (pic && !this._pic) {
+      this._pic = new Image();
+      this._pic.onload = () => {
+        this._tex = null;
+        this.invalidate();
+      };
+      this._pic.src = pic;
+    }
+    if (vid && !this._clip) {
+      const v = (this._clip = document.createElement('video'));
+      v.muted = v.loop = v.playsInline = true;
+      v.src = vid;
+      v.play().catch(() => {});
+    }
+    if (this._clip) {
+      if (this._vis && this._clip.paused) this._clip.play().catch(() => {});
+      if (!this._vis) this._clip.pause();
+      if (this._clip.readyState > 1) return this._clip;
+    }
+    return this._pic?.complete && this._pic.naturalWidth ? this._pic : null;
+  }
   render() {
     if (!this._w || !this.isConnected) return;
     const c = tokens(this, { ink: 'ink', panel: 'panel', sclera: 'panel', edge: 'glass-edge' });
+    const shot = this.get('texture') === 'media' ? this._shot() : null;
+    if (shot && (!this._tex || shot === this._clip)) {
+      this._tex = media(
+        this._w,
+        shot,
+        this.get('seed'),
+        this.get('invert'),
+        c,
+        (this._plate ||= document.createElement('canvas')),
+      );
+      this._cv.setAttribute('aria-label', 'Orb: ' + this.get('seed'));
+    }
     if (!this._tex) {
       if (this.get('texture') === 'emblem') {
         const url = this.get('emblem');

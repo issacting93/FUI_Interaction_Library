@@ -105,7 +105,7 @@ export const SCREENS = {
 const NAMES =
   'dial reticle radar aperture halo karbandi emblem badge wing blade nib forge orb relic crosshair eclipse holo ' +
   'eye spine plated-disc reliquary memory-rotor forge-gimbal aquarium ' +
-  'armoured-rotor brass-rotor clockwork-orb hex-orb';
+  'armoured-rotor brass-rotor clockwork-orb hex-orb gimbal blueprint emblem-frame';
 export function size(box, px) {
   for (const n of NAMES.split(' ')) box.style.setProperty(`--fui-${n}-size`, `${px}px`);
   for (const n of ['reticle', 'pitch', 'rotor'])
