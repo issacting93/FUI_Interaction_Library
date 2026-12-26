@@ -38,6 +38,7 @@ Semantic tokens every theme must define (`src/tokens/tokens.json`, enforced by `
 | `signal-3` | the third accent: limits and status lights |
 | `alert` | what the accents become when `state="alert"` |
 | `plate` | how strongly a toned plate shows behind a panel (0 to 1, used as an opacity) |
+| `metal-dark`, `metal-light` | the two ends of the machined metal on the bezel, knob, toggle and key; dark stays dark on paper too |
 | `glass-edge`, `glass-shine`, `glass-chroma` | the glass sphere: rim colour, highlight strength, colour fringing (0 is greyscale) |
 | `grain-opacity`, `grain-blend`, `scanline-opacity` | texture layers |
 
@@ -58,7 +59,7 @@ These change tokens on the one element, so SVG, CSS and canvas pieces all follow
 3. Add it to `THEMES` in `gallery/gallery.js`, `demos/one-value.js` and `gallery/matrix.html`, and to the lists in `gallery/review.html` and `gallery/cinema.js`.
 4. `npm test` confirms every semantic token is defined.
 
-About 16 variables per theme. No component code changes.
+About 18 variables per theme. No component code changes.
 
 ## Atmospheres and presets
 

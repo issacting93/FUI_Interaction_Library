@@ -20,6 +20,8 @@ A component is **imported** when its look is artwork: the source SVG is kept pat
 | `fui-wing-reticle` | pasted visor artwork; wings slide, matrix pulses |
 | `fui-emblem` | the mech crest's source paths; layers fold and turn |
 | `fui-dial look="nib"` | the 36-blade dial; blades are lit and clicked |
+| `fui-emblem-frame` | the emblem bent into a wreath, a crown and a housing |
+| `fui-blueprint` | the Orbital Iris Core and Gripper Claw sheets, path for path; blades, rods and jaws move |
 
 | Code-drawn | The value that reshapes it |
 |---|---|
@@ -32,6 +34,8 @@ A component is **imported** when its look is artwork: the source SVG is kept pat
 | `fui-stencil`, `fui-rail`, `fui-node`, `fui-data-block`, `fui-bar-stack`, `fui-lattice` | text, box size, rows, value, spacing |
 | `fui-fan`, `fui-chrono`, `fui-constellation`, `fui-waveform` | span, value, points, samples |
 | `fui-holo`, `fui-eclipse`, `fui-rotor` | model, seed, angle, depth |
+| `fui-gimbal` | clock, turns and openness pose a baked CAD model |
+| `fui-bezel`, `fui-knob`, `fui-toggle`, `fui-key` | box size, stop, state |
 | `fui-dress` | the size and place of the panels and hero it measures |
 
 22 December: `fui-geared-reticle`, `fui-cyberpunk-dial`, `fui-radar` and `fui-signal-wheel` were redrawn on `FuiPlot` with mass, stroke lettering and a simpler drawing below 250px.

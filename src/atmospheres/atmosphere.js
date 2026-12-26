@@ -24,13 +24,13 @@ export class FuiAtmosphere extends FuiElement {
     category: 'atmosphere',
     job: 'mood',
     summary:
-      'An effect layer over a scene: rain, dust, grain, scanlines or a sweep, or the ink wash (a vignette and inverted scan that multiply into the paper, with data-fui-ink to print photographs as greyscale ink). It reads the theme for colour and defines none of its own.',
+      'An effect layer over a scene: rain, dust, grain, scanlines, a sweep, slow contour lines, or the ink wash (a vignette and inverted scan that multiply into the paper, with data-fui-ink to print photographs as greyscale ink). It reads the theme for colour and defines none of its own.',
     example:
       '<div style="position:relative;height:260px;background:var(--fui-surface)"><fui-atmosphere kind="rain"></fui-atmosphere></div>',
     props: {
       kind: {
         type: 'enum',
-        options: ['rain', 'dust', 'grain', 'scan', 'sweep', 'ink'],
+        options: ['rain', 'dust', 'grain', 'scan', 'sweep', 'ink', 'contours'],
         default: 'grain',
         summary: 'Which effect.',
       },
@@ -53,6 +53,65 @@ export class FuiAtmosphere extends FuiElement {
   themeChanged() {
     this._c = null;
   }
+  /** Drifting contour lines and a turning ring of binary, drawn at about ten frames a second. */
+  _contours() {
+    const cv = document.createElement('canvas');
+    this.append(cv);
+    const x = cv.getContext('2d'),
+      r = rng(7),
+      waves = Array.from({ length: 5 }, (_, i) => [i + 2, r() * 6.28, 0.5 + r()]),
+      bits = Array.from({ length: 96 }, () => (r() > 0.5 ? '1' : '0'));
+    let last = -1e9;
+    const draw = (ms) => {
+      if (ms - last < 95 && ms) return;
+      last = ms;
+      const d = Math.min(1.5, devicePixelRatio || 1),
+        W = this.clientWidth,
+        H = this.clientHeight,
+        t = ms * 0.00006,
+        I = this.get('intensity');
+      if (!W) return;
+      if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) {
+        cv.width = Math.round(W * d);
+        cv.height = Math.round(H * d);
+      }
+      this._c ||= tokens(this, { ink: 'ink', signal: 'signal' });
+      x.setTransform(d, 0, 0, d, 0, 0);
+      x.clearRect(0, 0, W, H);
+      const cx = W / 2,
+        cy = H * 0.46,
+        R = Math.min(W, H) * 0.5;
+      for (let i = 0; i < 7; i++) {
+        x.strokeStyle = rgba(this._c.ink, (0.07 + (i % 3 === 0 ? 0.1 : 0)) * I);
+        x.lineWidth = 1;
+        x.beginPath();
+        for (let j = 0; j <= 180; j++) {
+          const a = (j / 180) * Math.PI * 2;
+          let w = 0;
+          for (const [k, p, v] of waves) w += Math.sin(a * k + p + t * v * 6 + i * 0.35) / k;
+          const q = R * (0.78 + i * 0.06 + w * 0.16);
+          x[j ? 'lineTo' : 'moveTo'](cx + Math.cos(a) * q, cy + Math.sin(a) * q);
+        }
+        x.stroke();
+      }
+      x.fillStyle = rgba(this._c.ink, 0.2 * I);
+      x.font = `${Math.max(11, R * 0.036)}px ui-monospace,monospace`;
+      x.textAlign = 'center';
+      x.textBaseline = 'middle';
+      bits.forEach((b, i) => {
+        const a = (i / 96) * Math.PI * 2 + t;
+        if (i % 24 < 5) return;
+        x.save();
+        x.translate(cx + Math.cos(a) * R * 1.22, cy + Math.sin(a) * R * 1.22);
+        x.rotate(a + Math.PI / 2);
+        x.fillText(b, 0, 0);
+        x.restore();
+      });
+    };
+    this._ro = new ResizeObserver(() => draw(0));
+    this._ro.observe(this);
+    this._off = frame(draw);
+  }
   _build() {
     this._off?.();
     this._ro?.disconnect();
@@ -60,6 +119,10 @@ export class FuiAtmosphere extends FuiElement {
     this.setAttribute('aria-hidden', 'true');
     this.style.setProperty('--fui-atmos-intensity', this.get('intensity'));
     const k = this.get('kind');
+    if (k === 'contours') {
+      this._contours();
+      return;
+    }
     if (k !== 'rain' && k !== 'dust') return;
     const cv = document.createElement('canvas');
     this.append(cv);

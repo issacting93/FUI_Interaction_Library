@@ -6,7 +6,7 @@ import { registry } from '../src/registry.js';
 import { save } from './save.js';
 
 const $ = (id) => document.getElementById(id),
-  LOOKS = ['ember', 'brass', 'steel', 'sodium', 'night', 'gold', 'ink'],
+  LOOKS = ['ember', 'brass', 'steel', 'sodium', 'night', 'gold', 'ink', 'blueprint', 'red'],
   LAYOUTS = ['triptych', 'single', 'rotor'],
   KINDS = Object.keys(PLATE_KINDS);
 const STARTS = [

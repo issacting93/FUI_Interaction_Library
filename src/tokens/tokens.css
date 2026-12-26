@@ -47,6 +47,13 @@
   --fui-frost-50: #f4fbfc;
   --fui-alarm-500: #e0003c;
   --fui-alarm-400: #ff2f4e;
+  --fui-sheet-900: #050505;
+  --fui-sheet-700: #101012;
+  --fui-white: #ffffff;
+  --fui-rust-900: #0f0a09;
+  --fui-rust-700: #1c100e;
+  --fui-red-300: #ff6a5a;
+  --fui-aqua-400: #36e8c8;
 
   /* type roles: a theme can swap the face behind a role */
   --fui-font-display: "Chakra Petch", "Tektur", system-ui, sans-serif;
@@ -81,6 +88,8 @@
   --fui-signal-3: var(--fui-ochre-500);
   --fui-alert: var(--fui-alarm-500);
   --fui-plate: .055;
+  --fui-metal-dark: #000000;
+  --fui-metal-light: #c4c4c2;
   --fui-glass-edge: #151413;
   --fui-glass-shine: 1;
   --fui-glass-chroma: 0;

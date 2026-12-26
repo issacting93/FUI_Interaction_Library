@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memory Archive · FUI Interaction Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../src/tokens/themes/all.css">
+<style>html,body{margin:0;background:#050505}</style>
+</head>
+<body>
+<fui-memory-archive src="../records/all.json" filter="tier:hero" base="../" link settings></fui-memory-archive>
+<script type="module">
+/* Only the scene is imported, so each part loads when it is switched on. ?settings=0 shows the page as a visitor sees it. */
+import '../src/scenes/memory-archive.js';
+const a = document.querySelector('fui-memory-archive');
+if (new URLSearchParams(location.search).get('settings') === '0') a.removeAttribute('settings');
+const paint = () => { document.body.style.background = getComputedStyle(a).backgroundColor; };
+new MutationObserver(paint).observe(a, { attributes: true, attributeFilter: ['data-fui-theme'] });
+</script>
+</body>
+</html>
