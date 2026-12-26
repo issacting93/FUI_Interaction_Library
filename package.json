@@ -19,9 +19,17 @@
   "scripts": {
     "serve": "python3 -m http.server 8080",
     "test": "node tests/check.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "looks": "node tests/browser.mjs looks --update",
+    "format": "prettier --write src gallery demos tools tests",
+    "docs": "node tools/gen-docs.mjs",
     "shots": "sh tools/shots.sh",
     "render": "node tools/render.mjs",
     "import-svg": "node tools/import-svg.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0",
+    "prettier": "3.10.3"
   },
   "keywords": ["web-components", "design-system", "fui", "hud", "theming"]
 }

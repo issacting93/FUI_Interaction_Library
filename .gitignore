@@ -3,3 +3,5 @@ node_modules/
 *.log
 shots/
 renders/
+
+tests/out/

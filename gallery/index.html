@@ -5,26 +5,58 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FUI Interaction Library · Gallery</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Doto:wght@900&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Doto:wght@900&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital@1&family=UnifrakturMaguntia&family=EB+Garamond&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../src/tokens/themes/all.css">
 <link rel="stylesheet" href="gallery.css">
 </head>
 <body>
-<header>
-  <b>FUI Interaction Library</b>
-  <span class="grow"></span>
-  <label>Theme <select id="theme"></select></label>
-  <label>Atmosphere <select id="atmos"></select></label>
-  <label>Preset <select id="preset"><option value="">none</option></select></label>
-  <a href="cinema.html">Cinema</a> <a href="forge.html">Forge</a> <a href="compositions.html">Compositions</a> <a href="matrix.html">Style matrix</a> <a href="review.html">Review sheet</a>
+<header id="top">
+  <a class="home" href="#">FUI Interaction Library</a>
+  <nav aria-label="Studios">
+    <a href="../demos/one-value.html">One value</a>
+    <a href="../demos/sheet.html">Drawing sheets</a>
+    <a href="cinema.html">Cinema</a>
+    <a href="forge.html">Forge</a>
+    <a href="compositions.html">Compositions</a>
+    <a href="matrix.html">Style matrix</a>
+  </nav>
 </header>
-<nav id="rail" aria-label="Components"></nav>
-<main>
-  <section id="head"><h1 id="name"></h1><p id="summary"></p><p class="cat" id="cat"></p></section>
+
+<main id="wall">
+  <section id="tools" aria-label="Find a piece">
+    <input id="find" type="search" placeholder="Search by name, look or use" aria-label="Search" autocomplete="off">
+    <div id="jobs" role="group" aria-label="What it is for"></div>
+    <div class="set">
+      <label>Theme <select id="theme"></select></label>
+      <label>State <select id="state"></select></label>
+      <label>3D finish <select id="finish"></select></label>
+      <label class="value">Value <input id="value" type="range" min="0" max="1" step="0.01" value="0.4"><output id="out"></output></label>
+    </div>
+  </section>
+  <div id="groups"></div>
+  <p id="none" hidden>Nothing matches. <button id="clear" type="button">Show everything</button></p>
+</main>
+
+<main id="piece" hidden>
+  <div class="path">
+    <a href="#">All pieces</a>
+    <span><a id="prev" href="#">Previous</a> <a id="next" href="#">Next</a></span>
+  </div>
+  <div class="title"><h1 id="name"></h1><p id="summary"></p></div>
+  <div id="views" role="group" aria-label="Show it">
+    <button type="button" value="alone" aria-pressed="true">Alone</button>
+    <button type="button" value="screen" aria-pressed="false">In a screen</button>
+    <button type="button" value="ranks" aria-pressed="false">Hero, support, quiet</button>
+  </div>
   <section id="stage" aria-label="Preview"></section>
-  <section id="tools">
+  <section id="use">
     <div id="panel"></div>
-    <div id="code"><div class="bar"><span>Use it</span><button id="copy" type="button">Copy tag</button></div><pre id="snippet"></pre><pre id="imports"></pre></div>
+    <div id="code">
+      <div class="bar"><h2>Tag</h2><button id="copy" type="button">Copy tag</button></div>
+      <pre id="snippet"></pre>
+      <div class="bar"><h2>Put this in the page once</h2><button id="copyImports" type="button">Copy</button></div>
+      <pre id="imports"></pre>
+    </div>
   </section>
 </main>
 <script type="module" src="gallery.js"></script>

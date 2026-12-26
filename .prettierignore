@@ -1,0 +1,11 @@
+# not ours, or drawings rather than code
+src/vendor
+src/art
+src/**/*-svg.js
+assets
+records
+docs/COMPONENTS.md
+*.md
+*.html
+*.css
+*.json

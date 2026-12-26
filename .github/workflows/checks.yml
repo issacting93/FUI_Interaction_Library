@@ -1,0 +1,41 @@
+name: Checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/check.mjs
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: ['looks', 'controls gallery pages sheet', 'machines:1/3', 'machines:2/3', 'machines:3/3']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser.mjs ${{ matrix.suite }}
+      # what looked different, to compare with tests/looks/
+      - uses: actions/upload-artifact@v4
+        if: failure() && matrix.suite == 'looks'
+        with:
+          name: looks
+          path: tests/out/
+          if-no-files-found: ignore

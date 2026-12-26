@@ -7,9 +7,17 @@ fui-bracket>i:nth-of-type(3){left:0;bottom:0;border-left-width:var(--fui-stroke-
 fui-bracket>i:nth-of-type(4){right:0;bottom:0;border-right-width:var(--fui-stroke-regular);border-bottom-width:var(--fui-stroke-regular)}
 fui-bracket[signal]>i{color:var(--fui-signal)}`;
 export class FuiBracket extends FuiElement {
-  static meta = { tag: 'fui-bracket', category: 'mark', summary: 'Four corner brackets around whatever you put inside it.',
+  static meta = {
+    tag: 'fui-bracket',
+    category: 'mark',
+    job: 'frame',
+    summary: 'Four corner brackets around whatever you put inside it.',
     example: '<fui-bracket style="width:220px;height:120px;--fui-bracket-size:18px"></fui-bracket>',
-    props: { signal: { type: 'boolean', default: false, summary: 'Draw the corners in the signal colour.' } } };
-  mount() { injectCSS('bracket', CSS); if (!this.querySelector(':scope>i')) this.insertAdjacentHTML('beforeend', '<i></i><i></i><i></i><i></i>'); }
+    props: { signal: { type: 'boolean', default: false, summary: 'Draw the corners in the signal colour.' } },
+  };
+  mount() {
+    injectCSS('bracket', CSS);
+    if (!this.querySelector(':scope>i')) this.insertAdjacentHTML('beforeend', '<i></i><i></i><i></i><i></i>');
+  }
 }
 define(FuiBracket);

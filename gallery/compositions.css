@@ -49,7 +49,7 @@ select:focus-visible,a:focus-visible{outline:2px solid var(--fui-signal);outline
 .s2 .foot fui-heading-tape{flex:1;--fui-tape-height:5.5cqw}
 
 /* 03 specimen */
-.s3 fui-iris{--fui-iris-size:23cqw;top:50%}
+.s3 fui-eye{--fui-eye-size:23cqw;top:50%}
 .s3 fui-aperture{--fui-aperture-size:44cqw;top:50%}
 .s3 fui-pitch-scale{--fui-pitch-width:84cqw;top:50%}
 .s3 .l{left:4cqw;top:22%}.s3 .r{right:4cqw;top:22%;text-align:right}
@@ -80,7 +80,7 @@ select:focus-visible,a:focus-visible{outline:2px solid var(--fui-signal);outline
 .s6{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:2cqw;padding:9cqw 5cqw 4cqw}
 .s6 .eye{position:relative;width:70cqw;aspect-ratio:1;flex:none}
 .s6 .eye fui-reticle{--fui-reticle-width:104cqw}
-.s6 .eye fui-iris{--fui-iris-size:48cqw}
+.s6 .eye fui-eye{--fui-eye-size:48cqw}
 .s6 fui-record-sheet{max-width:none;width:100%}
 .s6 .row{display:flex;justify-content:space-between;width:100%;align-items:flex-start}
 .s6 fui-heading-tape{--fui-tape-height:12cqw;width:100%;flex:none}

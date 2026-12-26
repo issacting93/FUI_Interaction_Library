@@ -26,12 +26,18 @@ export function parseColor(str) {
   cx.fillStyle = str;
   const v = cx.fillStyle;
   if (v[0] === '#') return [parseInt(v.slice(1, 3), 16), parseInt(v.slice(3, 5), 16), parseInt(v.slice(5, 7), 16), 1];
-  const m = v.match(/[\d.]+/g).map(Number);
+  // a mixed colour comes back as color(srgb r g b / a), with 0 to 1 channels
+  const m = v
+    .replace(/^color\(\S+/, '')
+    .match(/[\d.]+(e-?\d+)?/g)
+    .map(Number);
+  if (v.startsWith('color(')) return [m[0] * 255, m[1] * 255, m[2] * 255, m[3] ?? 1];
   return [m[0], m[1], m[2], m[3] ?? 1];
 }
-/** Resolve semantic tokens for canvas and WebGL code: tokens(el, {ink: 'ink', sclera: 'sclera'}) gives {ink:[r,g,b,a], ...}. */
+/** Resolve semantic tokens for canvas and WebGL code: tokens(el, {ink: 'ink', panel: 'panel'}) gives {ink:[r,g,b,a], ...}. */
 export function tokens(el, map) {
-  const cs = getComputedStyle(el), out = {};
+  const cs = getComputedStyle(el),
+    out = {};
   for (const k in map) out[k] = parseColor(cs.getPropertyValue('--fui-' + map[k]).trim() || '#000');
   return out;
 }

@@ -30,10 +30,10 @@ input[type=range]{accent-color:var(--fui-ink)}
 .fx-parts li.lk{background:var(--fui-panel)}.fx-parts li.lk b::after{content:" \25A0"}
 .fx-parts li.lit b{color:var(--fui-signal)}
 .fx-forge{display:grid;place-items:center;border:1px solid var(--fui-line);padding:40px 0}
-.fx-forge fui-forge{--fui-forge-size:min(100%,620px)}
+.fx-forge fui-dial{--fui-forge-size:min(100%,620px)}
 .fx-vars{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
 .fx-vars button,.fx-sheet button{padding:8px;display:flex;flex-direction:column;gap:6px;align-items:center;text-transform:uppercase}
-.fx-vars fui-forge{--fui-forge-size:100%;pointer-events:none}
+.fx-vars fui-dial{--fui-forge-size:100%;pointer-events:none}
 .fx-sheet{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .fx-sheet .fx-thumb{width:100%;pointer-events:none}
 .fx-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -58,7 +58,7 @@ input[type=range]{accent-color:var(--fui-ink)}
 .fx-center{position:relative;display:grid;place-items:center;width:100%;height:100%}
 .fx-center>*{grid-area:1/1}
 .fx-col{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:1cqw;width:100%;height:100%}
-.fx-col>fui-forge,.fx-col>fui-radar,.fx-col>fui-range-ring{align-self:center}
+.fx-col>fui-dial,.fx-col>fui-radar,.fx-col>fui-range-ring{align-self:center}
 .fx-col.sm{gap:.4cqw}
 .fx-ro{display:grid;grid-template-columns:1fr auto;align-items:baseline;border-top:1px solid var(--fui-line);padding-top:.4cqw;gap:0 .6cqw}
 .fx-ro span{color:var(--fui-dim);font-size:max(6px,.75cqw)}
@@ -66,7 +66,7 @@ input[type=range]{accent-color:var(--fui-ink)}
 .fx-ro i{grid-column:2;font-style:normal;color:var(--fui-dim);font-size:max(6px,.7cqw);text-align:right}
 .fx-col.sm .fx-ro b{font-size:max(9px,1.5cqw)}
 .fx-hero .fx-center>.fx-ro{align-self:end;justify-self:center;border:0;text-align:center}
-fui-forge{transition:none}
+fui-dial{transition:none}
 
 /* archive inspector */
 .fx-img{position:relative;width:100%;height:100%;border:1px solid var(--fui-line);overflow:hidden;background:var(--fui-panel)}
@@ -84,7 +84,7 @@ fui-forge{transition:none}
 
 /* CRT dashboard: everything in one phosphor colour, glowing */
 .fx-crt{text-shadow:0 0 .5cqw currentColor}
-.fx-crt fui-forge,.fx-crt fui-radar{filter:drop-shadow(0 0 .35cqw currentColor)}
+.fx-crt fui-dial,.fx-crt fui-radar{filter:drop-shadow(0 0 .35cqw currentColor)}
 .fx-log{width:100%;height:100%;overflow:hidden;border:1px solid var(--fui-line);padding:.8cqw;font-size:max(6px,.85cqw)}
 .fx-log p{margin:0 0 .3cqw}.fx-log span{color:var(--fui-dim)}
 .fx-log .cur{animation:fx-blink 1s steps(1) infinite}
@@ -147,8 +147,8 @@ fui-forge{transition:none}
 :is(.fx-d2,.fx-d3) [data-fui-panel] .fx-ro{padding-top:1.4cqw}
 :is(.fx-d2,.fx-d3) [data-fui-panel] :is(.fx-ro span,.fx-ro i,.fx-box span,.fx-box i,.fx-brk span,.fx-brk i){font-size:max(6px,3.6cqw)}
 :is(.fx-d2,.fx-d3) [data-fui-panel] .fx-ro b{font-size:max(10px,min(9.5cqw,9cqh))}
-:is(.fx-d2,.fx-d3) [data-fui-panel] .fx-col>fui-forge,:is(.fx-d2,.fx-d3) [data-fui-panel] fui-range-ring{width:min(62cqw,34cqh);--fui-dial-size:min(62cqw,34cqh)}
-:is(.fx-d2,.fx-d3) [data-fui-panel] .fx-split fui-forge{width:min(56cqw,34cqh)}
+:is(.fx-d2,.fx-d3) [data-fui-panel] .fx-col>fui-dial,:is(.fx-d2,.fx-d3) [data-fui-panel] fui-range-ring{width:min(62cqw,34cqh);--fui-dial-size:min(62cqw,34cqh)}
+:is(.fx-d2,.fx-d3) [data-fui-panel] .fx-split fui-dial{width:min(56cqw,34cqh)}
 :is(.fx-d2,.fx-d3) [data-fui-panel] fui-radar{--fui-radar-size:min(56cqw,40cqh)!important;width:min(56cqw,40cqh)}
 :is(.fx-d2,.fx-d3) [data-fui-panel] .fx-split fui-radar{--fui-radar-size:min(46cqw,80cqh)!important;width:min(46cqw,80cqh)}
 :is(.fx-d2,.fx-d3) [data-fui-panel] .fx-bars{height:26cqh}
@@ -167,12 +167,12 @@ fui-forge{transition:none}
 /* the three watch complications keep to a row of their own */
 :is(.fx-d2,.fx-d3).fx-wrist [data-slot^=c]{padding:.9cqw 1.4cqw}
 :is(.fx-d2,.fx-d3).fx-wrist [data-slot^=c] .fx-col{flex-direction:row;align-items:center;justify-content:flex-start;gap:3cqw}
-:is(.fx-d2,.fx-d3).fx-wrist [data-slot^=c] fui-forge{width:7cqw;width:min(18cqw,86cqh);flex:none}
+:is(.fx-d2,.fx-d3).fx-wrist [data-slot^=c] fui-dial{width:7cqw;width:min(18cqw,86cqh);flex:none}
 :is(.fx-d2,.fx-d3).fx-wrist [data-slot^=c] .fx-ro{flex:1;border:0;padding:0}
 :is(.fx-d2,.fx-d3).fx-wrist [data-slot^=c] .fx-ro b{font-size:max(9px,6cqw)}
 .fx-ground.fx-d2.fx-screen,.fx-ground.fx-d3.fx-screen{padding:1.6cqw 2cqw}
 /* light on dark: a restrained bloom on the brightest lines */
-:is([data-fui-theme=night],[data-fui-theme=sodium],[data-fui-theme=gold]) :is(.fx-d2,.fx-d3) :is(fui-dress .tr,fui-dress .hv,fui-forge .kf,fui-forge .af,fui-forge .ak){filter:drop-shadow(0 0 3px color-mix(in srgb,currentColor 45%,transparent))}
+:is([data-fui-theme=night],[data-fui-theme=sodium],[data-fui-theme=gold]) :is(.fx-d2,.fx-d3) :is(fui-dress .tr,fui-dress .hv,fui-dial .kf,fui-dial .af,fui-dial .ak){filter:drop-shadow(0 0 3px color-mix(in srgb,currentColor 45%,transparent))}
 :is(.fx-d2,.fx-d3) .fx-helm{display:none}
 /* the tapes in the side panels carry the scale now, so the core stays clear (rule R5) */
 :is(.fx-d2,.fx-d3).fx-cockpit .fx-hero fui-pitch-scale{display:none}
@@ -183,4 +183,4 @@ fui-forge{transition:none}
 :is(.fx-d2,.fx-d3) .fx-hero .fx-center>.fx-ro{background:var(--fui-surface);padding:.3cqw 1cqw;z-index:2}
 .fx-ground:is(.fx-d2,.fx-d3) .fx-slot[data-fui-panel] .fx-brk{padding:1cqw 5cqw}
 .fx-ground:is(.fx-d2,.fx-d3) .fx-slot[data-slot=r] .fx-brk b{font-size:max(9px,7.6cqw)}
-:is([data-fui-theme=night],[data-fui-theme=sodium],[data-fui-theme=gold]) .fx-crt :is(fui-dress .tr,fui-dress .hv,fui-forge .kf,fui-forge .af,fui-forge .ak){filter:none}
+:is([data-fui-theme=night],[data-fui-theme=sodium],[data-fui-theme=gold]) .fx-crt :is(fui-dress .tr,fui-dress .hv,fui-dial .kf,fui-dial .af,fui-dial .ak){filter:none}
