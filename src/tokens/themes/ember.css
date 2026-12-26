@@ -1,0 +1,22 @@
+/* Ember: hot orange line work with red structure and a flame signal, on near-black. Read off film-title HUD plates. */
+[data-fui-theme="ember"] {
+  --fui-surface: var(--fui-char-900);
+  --fui-panel: var(--fui-char-700);
+  --fui-ink: var(--fui-tangerine-400);
+  --fui-dim: rgba(255, 112, 56, .58);
+  --fui-line: rgba(255, 84, 48, .22);
+  --fui-signal: var(--fui-flame-300);
+  --fui-signal-2: var(--fui-scarlet-500);
+  --fui-signal-3: var(--fui-cream-100);
+  --fui-plate: .07;
+  --fui-sclera: #2a0f08;
+  --fui-iris-ground: #050101;
+  --fui-fibre: #ffc2a0;
+  --fui-hair: #b0452a;
+  --fui-glass-edge: #000000;
+  --fui-glass-shine: .9;
+  --fui-glass-chroma: .5;
+  --fui-grain-opacity: .12;
+  --fui-grain-blend: screen;
+  --fui-scanline-opacity: .1;
+}

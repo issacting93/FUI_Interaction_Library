@@ -6,6 +6,9 @@
   --fui-dim: rgba(255, 179, 71, .6);
   --fui-line: rgba(255, 179, 71, .25);
   --fui-signal: var(--fui-teal-400);
+  --fui-signal-2: var(--fui-flare-400);
+  --fui-signal-3: var(--fui-lemon-200);
+  --fui-plate: .08;
   --fui-sclera: #2a1b0c;
   --fui-iris-ground: #050302;
   --fui-fibre: #ffd9a0;

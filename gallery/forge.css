@@ -43,6 +43,8 @@ input[type=range]{accent-color:var(--fui-ink)}
 
 /* ---------- the generated screen ---------- */
 .fx-host,.fx-thumb{position:relative;aspect-ratio:16/9;container-type:inline-size;overflow:hidden;border:1px solid var(--fui-line);background:var(--fui-surface);color:var(--fui-ink)}
+/* set here, not left to the page, so a screen lays out the same wherever it is embedded */
+.fx-screen,.fx-screen *,.fx-screen *::before,.fx-screen *::after{box-sizing:border-box}
 .fx-screen{position:absolute;inset:0;display:grid;gap:1.2cqw;padding:1.6cqw 2cqw;font:400 max(7px,.85cqw)/1.4 var(--fui-font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--fui-ink)}
 .fx-slot{min-width:0;min-height:0;position:relative;overflow:hidden;display:flex;align-items:safe center;justify-content:safe center}
 .fx-mute{--fui-signal:var(--fui-ink)}
@@ -133,3 +135,52 @@ fui-forge{transition:none}
 .fx-ground .fx-slot[data-slot=r] .fx-row{gap:.4cqw}
 .fx-ground .fx-slot[data-slot=r] .fx-brk{padding:.3cqw .6cqw}
 .fx-mini.sm .t{font-size:11px;font-weight:500}
+
+/* ---------- detail 2 and 3: plates, data modules, ranked accents (rule R8) ---------- */
+.fx-sup{--fui-signal:var(--fui-signal-2)}
+:is(.fx-d2,.fx-d3) .fx-slot{z-index:1}
+:is(.fx-d2,.fx-d3) .fx-slot[data-fui-panel]{padding:2.1cqw 1.3cqw 1.2cqw;container-type:size}
+:is(.fx-d2,.fx-d3).fx-screen{gap:1.1cqw 1.4cqw}
+:is(.fx-d2,.fx-d3) .fx-col,:is(.fx-d2,.fx-d3) .fx-lore,:is(.fx-d2,.fx-d3) .fx-route{height:100%;justify-content:space-between;gap:.7cqw}
+:is(.fx-d2,.fx-d3) .fx-hero{overflow:visible}
+/* inside a measured panel, units are the panel's own (container query), so existing pieces are re-based here */
+:is(.fx-d2,.fx-d3) [data-fui-panel] .fx-ro{padding-top:1.4cqw}
+:is(.fx-d2,.fx-d3) [data-fui-panel] :is(.fx-ro span,.fx-ro i,.fx-box span,.fx-box i,.fx-brk span,.fx-brk i){font-size:max(6px,3.6cqw)}
+:is(.fx-d2,.fx-d3) [data-fui-panel] .fx-ro b{font-size:max(10px,min(9.5cqw,9cqh))}
+:is(.fx-d2,.fx-d3) [data-fui-panel] .fx-col>fui-forge,:is(.fx-d2,.fx-d3) [data-fui-panel] fui-range-ring{width:min(62cqw,34cqh);--fui-dial-size:min(62cqw,34cqh)}
+:is(.fx-d2,.fx-d3) [data-fui-panel] .fx-split fui-forge{width:min(56cqw,34cqh)}
+:is(.fx-d2,.fx-d3) [data-fui-panel] fui-radar{--fui-radar-size:min(56cqw,40cqh)!important;width:min(56cqw,40cqh)}
+:is(.fx-d2,.fx-d3) [data-fui-panel] .fx-split fui-radar{--fui-radar-size:min(46cqw,80cqh)!important;width:min(46cqw,80cqh)}
+:is(.fx-d2,.fx-d3) [data-fui-panel] .fx-bars{height:26cqh}
+:is(.fx-d2,.fx-d3) [data-fui-panel] .fx-log{border:0;padding:0;font-size:max(6px,min(3.7cqw,6cqh))}
+:is(.fx-d2,.fx-d3) [data-fui-panel] :is(.fx-lore,.fx-route) h3{font-size:max(12px,9cqw)}
+:is(.fx-d2,.fx-d3) [data-fui-panel] :is(.fx-lore,.fx-route) p{font-size:max(7px,4cqw)}
+:is(.fx-d2,.fx-d3) [data-fui-panel] fui-tag{align-self:flex-start;font-size:max(6px,3.4cqw)}
+:is(.fx-d2,.fx-d3) [data-fui-panel] .fx-list{font-size:max(6px,3.9cqw)}:is(.fx-d2,.fx-d3) [data-fui-panel] .fx-list li{padding:1.3cqw 0}
+:is(.fx-d2,.fx-d3) [data-fui-panel] fui-index-list{font-size:max(6px,3.8cqw)}:is(.fx-d2,.fx-d3) [data-fui-panel] fui-index-list button{padding:1.5cqw 1cqw;min-height:0}
+:is(.fx-d2,.fx-d3) [data-fui-panel] fui-clock{font-size:max(7px,5cqw)}
+:is(.fx-d2,.fx-d3) [data-fui-panel] fui-record-sheet .bg{font-size:17cqw}
+:is(.fx-d2,.fx-d3) [data-fui-panel] .fx-brk b{font-size:max(10px,9cqw)}
+:is(.fx-d2,.fx-d3) [data-fui-panel] .fx-mini{width:20cqw;height:20cqw}:is(.fx-d2,.fx-d3) [data-fui-panel] .fx-mini.cube{width:min(34cqw,20cqh);height:min(38cqw,22cqh)}
+:is(.fx-d2,.fx-d3) [data-fui-panel] .fx-pair{font-size:max(6px,3.8cqw)}
+:is(.fx-d2,.fx-d3) [data-fui-panel] .fx-row{gap:2cqw;justify-content:space-between}
+/* the three watch complications keep to a row of their own */
+:is(.fx-d2,.fx-d3).fx-wrist [data-slot^=c]{padding:.9cqw 1.4cqw}
+:is(.fx-d2,.fx-d3).fx-wrist [data-slot^=c] .fx-col{flex-direction:row;align-items:center;justify-content:flex-start;gap:3cqw}
+:is(.fx-d2,.fx-d3).fx-wrist [data-slot^=c] fui-forge{width:7cqw;width:min(18cqw,86cqh);flex:none}
+:is(.fx-d2,.fx-d3).fx-wrist [data-slot^=c] .fx-ro{flex:1;border:0;padding:0}
+:is(.fx-d2,.fx-d3).fx-wrist [data-slot^=c] .fx-ro b{font-size:max(9px,6cqw)}
+.fx-ground.fx-d2.fx-screen,.fx-ground.fx-d3.fx-screen{padding:1.6cqw 2cqw}
+/* light on dark: a restrained bloom on the brightest lines */
+:is([data-fui-theme=night],[data-fui-theme=sodium],[data-fui-theme=gold]) :is(.fx-d2,.fx-d3) :is(fui-dress .tr,fui-dress .hv,fui-forge .kf,fui-forge .af,fui-forge .ak){filter:drop-shadow(0 0 3px color-mix(in srgb,currentColor 45%,transparent))}
+:is(.fx-d2,.fx-d3) .fx-helm{display:none}
+/* the tapes in the side panels carry the scale now, so the core stays clear (rule R5) */
+:is(.fx-d2,.fx-d3).fx-cockpit .fx-hero fui-pitch-scale{display:none}
+:is(.fx-d2,.fx-d3).fx-wrist [data-slot^=c]{height:6.8cqw}
+:is(.fx-d2,.fx-d3) [data-fui-panel] .fx-col{padding:0}
+:is(.fx-d2,.fx-d3) [data-fui-panel] .fx-list li{gap:2.6cqw}
+:is(.fx-d2,.fx-d3) [data-fui-panel] fui-record-sheet,:is(.fx-d2,.fx-d3) [data-fui-panel] fui-record-sheet *{background:transparent}
+:is(.fx-d2,.fx-d3) .fx-hero .fx-center>.fx-ro{background:var(--fui-surface);padding:.3cqw 1cqw;z-index:2}
+.fx-ground:is(.fx-d2,.fx-d3) .fx-slot[data-fui-panel] .fx-brk{padding:1cqw 5cqw}
+.fx-ground:is(.fx-d2,.fx-d3) .fx-slot[data-slot=r] .fx-brk b{font-size:max(9px,7.6cqw)}
+:is([data-fui-theme=night],[data-fui-theme=sodium],[data-fui-theme=gold]) .fx-crt :is(fui-dress .tr,fui-dress .hv,fui-forge .kf,fui-forge .af,fui-forge .ak){filter:none}

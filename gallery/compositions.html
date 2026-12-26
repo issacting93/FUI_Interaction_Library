@@ -8,13 +8,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Doto:wght@900&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital@1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../src/tokens/themes/all.css">
 <link rel="stylesheet" href="compositions.css">
+<link rel="stylesheet" href="modules.css">
 </head>
 <body>
 <header>
   <b>FUI · Compositions</b><span class="grow"></span>
   <label>Theme <select id="theme"><option>ink</option><option>night</option><option>sodium</option><option>gold</option></select></label>
   <label>Atmosphere <select id="atmos"><option>none</option><option>grain</option><option>ink</option><option>scan</option><option>rain</option><option>dust</option><option>sweep</option></select></label>
-  <a href="index.html">Components</a>
+  <label>Detail <select id="detail"><option value="1">1 · quiet</option><option value="2">2 · plates</option><option value="3" selected>3 · full</option></select></label>
+  <a href="forge.html">Forge</a><a href="index.html">Components</a>
 </header>
 <section class="intro">
   <h1>How the pieces combine</h1>
@@ -24,26 +26,27 @@
 <section class="comp" id="console">
   <div class="cap"><span class="n">01</span><h2>Record console</h2><p>The archive hero. The relic reticle frames the glass orb; readouts sit either side, the heading tape steps through records, the index picks one. Arrow keys or the list change the record and the reticle scans.</p></div>
   <div class="screen s1" data-atmos>
-    <div class="bar"><fui-tag signal>Archive</fui-tag><fui-clock></fui-clock><fui-tick-row count="61" major="5"></fui-tick-row><span>Memory 01 / 06</span></div>
-    <fui-relic-reticle class="abs ctr" code="ARC-01" year="2026" role="LEAD AUTHOR" value="293"></fui-relic-reticle>
+    <fui-dress seed="CONSOLE" pad="12"></fui-dress>
+    <div class="bar" data-fui-bar><fui-tag signal>Archive</fui-tag><fui-clock></fui-clock><fui-tick-row count="61" major="5"></fui-tick-row><span>Memory 01 / 06</span></div>
+    <fui-relic-reticle data-fui-hero="round" class="abs ctr" code="ARC-01" year="2026" role="LEAD AUTHOR" value="293"></fui-relic-reticle>
     <fui-orb class="abs ctr"></fui-orb>
-    <fui-record-sheet class="abs" part="subject"></fui-record-sheet>
-    <fui-record-sheet class="abs" part="response"></fui-record-sheet>
-    <fui-caption class="abs"></fui-caption>
-    <div class="abs idx"><fui-index-list></fui-index-list></div>
-    <div class="abs tape"><fui-heading-tape></fui-heading-tape></div>
+    <div class="abs p tl" data-fui-panel="Subject"><fui-record-sheet part="subject"></fui-record-sheet><div class="mods" data-mods="tone meters:Method,Scale,Novelty"></div></div>
+    <div class="abs p tr" data-fui-panel="Response"><fui-record-sheet part="response"></fui-record-sheet><div class="mods" data-mods="spark:Reach"></div></div>
+    <div class="abs p bl" data-fui-panel="Record"><fui-caption></fui-caption></div>
+    <div class="abs p br idx" data-fui-panel="Index"><fui-index-list></fui-index-list></div>
+    <div class="abs tape" data-fui-bar><fui-heading-tape></fui-heading-tape></div>
   </div>
-  <div class="uses" data-uses="relic-reticle orb record-sheet caption index-list heading-tape tag clock tick-row"></div>
+  <div class="uses" data-uses="dress relic-reticle orb record-sheet caption index-list heading-tape tag clock tick-row"></div>
 </section>
 
 <section class="comp" id="telemetry">
   <div class="cap"><span class="n">02</span><h2>Telemetry wall</h2><p>Four instruments in labelled frames, a ticker across the top and a heading tape along the bottom. Every frame is the same container, so the instruments read as one panel.</p></div>
   <div class="screen s2" data-atmos>
     <fui-ticker items='["Designer who researches","NYU Tandon MSc","CHI 2027 · AROMA","Singapore to New York","Signal nominal"]'></fui-ticker>
-    <fui-frame label="SCAN · 01"><fui-radar class="inst" blips="9"></fui-radar><div class="ro"><span>Targets</span><b>09</b></div></fui-frame>
-    <fui-frame label="BEARING · 02"><fui-compass class="inst" heading="312" auto></fui-compass><div class="ro"><span>Hdg</span><b>312°</b></div></fui-frame>
-    <fui-frame label="SIGNAL · 03"><fui-signal-wheel class="inst" polarity=".42" likelihood=".68"></fui-signal-wheel><div class="ro"><span>Read</span><b>Positive</b></div></fui-frame>
-    <fui-frame label="DRIVE · 04"><fui-cyberpunk-dial class="inst" rings="4"></fui-cyberpunk-dial><div class="ro"><span>Rings</span><b>04</b></div></fui-frame>
+    <fui-frame label="SCAN · 01"><fui-radar class="inst" blips="9"></fui-radar><div class="ro"><span>Targets</span><b>09</b></div><div class="mods" data-mods="map:Coverage meters:Gain,Clutter,Range"></div></fui-frame>
+    <fui-frame label="BEARING · 02"><fui-compass class="inst" heading="312" auto></fui-compass><div class="ro"><span>Hdg</span><b>312°</b></div><div class="mods" data-mods="spark:Drift meters:Pitch,Roll,Yaw"></div></fui-frame>
+    <fui-frame label="SIGNAL · 03"><fui-signal-wheel class="inst" polarity=".42" likelihood=".68"></fui-signal-wheel><div class="ro"><span>Read</span><b>Positive</b></div><div class="mods" data-mods="tone meters:Polarity,Likely,Noise"></div></fui-frame>
+    <fui-frame label="DRIVE · 04"><fui-cyberpunk-dial class="inst" rings="4"></fui-cyberpunk-dial><div class="ro"><span>Rings</span><b>04</b></div><div class="mods" data-mods="map:Load meters:Ring 1,Ring 2,Ring 3"></div></fui-frame>
     <div class="foot"><fui-chevrons count="5"></fui-chevrons><fui-heading-tape heading="312"></fui-heading-tape><fui-chevrons count="5" dir="left"></fui-chevrons></div>
   </div>
   <div class="uses" data-uses="frame radar compass signal-wheel cyberpunk-dial ticker heading-tape chevrons"></div>
@@ -52,52 +55,54 @@
 <section class="comp" id="specimen">
   <div class="cap"><span class="n">03</span><h2>Specimen</h2><p>The iris seen through the aperture: the diaphragm stops down as you come close, the pitch scale counts the records. A reading of a person, not a product shot.</p></div>
   <div class="screen s3" data-atmos>
-    <div class="bar"><fui-tag>Specimen · iris</fui-tag><fui-tick-row count="81" major="10"></fui-tick-row><span>Focus f/2.8</span></div>
+    <fui-dress seed="SPECIMEN" pad="14"></fui-dress>
+    <div class="bar" data-fui-bar><fui-tag>Specimen · iris</fui-tag><fui-tick-row count="81" major="10"></fui-tick-row><span>Focus f/2.8</span></div>
     <fui-iris class="abs ctr" seed="ECO"></fui-iris>
-    <fui-aperture class="abs ctr" blades="9"></fui-aperture>
+    <fui-aperture data-fui-hero="round" class="abs ctr" blades="9"></fui-aperture>
     <fui-pitch-scale class="abs ctr" value="2" of="8" reveal></fui-pitch-scale>
-    <div class="abs l"><fui-record-sheet part="subject"></fui-record-sheet></div>
-    <div class="abs r"><fui-record-sheet part="response"></fui-record-sheet></div>
+    <div class="abs l p" data-fui-panel="Subject"><fui-record-sheet part="subject"></fui-record-sheet><div class="mods" data-mods="tone spark:Focus meters:Fibre,Contrast,Pupil"></div></div>
+    <div class="abs r p" data-fui-panel="Response"><fui-record-sheet part="response"></fui-record-sheet><div class="mods" data-mods="map:Pattern spark:Saccade"></div></div>
     <p class="abs note">Move toward the lens and it closes. The iris is drawn from the record's seed, so each project has its own eye.</p>
     <div class="abs stamp"><fui-bracket style="width:150px;height:44px;display:grid;place-items:center" signal><fui-tag signal>Read · 03 / 08</fui-tag></fui-bracket></div>
   </div>
-  <div class="uses" data-uses="iris aperture pitch-scale record-sheet bracket tag tick-row"></div>
+  <div class="uses" data-uses="dress iris aperture pitch-scale record-sheet bracket tag tick-row"></div>
 </section>
 
 <section class="comp" id="proof">
   <div class="cap"><span class="n">04</span><h2>Proof wall</h2><p>The evidence grid. A graphite halo holds the orb as the anchor; the tiles carry the numbers, a claim and a still.</p></div>
   <div class="screen s4" data-atmos>
-    <div class="hero"><span class="k">Archive · 14 records</span><fui-halo seed="ARO"></fui-halo><fui-orb seed="ARO"></fui-orb></div>
+    <div class="hero"><fui-dress seed="PROOF" data-max="2"></fui-dress><span class="k">Archive · 14 records</span><fui-halo data-fui-hero="round" seed="ARO"></fui-halo><fui-orb seed="ARO"></fui-orb></div>
     <fui-proof-tile kind="stat" value="27→0" label="minutes of research per client"></fui-proof-tile>
     <fui-proof-tile kind="stat" value="70%" label="case completion, up from 30%"></fui-proof-tile>
     <fui-proof-tile kind="claim" text="Designer who researches." label="positioning"></fui-proof-tile>
     <fui-proof-tile kind="media" src="../assets/media/psc.jpg" label="Product Scorecard · GovTech"></fui-proof-tile>
   </div>
-  <div class="uses" data-uses="halo orb proof-tile"></div>
+  <div class="uses" data-uses="dress halo orb proof-tile"></div>
 </section>
 
 <section class="comp" id="lock">
   <div class="cap"><span class="n">05</span><h2>Lock sequence</h2><p>Instruments that answer a click. Tap the geared reticle to lock it, the badge to explode it, drag the signal wheel; the karbandi changes its step as you cross it.</p></div>
   <div class="screen s5" data-atmos>
-    <fui-chevrons class="abs" count="7"></fui-chevrons>
-    <fui-geared-reticle class="abs ctr"></fui-geared-reticle>
+    <fui-dress seed="LOCK" pad="16"></fui-dress>
+    <fui-chevrons data-fui-bar class="abs" count="7"></fui-chevrons>
+    <fui-geared-reticle data-fui-hero="round" class="abs ctr"></fui-geared-reticle>
     <fui-orb class="abs ctr" seed="FRG"></fui-orb>
-    <div class="abs l"><fui-signal-wheel polarity="-.3" likelihood=".5"></fui-signal-wheel><fui-karbandi divisions="12" step="5"></fui-karbandi></div>
-    <div class="abs r"><fui-badge label="FORGE · 719 PARTS" code="02"></fui-badge></div>
+    <div class="abs l p" data-fui-panel="Signal"><fui-signal-wheel polarity="-.3" likelihood=".5"></fui-signal-wheel><fui-karbandi divisions="12" step="5"></fui-karbandi></div>
+    <div class="abs r p" data-fui-panel="Parts"><fui-badge label="FORGE · 719 PARTS" code="02"></fui-badge><div class="mods" data-mods="map:Assembled meters:Gears,Plates,Seams"></div></div>
   </div>
-  <div class="uses" data-uses="geared-reticle orb signal-wheel karbandi badge chevrons"></div>
+  <div class="uses" data-uses="dress geared-reticle orb signal-wheel karbandi badge chevrons"></div>
 </section>
 
 <section class="comp" id="phone">
   <div class="cap"><span class="n">06</span><h2>Phone column</h2><p>The same parts stacked for a phone: the reticle and iris on top, the readouts in a row, the caption and the tape under the thumb.</p></div>
   <div class="screen tall s6" data-atmos>
     <div class="bar"><fui-clock></fui-clock><fui-tick-row count="21" major="5"></fui-tick-row></div>
-    <div class="eye"><fui-reticle class="abs ctr" reveal></fui-reticle><fui-iris class="abs ctr" seed="ARO"></fui-iris></div>
+    <div class="eye"><fui-dress seed="PHONE" data-max="2"></fui-dress><fui-reticle data-fui-hero="round" class="abs ctr" reveal></fui-reticle><fui-iris class="abs ctr" seed="ARO"></fui-iris></div>
     <div class="row"><fui-record-sheet part="subject"></fui-record-sheet><fui-record-sheet part="response"></fui-record-sheet></div>
     <fui-caption></fui-caption>
     <fui-heading-tape></fui-heading-tape>
   </div>
-  <div class="uses" data-uses="reticle iris record-sheet caption heading-tape clock tick-row"></div>
+  <div class="uses" data-uses="dress reticle iris record-sheet caption heading-tape clock tick-row"></div>
 </section>
 
 <script type="module" src="compositions.js"></script>

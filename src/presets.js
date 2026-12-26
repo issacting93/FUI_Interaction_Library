@@ -10,6 +10,9 @@ export const presets = {
   'sodium-rain': { theme: 'sodium', atmospheres: ['rain', 'grain', 'scan'], summary: 'Amber instruments through rain.' },
   'golden-hour': { theme: 'sodium', atmospheres: ['dust', 'sweep'], summary: 'Warm dust and a slow sweep.' },
   gilt: { theme: 'gold', atmospheres: ['dust', 'grain'], summary: 'Gilt lines on umber with drifting dust.' },
+  furnace: { theme: 'ember', atmospheres: ['grain'], summary: 'Molten orange and red on black. The cinema triptych look.' },
+  brassworks: { theme: 'brass', atmospheres: ['dust', 'grain'], summary: 'Amber glass and brass with slow dust.' },
+  'cold-steel': { theme: 'steel', atmospheres: ['grain'], summary: 'White on blue-black. The deep rotor look.' },
   hologram: { theme: 'night', atmospheres: ['scan', 'sweep'], summary: 'Scanlines and a sweeping band.' },
 };
 

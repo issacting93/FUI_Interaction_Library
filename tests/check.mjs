@@ -2,7 +2,9 @@
    1. every theme defines every semantic token
    2. every var(--fui-x) with no fallback is defined in tokens.css
    3. every component has well-formed meta and a unique tag
-   4. the records have the fields the blocks read */
+   4. the records have the fields the blocks read
+   5. the generators (forge, contexts, dressing, cinema) keep to their rules over many seeds
+   6. imported art is token-only */
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -80,17 +82,69 @@ ok(`${recs.length} records have the fields the blocks read`);
   const { compose, CONTEXTS } = await import(pathToFileURL(join(root, 'src/gen/compose.js')));
   const { checkSpec, checkScreen } = await import(pathToFileURL(join(root, 'src/gen/rules.js')));
   let specs = 0, screens = 0;
-  for (let i = 0; i < 300; i++) {
-    for (const sp of [forgeSpec('T' + i, { density: (i % 11) / 10 }), reroll(forgeSpec('T' + i), 'R' + i, { lock: [0] })]) {
-      specs++; for (const r of checkSpec(sp)) if (!r.pass) fail(`forge ${sp.seed}: ${r.id} ${r.rule} (${r.note})`);
+  for (const detail of [1, 2, 3]) for (let i = 0; i < 300; i++) {
+    for (const sp of [forgeSpec('T' + i, { density: (i % 11) / 10, detail }), reroll(forgeSpec('T' + i, { detail }), 'R' + i, { lock: [0] })]) {
+      specs++; for (const r of checkSpec(sp)) if (!r.pass) fail(`forge ${sp.seed} detail ${detail}: ${r.id} ${r.rule} (${r.note})`);
     }
   }
   const recs2 = JSON.parse(readFileSync(join(root, 'records/all.json'), 'utf8'));
-  for (const id of Object.keys(CONTEXTS)) for (let i = 0; i < 40; i++) {
-    const { html, plan } = compose(id, 'S' + i, { records: recs2 }); screens++;
-    for (const r of checkScreen(plan, html)) if (!r.pass) fail(`screen ${id}/S${i}: ${r.id} ${r.rule} (${r.note})`);
+  for (const detail of [1, 2, 3]) for (const id of Object.keys(CONTEXTS)) for (let i = 0; i < 40; i++) {
+    const { html, plan } = compose(id, 'S' + i, { records: recs2, detail }); screens++;
+    if (/NaN|undefined/.test(html)) fail(`screen ${id}/S${i} detail ${detail}: a value is missing in the markup`);
+    if (compose(id, 'S' + i, { records: recs2, detail }).html !== html) fail(`screen ${id}/S${i} detail ${detail}: the same seed gave two designs`);
+    for (const r of checkScreen(plan, html)) if (!r.pass) fail(`screen ${id}/S${i} detail ${detail}: ${r.id} ${r.rule} (${r.note})`);
   }
+  // the dressing: tokens only, repeatable, never the lead accent (that belongs to the hero)
+  const { drawDress } = await import(pathToFileURL(join(root, 'src/gen/dress.js')));
+  const dressCSS = readFileSync(join(root, 'src/atmospheres/dress.js'), 'utf8');
+  if (/var\(--fui-signal\)/.test(dressCSS)) fail('fui-dress uses the lead accent');
+  let dressed = 0;
+  for (const [w, h] of [[1600, 900], [900, 600], [390, 760], [120, 80]]) for (const round of [true, false]) for (const detail of [1, 2, 3]) for (let i = 0; i < 10; i++) {
+    const m = { w, h, hero: { x: w * .35, y: h * .3, w: w * .3, h: h * .4, round }, panels: [{ x: w * .02, y: h * .1, w: w * .22, h: h * .8, label: 'A' }, { x: w * .76, y: h * .1, w: w * .22, h: h * .8, label: 'B' }], bars: [{ x: 0, y: 0, w, h: h * .05 }] };
+    const s = drawDress(m, { seed: 'D' + i, detail }), at = `dress ${w}x${h} D${i} detail ${detail}`; dressed++;
+    if (/NaN|undefined|Infinity/.test(s)) fail(`${at}: a coordinate is missing`);
+    if (/#[0-9a-f]{3,8}\b|gradient/i.test(s)) fail(`${at}: hard-coded paint`);
+    if (s !== drawDress(m, { seed: 'D' + i, detail })) fail(`${at}: the same seed gave two drawings`);
+    if (detail === 1 && s) fail(`${at}: detail 1 must draw nothing`);
+  }
+  for (const m of [{ w: 800, h: 500, hero: null, panels: [], bars: [] }]) if (/NaN|undefined/.test(drawDress(m, { seed: 'E', detail: 3 }))) fail('dress with nothing to fit: a coordinate is missing');
+  ok(`${dressed} dressings are token-only and repeatable`);
   ok(`${specs} forged pieces and ${screens} screens pass the guardrails`);
+}
+
+// 5b. the cinema composer: every plate and layout, many seeds
+{
+  const { cinema, plate, PLATE_KINDS, rerollPanel } = await import(pathToFileURL(join(root, 'src/gen/cinema.js')));
+  const { textPath, textArc } = await import(pathToFileURL(join(root, 'src/gen/stroke-font.js')));
+  const { MODELS, holoModel } = await import(pathToFileURL(join(root, 'src/gen/holo-models.js')));
+  let plates = 0;
+  const look = (html, at) => {
+    if (/NaN|undefined|Infinity/.test(html)) fail(`${at}: a value is missing in the markup`);
+    if (/#[0-9a-f]{3,8}\b|rgb\(/i.test(html)) fail(`${at}: hard-coded colour`);
+    for (const [, t, a] of html.matchAll(/<(fui-[a-z-]+)([^>]*)>/g)) {
+      const C = registry.find((c) => c.meta.tag === t); if (!C) { fail(`${at}: ${t} is not in the registry`); continue; }
+      for (const [, k, v] of a.matchAll(/ ([a-z-]+)="([^"]*)"/g)) { if (k === 'style') continue; const p = C.meta.props[k]; if (!p) fail(`${at}: ${t} has no prop ${k}`); else if (p.type === 'enum' && !p.options.includes(v)) fail(`${at}: ${t} ${k}="${v}" is not an option`); else if (p.type === 'number' && !(+v >= p.min && +v <= p.max)) fail(`${at}: ${t} ${k}=${v} is outside ${p.min}..${p.max}`); }
+    }
+  };
+  for (const kind of Object.keys(PLATE_KINDS)) for (let i = 0; i < 60; i++) { const h = plate(kind, 'P' + i, { live: !!(i % 2) }); plates++; look(h, `plate ${kind}/P${i}`); if (h !== plate(kind, 'P' + i, { live: !!(i % 2) })) fail(`plate ${kind}/P${i}: the same seed gave two designs`); }
+  for (const layout of ['triptych', 'single', 'rotor']) for (let i = 0; i < 20; i++) { const a = cinema('C' + i, { layout }); look(a.html, `cinema ${layout}/C${i}`); if (cinema('C' + i, { layout, panels: a.plan.panels }).html !== a.html) fail(`cinema ${layout}/C${i}: its own plan gives another screen`); }
+  const a = cinema('X').plan, b = rerollPanel(a, 1, 'NEW', 'optics'); if (b.panels[0] !== a.panels[0] || b.panels[1].seed !== 'NEW' || b.panels[1].kind !== 'optics') fail('rerollPanel changed the wrong plate');
+  if (cinema('X', { panels: 'nothing' }).plan.panels.length !== 3) fail('an unknown plate name should fall back to the seed');
+  const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,:-_/+<>'; for (const g of glyphs) if (/NaN|undefined/.test(textPath(g) + textArc(g)) || !textPath(g)) fail(`stroke font: ${g} is broken`);
+  for (const name of Object.keys(MODELS)) for (const s of ['T1', 'T2', 'T3']) { const m = holoModel(name, s); if (!m.fill?.length) fail(`model ${name}: empty`); for (const [k, v] of Object.entries(m)) if (ArrayBuffer.isView(v) && !v.every(Number.isFinite)) fail(`model ${name}: ${k} has a bad number`); }
+  ok(`${plates} cinema plates and 60 screens are repeatable, token-only and use real props`);
+}
+
+// 5c. gear trains mesh: where two wheels touch, a tooth must face a gap, before and after turning
+{
+  const { planets, gearPath } = await import(pathToFileURL(join(root, 'src/gen/gear.js'))); let n = 0;
+  const off = (x) => Math.abs(x - Math.round(x) ) , half = (x) => Math.abs(off(x) - .5);
+  for (let T = 8; T <= 48; T++) for (const k of [2, 3]) {
+    const ring = T * Math.max(k, Math.ceil((k === 2 ? 44 : 60) / T)), z = Math.max(5, Math.round(ring * .19)), sun = ring - 2 * z, g = planets(ring, sun, 4); n++;
+    if (/NaN/.test(gearPath(z, 60))) fail(`gear ${z}: a coordinate is missing`);
+    for (const s of [0, 13.7, 201]) { const t = g.turn(s); for (const p of g.at) { const a = (p.a - t.sun) * sun / 360, b = (p.a + 180 - p.turn - t.planet) * z / 360, c = (p.a - p.turn - t.planet) * z / 360, d = (p.a - g.ring - t.ring) * ring / 360; if (half(a + b) > 1e-6 || half(c - d) > 1e-6) fail(`gears ${ring}/${z}/${sun}: teeth collide at ${p.a.toFixed(0)} degrees`); } }
+  }
+  ok(`${n} gear trains mesh`);
 }
 
 // 6. imported art keeps its geometry and carries no paint of its own

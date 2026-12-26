@@ -1,0 +1,22 @@
+/* Steel: cold white machinery in fog. Almost no colour, so depth and brightness do the work. */
+[data-fui-theme="steel"] {
+  --fui-surface: var(--fui-fog-900);
+  --fui-panel: var(--fui-fog-700);
+  --fui-ink: var(--fui-fog-100);
+  --fui-dim: rgba(206, 220, 224, .56);
+  --fui-line: rgba(206, 220, 224, .2);
+  --fui-signal: var(--fui-frost-200);
+  --fui-signal-2: var(--fui-fog-400);
+  --fui-signal-3: var(--fui-frost-50);
+  --fui-plate: .08;
+  --fui-sclera: #c9d2d4;
+  --fui-iris-ground: #000000;
+  --fui-fibre: #e8f0f2;
+  --fui-hair: #7c8a8e;
+  --fui-glass-edge: #000000;
+  --fui-glass-shine: .9;
+  --fui-glass-chroma: .15;
+  --fui-grain-opacity: .16;
+  --fui-grain-blend: screen;
+  --fui-scanline-opacity: .06;
+}

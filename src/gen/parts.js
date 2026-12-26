@@ -6,6 +6,8 @@
  * Classes the drawing may use (styled by fui-forge, or inlined by forgeSVG for export):
  *   k  hairline stroke      kh heavier stroke     kf ink fill      sf surface fill
  *   ak signal stroke        af signal fill        t  mono text     sp a spinning group
+ *   pf ink plate (set its strength with fill-opacity)   ck surface-coloured cut line
+ *   bk/bf second accent stroke/fill   cf third accent fill   (detail 2 and up)
  *
  * draw(c) gets c = { r0, r1, fold, rnd, lit, n2 } (cores get r and accent: true when no band carries it): the band's inner and outer radius, the
  * symmetry (4, 6, 8 or 12), a seeded random generator, the index of the lit item (-1 if this
@@ -207,6 +209,73 @@ const bands = {
   },
 };
 
+/* ---------- mass: parts with tone and weight, used from detail 2 up (see forgeSpec) ---------- */
+/** A heavy arc whose ends are cut on the slant, with a seam let into it. */
+const slab = (r0, r1, a0, a1, cls = 'kf') => {
+  const sh = Math.min(5, (a1 - a0) * .14), m = lerp(r0, r1, .62);
+  return `<path class="${cls}" d="M${P(r0, a0 + sh)}L${P(r1, a0)}A${f(r1)} ${f(r1)} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${P(r1, a1)}L${P(r0, a1 - sh)}A${f(r0)} ${f(r0)} 0 ${a1 - a0 > 180 ? 1 : 0} 0 ${P(r0, a0 + sh)}Z"/>${r1 - r0 > 9 ? `<path class="ck" stroke-width="${f((r1 - r0) * .1)}" d="${arcD(m, a0 + sh * 1.2, a1 - sh * 1.2)}"/>` : ''}`;
+};
+const finsIn = (r0, r1, a0, a1, n) => Array.from({ length: n }, (_, i) => line(r0, r1, lerp(a0, a1, (i + .5) / n))).join('');
+const mass = {
+  blocks: {
+    label: 'Block wheel', from: 'blade-ring, tone from the frame plates', h: [26, 50],
+    draw({ r0, r1, fold, rnd, lit }) {
+      const n = byFold(fold, rnd, [2, 3, 4].filter((k) => fold * k <= 48)), pitch = 360 / n, g = pitch * .07, on = lit >= 0 ? lit % n : -1, per = n / fold, h = r1 - r0, order = pick(rnd, [[0, 1, 2], [1, 2, 0], [2, 0, 1]]);
+      let s = '';
+      for (let i = 0; i < n; i++) {
+        const a0 = i * pitch - pitch / 2 + g, a1 = i * pitch + pitch / 2 - g, kind = order[(i % per) % 3], mid = (r0 + r1) / 2;
+        if (i === on) { s += `<path class="af" d="${sector(r0, r1, a0, a1)}"/><path class="ck" stroke-width="2" d="${finsIn(r0 + h * .28, r1 - h * .28, a0 + g, a1 - g, 5)}"/>`; continue; }
+        s += `<path class="pf" fill-opacity="${[.1, .22, .15][kind]}" d="${sector(r0, r1, a0, a1)}"/>`;
+        if (kind === 1) s += `<path class="k" opacity=".6" d="${finsIn(r0 + h * .24, r1 - h * .24, a0 + g, a1 - g, Math.max(4, Math.round(pitch * r1 / 300)))}"/>`;
+        if (kind === 2) s += `<path class="kh" opacity=".7" d="${arcD(mid, a0 + g * 2, a1 - g * 2)}"/><circle class="${i % per === order.indexOf(2) && i % (per * 2) < per ? 'bf' : 'kf'}" r="${f(Math.min(5, h * .11))}" transform="rotate(${f(a0 + g * 2)}) translate(0 ${f(-mid)})"/>`;
+      }
+      return { svg: s, items: n };
+    },
+  },
+  slabs: {
+    label: 'Slab arcs', from: 'nib-dial blades, cut to the fold', h: [9, 20],
+    draw({ r0, r1, fold, rnd }) {
+      const n = fold === 12 ? pick(rnd, [4, 6]) : fold === 8 ? pick(rnd, [4, 8]) : fold, pitch = 360 / n, span = pitch * lerp(.42, .78, rnd()), off = rnd() < .5 ? 0 : pitch / 2;
+      let s = `<circle class="k" r="${f((r0 + r1) / 2)}" opacity=".4"/>`;
+      for (let i = 0; i < n; i++) { const c = i * pitch + off; s += slab(r0, r1, c - span / 2, c + span / 2); for (const q of [-1, 1]) s += `<circle class="${q < 0 && i % 2 === 0 ? 'bf' : 'kf'}" r="2.8" transform="rotate(${f(c + q * (span / 2 + 2.4))}) translate(0 ${f(-(r0 + r1) / 2)})"/>`; }
+      return { svg: s, items: 0 };
+    },
+  },
+  planes: {
+    label: 'Stepped planes', from: 'halo, as flat tone', h: [30, 72],
+    draw({ r0, r1, fold, rnd }) {
+      const n = fold === 12 ? 6 : fold === 8 ? 4 : fold, pitch = 360 / n, span = pitch * lerp(.5, .72, rnd()), off = rnd() < .5 ? 0 : pitch / 2, k = 5;
+      let s = '';
+      for (let i = 0; i < n; i++) {
+        const c = i * pitch + off;
+        for (let j = 0; j < k; j++) s += `<path class="pf" fill-opacity=".055" d="${sector(lerp(r0, r1, (j / k) ** .75), r1, c - span / 2 + j * .5, c + span / 2 - j * .5)}"/>`;
+        s += `<path class="kh" d="${arcD(r1, c - span / 2, c + span / 2)}"/><path class="k" opacity=".7" d="${finsIn(r1 - 9, r1 - 3, c - span / 2 + 1, c + span / 2 - 1, Math.round(span / 2))}"/>`;
+      }
+      return { svg: s, items: 0 };
+    },
+  },
+  cam: {
+    label: 'Stepped trace', from: 'relic-reticle', h: [12, 20],
+    draw({ r0, r1, fold }) {
+      const p = [], pitch = 360 / fold, w = Math.min(7, pitch * .16);
+      for (let i = 0; i < fold; i++) { const c = i * pitch; p.push(P(r0, c - w), P(r0, c + w), P(r1, c + w * 1.6)); for (let j = 1; j < 9; j++) p.push(P(r1, lerp(c + w * 1.6, c + pitch - w * 1.6, j / 9))); p.push(P(r1, c + pitch - w * 1.6)); }
+      const d = `M${p.join('L')}Z`;
+      return { svg: `<path class="kh" d="${d}"/><path class="ck" opacity=".6" stroke-width="3" stroke-dasharray="1.4 11" d="${d}"/>${Array.from({ length: fold }, (_, i) => `<circle class="kf" r="2.6" transform="rotate(${f(i * pitch)}) translate(0 ${f(-r0 - 5)})"/>`).join('')}`, items: 0 };
+    },
+  },
+  matrix: {
+    label: 'Dot matrix', from: 'wing-reticle', h: [18, 40],
+    draw({ r0, r1, fold, rnd }) {
+      const rows = Math.max(2, Math.round((r1 - r0) / 11)), n = fold * (fold > 8 ? 6 : 9), ph = Math.floor(rnd() * 3); let s = '';
+      for (let j = 0; j < rows; j++) { const r = lerp(r0 + 3, r1 - 3, rows > 1 ? j / (rows - 1) : 0); for (let i = 0; i < n; i++) { const u = i % (n / fold), big = (u + j + ph) % 3 === 0; s += `<circle class="kf" r="${big ? 2.7 : 1.4}" opacity="${big ? .9 : .5}" transform="rotate(${f(i * 360 / n)}) translate(0 ${f(-r)})"/>`; } }
+      return { svg: s, items: 0 };
+    },
+  },
+};
+Object.assign(bands, mass);
+/** Names of the bands that carry tone or weight. */
+export const MASS = Object.keys(mass);
+
 /* ---------- cores: what sits in the middle ---------- */
 const cores = {
   hex: {
@@ -252,6 +321,22 @@ const cores = {
       return s + `<circle class="${accent ? 'af' : 'kf'}" r="${f(r * .17)}"/>`;
     },
   },
+  rotor: {
+    label: 'Split rotor', from: 'nib-dial blades', detail: 2,
+    draw({ r, fold, rnd, accent }) {
+      const n = fold % 3 === 0 ? 3 : pick(rnd, [2, 4]), p = 360 / n, g = p * .09; let s = `<circle class="k" r="${f(r)}"/><circle class="pf" fill-opacity=".1" r="${f(r * .96)}"/>`;
+      for (let i = 0; i < n; i++) s += slab(r * .52, r * .84, i * p + g, (i + 1) * p - g);
+      return s + `<circle class="k" r="${f(r * .4)}"/><path class="k" d="${finsIn(r * .32, r * .38, 0, 360, 36)}"/><circle class="${accent ? 'af' : 'bf'}" r="${f(r * .15)}"/>`;
+    },
+  },
+  lobes: {
+    label: 'Lobed lens', from: 'aperture', detail: 2,
+    draw({ r, fold, accent }) {
+      const n = fold % 3 === 0 ? 3 : 4, p = 360 / n, w = p * .27; let s = `<circle class="kh" stroke-width="4" r="${f(r)}"/><circle class="pf" fill-opacity=".08" r="${f(r)}"/>`;
+      for (let i = 0; i < n; i++) { const c = i * p + p / 2, e = Array.from({ length: 9 }, (_, j) => P(r * .94, c - w + j * w / 4)); s += `<path class="kf" d="M${e.join('L')}L${P(r * .78, c + w * .7)}L${P(r * .68, c + w * .25)}L${P(r * .68, c - w * .25)}L${P(r * .78, c - w * .7)}Z"/><path class="kh" d="${arcD(r * .86, i * p - p * .16, i * p + p * .16)}"/>`; }
+      return s + `<circle class="k" r="${f(r * .46)}"/><circle class="k" r="${f(r * .36)}" stroke-dasharray="2 3"/><circle class="${accent ? 'af' : 'bf'}" r="${f(r * .13)}"/>`;
+    },
+  },
   readout: {
     label: 'Readout', from: 'dial',
     draw({ r, lit, n2, fold }) {
@@ -295,6 +380,20 @@ const ornaments = {
   },
 };
 
+Object.assign(ornaments, {
+  wings: {
+    label: 'Side plates', from: 'wing-reticle', detail: 2,
+    draw({ R }) {
+      return [90, 270].map((c) => `<path class="pf" fill-opacity=".07" d="${sector(R + 14, R + 62, c - 31, c + 31)}"/><path class="pf" fill-opacity=".1" d="${sector(R + 38, R + 62, c - 27, c + 27)}"/><path class="k" opacity=".7" d="${finsIn(R + 50, R + 60, c - 30, c + 30, 31)}"/>${slab(R + 70, R + 78, c - 30, c - 9)}${slab(R + 70, R + 78, c + 9, c + 30)}<path class="bk" d="${arcD(R + 24, c - 9, c + 9)}"/>`).join('');
+    },
+  },
+  clamps: {
+    label: 'Clamps', from: 'emblem', detail: 2,
+    draw({ R, fold }) {
+      return Array.from({ length: fold % 3 === 0 ? 6 : 4 }, (_, i, n = fold % 3 === 0 ? 6 : 4) => `<g transform="rotate(${f(i * 360 / n + 180 / n)})"><path class="sf" d="M-26 ${-R - 16}L-18 ${-R - 26}H18L26 ${-R - 16}V${-R + 14}H-26Z"/><path class="kh" d="M-26 ${-R - 16}L-18 ${-R - 26}H18L26 ${-R - 16}V${-R + 14}H-26Z"/><path class="kf" d="M-17 ${-R - 12}H-3V${-R + 5}H-17ZM3 ${-R - 12}H17V${-R + 5}H3Z"/></g>`).join('');
+    },
+  },
+});
 export const parts = { bands, cores, ornaments };
 /** Parts that can carry the one lit accent. */
-export const litable = ['cells', 'medallions', 'sectors', 'ticks', 'strokes'];
+export const litable = ['blocks', 'cells', 'medallions', 'sectors', 'ticks', 'strokes'];

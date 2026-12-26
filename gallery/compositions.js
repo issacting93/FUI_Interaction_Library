@@ -1,10 +1,19 @@
 import { setTheme } from '../src/index.js';
+import '../src/atmospheres/dress.js';
+import { spark, meters, spectrum, cellmap } from '../src/gen/modules.js';
+import { hash, rng } from '../src/core/seed.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const q = new URLSearchParams(location.search);
 setTheme(q.get('theme') || 'ink'); $('#theme').value = q.get('theme') || 'ink';
 $('#theme').addEventListener('change', (e) => setTheme(e.target.value));
 $('#atmos').addEventListener('change', (e) => { $$('[data-atmos]').forEach((s) => { s.querySelector(':scope>fui-atmosphere')?.remove(); if (e.target.value !== 'none') { const a = document.createElement('fui-atmosphere'); a.setAttribute('kind', e.target.value); s.append(a); } }); });
+
+// data modules: data-mods="spark:Label meters:A,B tone map:Label", seeded by their place on the page
+$$('[data-mods]').forEach((d, k) => { const c = { rnd: rng(hash('mods' + k)) }; d.innerHTML = d.dataset.mods.split(/ (?=(?:spark|meters|map|tone))/).map((m) => { const [kind, arg = ''] = m.split(':'); return kind === 'spark' ? spark(c, arg) : kind === 'meters' ? meters(c, arg.split(',').map((x) => [x])) : kind === 'map' ? cellmap(c, arg) : spectrum(c, 'Tone'); }).join(''); });
+// detail: 1 hides the backdrop and the modules, 2 and 3 set the dressing
+const setDetail = (n) => { document.body.dataset.detail = n; $$('fui-dress').forEach((e) => (e.detail = Math.min(+n, +(e.dataset.max || 3)))); };
+$('#detail').value = q.get('detail') || '3'; setDetail($('#detail').value); $('#detail').addEventListener('change', (e) => setDetail(e.target.value));
 
 // each screen lists the components it uses, linked to their gallery page
 $$('[data-uses]').forEach((d) => { d.innerHTML = d.dataset.uses.split(' ').map((t) => `<a href="index.html?c=fui-${t}">${t}</a>`).join(''); });

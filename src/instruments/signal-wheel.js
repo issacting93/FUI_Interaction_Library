@@ -1,20 +1,19 @@
-import { FuiElement, define, injectCSS } from '../core/base.js';
-import { h, pol, arc, clamp, rad } from '../core/svg.js';
+import { define, injectCSS } from '../core/base.js';
+import { FuiPlot, f, sw } from '../core/plot.js';
+import { pol, arc, clamp } from '../core/svg.js';
+import { textPath, textArc, arcSpan } from '../gen/stroke-font.js';
 
 const CSS = `
-fui-signal-wheel{display:block;width:var(--fui-dial-size,min(70vw,360px));aspect-ratio:1;color:var(--fui-ink);touch-action:none;cursor:grab;outline:none}
+fui-signal-wheel{display:block;width:var(--fui-dial-size,min(70vw,360px));aspect-ratio:1;touch-action:none;cursor:grab;outline:none}
 fui-signal-wheel:active{cursor:grabbing}
 fui-signal-wheel:focus-visible{outline:2px solid var(--fui-signal);outline-offset:6px}
-fui-signal-wheel svg{width:100%;height:100%;overflow:visible}
-fui-signal-wheel .g{fill:none;stroke:currentColor;stroke-width:var(--fui-stroke-hair)}
-fui-signal-wheel .s{fill:var(--fui-signal);stroke:none}
-fui-signal-wheel .fill{fill:none;stroke:var(--fui-signal);stroke-width:5}
-fui-signal-wheel text{fill:currentColor;font:400 9px var(--fui-font-mono);letter-spacing:.14em}
 `;
-export class FuiSignalWheel extends FuiElement {
+const P = (r, a) => pol(r, a).map(f).join(' '), F = 330; // F: radius of the field, likelihood 1
+export class FuiSignalWheel extends FuiPlot {
+  static square = true;
   static meta = {
     tag: 'fui-signal-wheel', category: 'instrument',
-    summary: 'A draggable wheel that reads two things at once: the angle is polarity (-1 to 1), the distance from the centre is likelihood (0 to 1). Fires fui-input while you drag. Arrow keys nudge it.',
+    summary: 'A draggable wheel that reads two things at once: the angle is polarity (-1 to 1), the distance from the centre is likelihood (0 to 1). A field of dots swells around the marker and the rim fills with the polarity. Fires fui-input while you drag. Arrow keys nudge it.',
     example: '<fui-signal-wheel polarity="0.3" likelihood="0.6"></fui-signal-wheel>',
     props: {
       polarity: { type: 'number', min: -1, max: 1, step: .01, default: 0, summary: 'Angle of the marker. -1 is the left end, 1 the right end, 0 straight up.' },
@@ -23,33 +22,39 @@ export class FuiSignalWheel extends FuiElement {
   };
   mount() {
     injectCSS('signal-wheel', CSS); this.tabIndex = 0; this.setAttribute('role', 'slider'); this.setAttribute('aria-label', 'Polarity and likelihood');
-    const at = (e) => { const b = this.getBoundingClientRect(), x = e.clientX - b.left - b.width / 2, y = e.clientY - b.top - b.height / 2, R = b.width / 2 * .85; const a = Math.atan2(x, -y) * 180 / Math.PI; this._set(clamp(a / 150, -1, 1), clamp(Math.hypot(x, y) / R)); };
+    const at = (e) => { const b = this.getBoundingClientRect(), x = e.clientX - b.left - b.width / 2, y = e.clientY - b.top - b.height / 2, R = b.width / 1000 * F; const a = Math.atan2(x, -y) * 180 / Math.PI; this._set(clamp(a / 150, -1, 1), clamp(Math.hypot(x, y) / R)); };
+    super.mount(); if (this._wired) return; this._wired = true;
     this.addEventListener('pointerdown', (e) => { this.setPointerCapture(e.pointerId); this._drag = true; at(e); });
     this.addEventListener('pointermove', (e) => { if (this._drag) at(e); });
-    this.addEventListener('pointerup', () => { this._drag = false; });
+    for (const n of ['pointerup', 'pointercancel']) this.addEventListener(n, () => { this._drag = false; });
     this.addEventListener('keydown', (e) => { const s = e.shiftKey ? .1 : .02, p = this.get('polarity'), l = this.get('likelihood'); const m = { ArrowLeft: [p - s, l], ArrowRight: [p + s, l], ArrowUp: [p, l + s], ArrowDown: [p, l - s] }[e.key]; if (m) { e.preventDefault(); this._set(clamp(m[0], -1, 1), clamp(m[1])); } });
   }
   _set(p, l) { this.polarity = +p.toFixed(3); this.likelihood = +l.toFixed(3); this.emit('fui-input', { polarity: this.get('polarity'), likelihood: this.get('likelihood') }); }
-  propChanged() { this.invalidate(); }
-  update() {
-    const p = this.get('polarity'), l = this.get('likelihood'), svg = h('svg', { viewBox: '-200 -200 400 400', 'aria-hidden': 'true' });
-    // likelihood rings, labelled up the spine
-    [.25, .5, .75, 1].forEach((k) => { h('circle', { r: 160 * k, class: 'g', opacity: k === 1 ? 1 : .4, 'stroke-dasharray': k === 1 ? '' : '2 4' }, svg); if (k < 1) h('text', { x: 4, y: -160 * k - 3, style: 'font-size:7px;opacity:.6' }, svg).textContent = k.toFixed(2); });
-    // polarity scale on the outer ring: -1 at the left end, +1 at the right, 0 at the top
-    for (let a = -150; a <= 150; a += 5) { const big = a % 30 === 0, [x0, y0] = pol(160, a), [x1, y1] = pol(big ? 172 : 166, a); h('line', { x1: x0, y1: y0, x2: x1, y2: y1, class: 'g', 'stroke-width': big ? 1.2 : .6 }, svg); if (a % 75 === 0) { const [tx, ty] = pol(184, a); h('text', { x: tx, y: ty + 3, 'text-anchor': 'middle' }, svg).textContent = (a > 0 ? '+' : '') + (a / 150).toFixed(1); } }
-    h('path', { d: arc(160, 150, 210), class: 'g', 'stroke-dasharray': '1 5', opacity: .5 }, svg);
-    h('text', { x: -128, y: 120, 'text-anchor': 'middle', style: 'opacity:.55' }, svg).textContent = 'NEG'; h('text', { x: 128, y: 120, 'text-anchor': 'middle', style: 'opacity:.55' }, svg).textContent = 'POS';
-    const a = p * 150, R = l * 160, [x, y] = pol(R, a);
-    h('path', { d: arc(196, Math.min(0, a), Math.max(0, a) + .001), class: 'fill' }, svg);
-    h('path', { d: `M0 0L${pol(160, Math.min(0, a))[0]} ${pol(160, Math.min(0, a))[1]}A160 160 0 0 1 ${pol(160, Math.max(0, a) + .001)[0]} ${pol(160, Math.max(0, a) + .001)[1]}Z`, fill: 'var(--fui-signal)', opacity: .07 }, svg);
-    h('circle', { r: R, class: 'g', stroke: 'var(--fui-signal)', opacity: .6 }, svg);
-    h('line', { x1: 0, y1: 0, x2: x, y2: y, class: 'g', 'stroke-width': 1.4 }, svg);
-    h('path', { d: `M${x - 22} ${y}h10M${x + 12} ${y}h10M${x} ${y - 22}v10M${x} ${y + 12}v10`, class: 'g' }, svg);
-    h('circle', { cx: x, cy: y, r: 5, class: 's' }, svg); h('circle', { cx: 0, cy: 0, r: 2.5, fill: 'currentColor' }, svg);
-    const tag = h('g', { transform: `translate(${x + (x > 60 ? -96 : 16)} ${y + (y < -120 ? 18 : -26)})` }, svg); h('rect', { width: 80, height: 16, fill: 'var(--fui-surface)', stroke: 'currentColor', 'stroke-width': .6 }, tag); h('text', { x: 6, y: 11 }, tag).textContent = `${p >= 0 ? '+' : ''}${p.toFixed(2)} · ${l.toFixed(2)}`;
-    h('text', { x: -196, y: 196 }, svg).textContent = 'POLARITY · LIKELIHOOD';
-    this.setAttribute('aria-valuetext', `polarity ${p.toFixed(2)}, likelihood ${l.toFixed(2)}`);
-    this.innerHTML = ''; this.append(svg);
+  plot() {
+    const p = this.get('polarity'), l = this.get('likelihood'), a = p * 150, R = l * F, [x, y] = pol(R, a), small = this._w < 250, lo = Math.min(0, a), hi = Math.max(0, a); let s = '';
+    s += `<path class="kf" opacity=".05" d="M0 0L${P(F + 14, -150)}A${F + 14} ${F + 14} 0 1 1 ${P(F + 14, 150)}Z"/>`;
+    // the read sector
+    if (hi - lo > .5) s += `<path class="af" opacity=".1" d="M0 0L${P(F + 14, lo)}A${F + 14} ${F + 14} 0 0 1 ${P(F + 14, hi)}Z"/>`;
+    // the field: dots grow with closeness to the marker
+    const lv = ['', '', '', '', ''], rows = small ? 6 : 11; for (let k = 1; k <= rows; k++) { const q = F * k / rows, n = Math.max(3, Math.round(300 * q / 57.3 / (F / rows))); for (let i = 0; i <= n; i++) { const b = -150 + 300 * i / n, [u, w] = pol(q, b), e = Math.exp(-((u - x) ** 2 + (w - y) ** 2) / 15000); lv[Math.min(4, Math.floor(e * 5.6))] += `M${f(u)} ${f(w)}h.01`; } }
+    const z = small ? 1.7 : 1; lv.forEach((d, i) => { if (d) s += `<path class="${i > 2 ? 'c' : 'k'}" style="stroke-width:${f([3.2, 6, 9.5, 13, 17][i] * z)};vector-effect:none;stroke-linecap:round" opacity="${[.42, .6, .75, .9, 1][i]}" d="${d}"/>`; });
+    for (const k of [.5, 1]) s += `<path class="k" opacity="${k === 1 ? .8 : .4}" d="${arc(f(F * k + (k === 1 ? 14 : 0)), -150, 150)}"/>`;
+    s += `<path class="k" opacity=".5" d="M0 0L${P(F + 14, -150)}M0 0L${P(F + 14, 150)}M0 -30V-${F + 14}"/>`;
+    // the rim: cells that fill from zero toward the reading
+    const step = small ? 6 : 3; let on = '', off = ''; for (let b = -150; b < 150; b += step) { const m = b + step / 2, g = step * .2, d = `M${P(366, b + g)}L${P(404, b + g)}A404 404 0 0 1 ${P(404, b + step - g)}L${P(366, b + step - g)}A366 366 0 0 0 ${P(366, b + g)}Z`; m > lo && m < hi ? (on += d) : (off += d); }
+    s += `<path class="kf" opacity=".2" d="${off}"/><path class="af" d="${on}"/>`;
+    let tk = '', TK = '', lb = ''; for (let b = -150; b <= 150; b += 7.5) (b % 30 ? (tk += `M${P(414, b)}L${P(423, b)}`) : (TK += `M${P(414, b)}L${P(434, b)}`));
+    for (let b = -150; b <= 150; b += small ? 150 : 75) { const v = b / 150, [u, w] = pol(438, Math.abs(b) === 150 ? b * .9 : b), z = small ? 30 : 20; lb += textPath(`${v > 0 ? '+' : ''}${v.toFixed(1)}`, { x: u, y: b ? w + z / 2 : w - 4, size: z, align: b ? (b > 0 ? 'start' : 'end') : 'middle' }); }
+    s += `<path class="k" opacity=".6" d="${tk}"/><path class="kh" d="${TK}"/><path class="k" ${sw(small ? 5.5 : 3.4)} d="${lb}"/>`;
+    if (!small) s += `<path class="k" ${sw(3)} opacity=".7" d="${textArc('NEGATIVE', { r: 450, from: -56, size: 18 })}${textArc('POSITIVE', { r: 450, from: 56 - arcSpan('POSITIV', { r: 450, size: 18 }), size: 18 })}"/>`;
+    // the reading
+    s += R > 4 ? `<path class="a" opacity=".85" d="${arc(f(R), -150, 150)}"/>` : ''; s += `<path class="a" ${sw(small ? 9 : 6)} d="M0 0L${f(x)} ${f(y)}"/><circle class="sf" r="15"/><circle class="kh" r="15"/><circle class="kf" r="5"/>`;
+    s += `<g transform="translate(${f(x)} ${f(y)})"><circle class="sf" r="27"/><circle class="a" r="27" ${sw(small ? 8 : 5)}/><circle class="af" r="12"/>${small ? '' : '<path class="c" d="M-56 0H-36M36 0H56M0 -56V-36M0 36V56"/><circle class="c" r="46" opacity=".5" stroke-dasharray="2 5"/>'}</g>`;
+    // the numbers sit in the gap at the foot, clear of the field
+    const pt = `${p < 0 ? '-' : '+'}${Math.abs(p).toFixed(2)}`, lt = l.toFixed(2), n = small ? 60 : 44;
+    s += small ? `<path class="k" ${sw(9)} d="${textPath(pt, { x: 0, y: 420, size: n, align: 'middle' })}"/>` : `<path class="k" ${sw(6.5)} d="${textPath(pt, { x: -20, y: 412, size: n, align: 'end' })}${textPath(lt, { x: 30, y: 412, size: n })}"/><path class="k" opacity=".5" d="M4 362V446"/><path class="k" ${sw(2.6)} opacity=".8" d="${textPath('POLARITY', { x: -20, y: 442, size: 15, align: 'end' })}${textPath('LIKELIHOOD', { x: 30, y: 442, size: 15 })}"/>`;
+    this.setAttribute('aria-valuemin', '-1'); this.setAttribute('aria-valuemax', '1'); this.setAttribute('aria-valuenow', p.toFixed(2)); this.setAttribute('aria-valuetext', `polarity ${p.toFixed(2)}, likelihood ${l.toFixed(2)}`);
+    return s;
   }
 }
 define(FuiSignalWheel);

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Render · FUI Interaction Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Doto:wght@900&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../src/tokens/themes/all.css"><link rel="stylesheet" href="modules.css"><link rel="stylesheet" href="forge.css">
+<style>
+/* One generated screen on its own, for saving as an image. tools/render.mjs drives it.
+   finish=clean  the screen as it is
+   finish=film   colour fringing that grows toward the edges, a soft bloom, softer corners, grain
+   The fringe is three copies of the live screen, one per colour channel, scaled a fraction apart and screened
+   back together. No copy is scaled below 1, so the picture always reaches the edge. Where the copies line up the result is exactly the original, and it stays vector at any scale. */
+html,body{margin:0;background:var(--fui-surface);overflow:hidden}
+#out{position:relative;width:100vw;aspect-ratio:16/9;isolation:isolate;overflow:hidden;background:#000}
+#out .fx-host{position:absolute;inset:0;border:0}
+#out.film .ch{mix-blend-mode:screen}
+#out.film .ch.r{filter:url(#chR);transform:scale(calc(1 + var(--q)*2))}
+#out.film .ch.g{filter:url(#chG);transform:scale(calc(1 + var(--q)*1.1))}
+#out.film .ch.b{filter:url(#chB);transform:none}
+#out .bloom{filter:blur(.55vw) brightness(1.15);opacity:.34;mix-blend-mode:screen}
+#out[data-light] .bloom{display:none}
+#out .edge{position:absolute;inset:0;backdrop-filter:blur(.075vw);-webkit-mask:radial-gradient(ellipse at center,transparent 58%,#000 100%);mask:radial-gradient(ellipse at center,transparent 58%,#000 100%)}
+#out .vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.34) 100%)}
+#out[data-light] .vig{opacity:.25}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="chR" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"/></filter>
+<filter id="chG" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0"/></filter>
+<filter id="chB" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0"/></filter></defs></svg>
+<div id="out"></div>
+<script type="module">
+import '../src/index.js';
+import '../src/instruments/radar.js'; import '../src/instruments/heading-tape.js'; import '../src/instruments/range-ring.js'; import '../src/objects/forge.js'; import '../src/atmospheres/dress.js';
+import { compose } from '../src/gen/compose.js';
+const q = new URLSearchParams(location.search), out = document.getElementById('out'), film = q.get('finish') === 'film';
+if (q.has('cinema')) { // a cinema screen: drawn once at full size, finished as a picture, then shown for the capture
+  await import('../src/scenes/cinema.js'); const { toCanvas } = await import('../src/core/export.js');
+  document.documentElement.setAttribute('data-fui-theme', q.get('theme') || 'ember'); out.style.cssText = 'aspect-ratio:auto;height:100vh';
+  const c = document.createElement('fui-cinema'); c.setAttribute('lens', 'false'); c.setAttribute('layout', q.get('cinema') || 'triptych'); for (const k of ['seed', 'panels', 'gap']) if (q.get(k)) c.setAttribute(k, q.get(k)); c.style.width = `${Math.max(720, innerWidth)}px`; out.append(c);
+  await new Promise((r) => setTimeout(r, 400)); const cv = await toCanvas(c, { scale: devicePixelRatio, film }); cv.style.cssText = 'display:block;width:100vw;height:100vh'; out.replaceChildren(cv); document.documentElement.dataset.ready = '1'; await new Promise(() => {});
+}
+const records = await (await fetch('../records/all.json')).json().catch(() => []);
+const { html, plan } = compose(q.get('ctx') || 'visor', q.get('seed') || 'ARC-01', { records, base: new URL('../', import.meta.url).href, detail: q.get('detail') || 3, fold: q.get('fold') });
+const theme = q.get('theme') || plan.theme; document.documentElement.setAttribute('data-fui-theme', theme);
+if (theme === 'ink') out.dataset.light = '';
+out.classList.toggle('film', film); out.style.setProperty('--q', q.get('fringe') || .0011);
+const add = (cls) => { const d = document.createElement('div'); d.className = 'fx-host ' + cls; d.innerHTML = html; if (plan.atmos !== 'none') { const a = document.createElement('fui-atmosphere'); a.className = 'fx-mute'; a.setAttribute('kind', plan.atmos); d.append(a); } out.append(d); };
+if (film) { add('ch r'); add('ch g'); add('ch b'); add('bloom'); out.insertAdjacentHTML('beforeend', '<div class="edge"></div><div class="vig"></div><fui-atmosphere kind="grain" intensity="1"></fui-atmosphere>'); } else add('');
+// one moment in time: clocks stop, and every copy shows the same second
+const clocks = [...out.querySelectorAll('fui-clock')]; clocks.forEach((c) => { clearInterval(c._t); });
+await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+clocks.forEach((c, i) => { const n = clocks.length / out.querySelectorAll('.fx-host').length; c.innerHTML = clocks[i % n].innerHTML; });
+await document.fonts?.ready; await Promise.all([...document.images].map((i) => i.decode().catch(() => 0)));
+await new Promise((r) => setTimeout(r, 500)); // let the layout settle before the dressing is fixed
+// the dressing measures the page; the scaled copies measure a hair differently, so they all take the first one's drawing
+const dress = [...out.querySelectorAll('fui-dress')]; dress.forEach((d, i) => { d.unmount(); d.update = () => {}; if (i) d.innerHTML = dress[0].innerHTML; });
+document.documentElement.dataset.ready = '1';
+</script></body></html>

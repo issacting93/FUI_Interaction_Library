@@ -1,0 +1,25 @@
+/* Data modules (src/gen/modules.js). Sizes are container units: put them in an element with container-type set. */
+.fx-mod{width:100%;min-width:0;flex:none}
+.fx-m{display:block;width:100%;height:auto;overflow:visible;color:var(--fui-ink)}
+.fx-m :is(.k,.kh,.s2,.s3){fill:none;stroke:currentColor;vector-effect:non-scaling-stroke}
+.fx-m .k{stroke-width:var(--fui-stroke-hair);stroke-opacity:.6}.fx-m .kh{stroke-width:var(--fui-stroke-regular)}
+.fx-m .kf{fill:currentColor}.fx-m .pf{fill:currentColor;fill-opacity:calc(var(--fui-plate)*1.8)}
+.fx-m .s2{stroke:var(--fui-signal-2);stroke-width:2}.fx-m .s3{stroke:var(--fui-signal-3);stroke-width:1.5}
+.fx-m .s2f{fill:var(--fui-signal-2)}.fx-m .s3f{fill:var(--fui-signal-3)}
+.fx-m .t{fill:currentColor;font:500 11px var(--fui-font-mono);letter-spacing:.02em}.fx-m .t.inv{fill:var(--fui-surface)}
+.fx-mh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.3cqw;font-size:max(6px,.75cqw)}
+.fx-mod .fx-mh{font-size:max(6px,4cqw)}
+.fx-mh span{color:var(--fui-dim)}.fx-mh b{font:600 1.35em var(--fui-font-display);letter-spacing:.04em}
+.fx-meters{display:grid;gap:max(2px,1.6cqw)}
+.fx-meters>div{display:grid;grid-template-columns:7.5em 1fr 2em;align-items:center;gap:.6em;font-size:max(6px,3.7cqw)}
+.fx-meters span{color:var(--fui-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fx-meters b{font-weight:500;text-align:right;letter-spacing:0}
+.fx-tbl{list-style:none;margin:0;padding:0;font-size:max(6px,3.9cqw)}
+.fx-tbl li{display:grid;grid-template-columns:auto 1fr auto;gap:.7em;align-items:center;border-bottom:1px solid var(--fui-line);padding:.32em 0}
+.fx-tbl i{width:.55em;height:.55em;background:currentColor;opacity:.3}.fx-tbl i.live{background:var(--fui-signal-2);opacity:1}.fx-tbl i.warn{background:var(--fui-signal-3);opacity:1}
+.fx-tbl span{color:var(--fui-dim)}.fx-tbl b{font-weight:500}
+.fx-split{display:flex;align-items:center;justify-content:space-between;gap:4cqw;width:100%;min-height:0;flex:none}
+.fx-split>.fx-tbl{flex:1}
+.fx-tape{width:24cqw;flex:none;text-align:center;font-size:max(6px,3.4cqw);color:var(--fui-dim)}
+.fx-grow{flex:1 1 0;min-height:max(30px,11cqh);max-height:32cqh;display:flex;flex-direction:column}
+.fx-grow>svg{flex:1 1 0;min-height:0;height:0}
+.fx-m .dt{stroke-width:7;stroke-linecap:round}

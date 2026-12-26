@@ -33,7 +33,10 @@ Semantic tokens every theme must define (`src/tokens/tokens.json`, enforced by `
 | --- | --- |
 | `surface`, `panel` | page and card backgrounds |
 | `ink`, `dim`, `line` | text and line art, quiet text, hairlines |
-| `signal` | the one accent colour |
+| `signal` | the lead accent: the one live thing, on the hero only |
+| `signal-2` | the support accent: current readings, and leaders from panels to the hero |
+| `signal-3` | the third accent: limits and status lights |
+| `plate` | how strongly a toned plate shows behind a panel (0 to 1, used as an opacity) |
 | `sclera`, `iris-ground`, `fibre`, `hair` | the eye: white of the eye, iris background, strands inside the iris, strands beyond it |
 | `glass-edge`, `glass-shine`, `glass-chroma` | the glass sphere: rim colour, highlight strength, colour fringing (0 is greyscale) |
 | `grain-opacity`, `grain-blend`, `scanline-opacity` | texture layers |
@@ -48,7 +51,7 @@ Pieces that draw into a canvas call `tokens(el, {ink: 'ink', sclera: 'sclera'})`
 
 1. Copy `src/tokens/themes/ink.css` to `<name>.css` and change the values. Keep the selector `[data-fui-theme="<name>"]`.
 2. Add the name to `themes` in `src/tokens/tokens.json` and an `@import` to `themes/all.css`.
-3. Add it to `THEMES` in `gallery/gallery.js` and `gallery/matrix.html`.
+3. Add it to `THEMES` in `gallery/gallery.js` and `gallery/matrix.html`, and to the lists in `gallery/review.html` and `gallery/cinema.js`.
 4. `npm test` confirms every semantic token is defined.
 
 About 20 variables per theme. No component code changes.
