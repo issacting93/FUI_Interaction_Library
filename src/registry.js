@@ -12,6 +12,8 @@ import { FuiNode } from './marks/node.js';
 import { FuiDataBlock } from './marks/data-block.js';
 import { FuiBarStack } from './marks/bar-stack.js';
 import { FuiLattice } from './marks/lattice.js';
+import { FuiLevelBar } from './marks/level-bar.js';
+import { FuiTopBar } from './marks/top-bar.js';
 import { FuiGearedReticle } from './instruments/geared-reticle.js';
 import { FuiCyberpunkDial } from './instruments/cyberpunk-dial.js';
 import { FuiSignalWheel } from './instruments/signal-wheel.js';
@@ -27,6 +29,9 @@ import { FuiFan } from './instruments/fan.js';
 import { FuiChrono } from './instruments/chrono.js';
 import { FuiConstellation } from './instruments/constellation.js';
 import { FuiWaveform } from './instruments/waveform.js';
+import { FuiSelectorDial } from './instruments/selector-dial.js';
+import { FuiBumper } from './instruments/bumper.js';
+import { FuiPrompt } from './instruments/prompt.js';
 import { FuiHolo } from './objects/holo.js';
 import { FuiEclipse } from './objects/eclipse.js';
 import { FuiRotor } from './objects/rotor.js';
@@ -59,11 +64,15 @@ import { FuiCaption } from './blocks/caption.js';
 import { FuiProofTile } from './blocks/proof-tile.js';
 import { FuiTicker } from './blocks/ticker.js';
 import { FuiIndexList } from './blocks/index-list.js';
+import { FuiStatSheet } from './blocks/stat-sheet.js';
+import { FuiTiltPanel } from './blocks/tilt-panel.js';
+import { FuiShowcase } from './blocks/showcase.js';
 import { FuiAdjustPanel } from './blocks/adjust-panel.js';
 import { FuiFragmentsLadder } from './scenes/fragments-ladder.js';
 import { FuiIrisRead } from './scenes/iris-read.js';
 import { FuiArchiveHero } from './scenes/archive-hero.js';
 import { FuiHybrid } from './scenes/hybrid.js';
+import { FuiSelectScreen } from './scenes/select-screen.js';
 import { FuiCinema } from './scenes/cinema.js';
 import { FuiSheet } from './scenes/sheet.js';
 import { FuiAtmosphere } from './atmospheres/atmosphere.js';
@@ -84,6 +93,8 @@ export const registry = [
   FuiDataBlock,
   FuiBarStack,
   FuiLattice,
+  FuiLevelBar,
+  FuiTopBar,
   FuiReticle,
   FuiRelicReticle,
   FuiPitchScale,
@@ -104,6 +115,9 @@ export const registry = [
   FuiChrono,
   FuiConstellation,
   FuiWaveform,
+  FuiSelectorDial,
+  FuiBumper,
+  FuiPrompt,
   FuiEye,
   FuiSpine,
   FuiPlatedDisc,
@@ -131,11 +145,15 @@ export const registry = [
   FuiProofTile,
   FuiTicker,
   FuiIndexList,
+  FuiStatSheet,
+  FuiTiltPanel,
+  FuiShowcase,
   FuiAdjustPanel,
   FuiFragmentsLadder,
   FuiIrisRead,
   FuiArchiveHero,
   FuiHybrid,
+  FuiSelectScreen,
   FuiSheet,
   FuiCinema,
   FuiAtmosphere,
