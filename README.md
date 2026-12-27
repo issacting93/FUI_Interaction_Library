@@ -38,11 +38,11 @@ dial.addEventListener('fui-change', (e) => { spine.value = e.detail.value; });
 | --- | --- |
 | Read a value | `fui-radar`, `fui-range-ring`, `fui-compass`, `fui-heading-tape`, `fui-waveform` |
 | Point at something | `fui-reticle`, `fui-geared-reticle`, `fui-crosshair`, `fui-helm-dial` |
-| Choose | `fui-dial`, `fui-index-list`, `fui-badge`, `fui-constellation` |
+| Choose | `fui-dial`, `fui-selector-dial`, `fui-showcase`, `fui-index-list`, `fui-badge`, `fui-constellation` |
 | Frame content | `fui-frame`, `fui-caption`, `fui-tag`, `fui-record-sheet`, `fui-stencil` |
 | Set the mood | `fui-atmosphere`, `fui-lattice`, `fui-dress`, `fui-lens` |
 | Be the hero | the 3D machines, `fui-orb`, `fui-aperture`, `fui-eclipse` |
-| Whole screens | `fui-iris-read`, `fui-archive-hero`, `fui-cinema` |
+| Whole screens | `fui-iris-read`, `fui-archive-hero`, `fui-cinema`, `fui-select-screen` |
 
 ### One dial, five looks
 
@@ -107,6 +107,28 @@ On a narrow page it stacks and numbers the parts instead. Names, places and size
 npm run render -- --cinema --panels=survey,specimen,reactor --theme=ember --seed=E-04 --finish=film
 npm run render -- --cinema=rotor --theme=steel --seed=R7 --finish=film
 ```
+
+## Select screen: pick one of several
+
+`<fui-select-screen>` is the choosing screen of a racing game, made from a motion clip and split into parts. Open `demos/select-screen.html`.
+
+```html
+<fui-select-screen heading="Pick a machine" src="machines.json"></fui-select-screen>
+<!-- machines.json: [{ "title": "Eye", "code": "EYE", "img": "eye.webp", "levels": { "Bone": 5, "Light": 3 } }] -->
+```
+
+It moves with the shoulder buttons, the arrow keys or a swipe, and sends `fui-step`, `fui-select` (Confirm) and `fui-back`. Pictures need a transparent background. Every part also works alone:
+
+| Part | What it does | Movements you can call |
+| --- | --- | --- |
+| `fui-showcase` | One picture or piece at a time; the next pushes the last away | `step(1)`, `step(-1)` |
+| `fui-tilt-panel` | Glass panel, turned toward the middle, for any content | `arrive()`, `swap(change)` |
+| `fui-stat-sheet`, `fui-level-bar` | A name and its qualities as segmented bars | |
+| `fui-selector-dial` | The diamond hub, with a tick for each choice | `arrive()`, `step(1)`, `step(-1)` |
+| `fui-bumper`, `fui-prompt` | L and R shoulder buttons; Back and Confirm | `arrive()`, and `flash()` or `pulse()` |
+| `fui-top-bar` | Heading and two corner labels | `arrive()` |
+
+The timing is in `src/gen/select-motion.js`, one sample per film frame. Parts started together stay together. `--fui-motion-speed` slows or speeds all of it, and reduced motion goes straight to the end.
 
 ## Procedural FUI (the forge)
 

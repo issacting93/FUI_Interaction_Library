@@ -57,6 +57,24 @@ Import: `src/marks/bar-stack.js`
 | `row` | number -1 to 39 | -1 | Which row is lit. -1 for none. |
 | `flip` | boolean | false | Grow from the right. |
 
+### `<fui-level-bar>`
+
+A label over a row of segments, filled up to a level. The last filled one carries the signal colour.
+
+Import: `src/marks/level-bar.js`
+
+`value` moves `level`.
+
+```html
+<fui-level-bar label="Handling" level="4"></fui-level-bar>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `level` | number 0 to 20 | 4 | How many segments are filled. |
+| `count` | number 2 to 20 | 5 | How many segments there are. |
+| `label` | string | "Level" | The word above. Empty leaves only the bar. |
+
 ### `<fui-pitch-scale>`
 
 A pitch ladder with one rung per step. The twin ladders slide so the current rung sits on the horizon between a pair of brackets, with a SYS | TRG header and a segmented step counter. Quiet until it moves unless told otherwise.
@@ -257,6 +275,23 @@ Import: `src/instruments/waveform.js`
 | `gain` | number 0 to 1 | 0.85 | Height of the signal. |
 | `phase` | number 0 to 10 | 0 | Where it is in time. |
 | `live` | boolean | false | Let it run. |
+
+### `<fui-stat-sheet>`
+
+A name between two rules, a code beside it, and a level bar for each quality.
+
+Import: `src/blocks/stat-sheet.js`
+
+It has no `value`.
+
+```html
+<fui-stat-sheet record='{"title":"XLR 8","code":"01","levels":{"Handling":4,"Speed":3,"Braking":5}}'></fui-stat-sheet>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `record` | json | object | An object with title, an optional code, and levels: a number for each quality. |
+| `count` | number 2 to 20 | 5 | Segments in each bar. |
 
 ## Point at something
 
@@ -464,6 +499,59 @@ Import: `src/instruments/constellation.js`
 | `sparks` | number 0 to 14 | 5 | Sparks at each corner. |
 | `inner` | boolean | true | A second polygon inside, turned half a step. |
 
+### `<fui-selector-dial>`
+
+The hub of a select screen: a diamond with a pointer at its top, one tick for each choice and the name of the current one. Each step swings the pointer once round. Click a side or use the arrow keys.
+
+Import: `src/instruments/selector-dial.js`
+
+`value` moves `index`.
+
+```html
+<fui-selector-dial count="6" index="1" label="XLR8"></fui-selector-dial>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `index` | number 0 to 59 | 0 | The current choice. |
+| `count` | number 2 to 60 | 6 | How many choices there are. |
+| `label` | string | "" | Name of the current choice. Empty hides it. |
+
+### `<fui-bumper>`
+
+A shoulder button: a half pill against an upright bar, with its letter on it. A press fills it with light, then it clears at once.
+
+Import: `src/instruments/bumper.js`
+
+It has no `value`.
+
+```html
+<fui-bumper side="left" letter="L"></fui-bumper>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `side` | left / right | "left" | Which way the round end points. |
+| `letter` | string | "L" | What is written on it. |
+| `label` | string | "" | What it does, for screen readers. Empty reads the letter. |
+
+### `<fui-prompt>`
+
+A button prompt: a ring with the words beside it. Filled marks the main action. A press makes the dot jump.
+
+Import: `src/instruments/prompt.js`
+
+It has no `value`.
+
+```html
+<fui-prompt filled label="Confirm"></fui-prompt>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | string | "Confirm" | What the button does. |
+| `filled` | boolean | false | A dot in the ring, for the main action. |
+
 ### `<fui-karbandi>`
 
 Karbandi geometry from Persian vaulting: n points on a circle, each joined to the one k steps along, leaving a medallion at the centre. Move across it to change k; it cycles through divisions on its own.
@@ -517,6 +605,24 @@ Import: `src/blocks/index-list.js`
 | --- | --- | --- | --- |
 | `records` | json | [] | A JSON array, or a #selector of a JSON script. |
 | `index` | number 0 to 99 | 0 | Current record. |
+
+### `<fui-showcase>`
+
+A stage that shows one thing at a time: pictures, or other pieces. The next one pushes the last one off the side. Arrow keys or a swipe move it.
+
+Import: `src/blocks/showcase.js`
+
+`value` moves `index`.
+
+```html
+<fui-showcase floor><fui-aperture></fui-aperture><fui-halo></fui-halo><fui-karbandi></fui-karbandi></fui-showcase>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `index` | number 0 to 99 | 0 | Which child is on the stage. |
+| `floor` | boolean | false | A pale floor and a line of light along the bottom. |
+| `label` | string | "Showcase" | Its name for screen readers. |
 
 ### `<fui-adjust-panel>`
 
@@ -690,6 +796,24 @@ Import: `src/marks/data-block.js`
 | `align` | start / end | "start" | Which side the lines hang from. |
 | `tone` | ink / signal-2 / signal-3 | "ink" | Colour of the plain text. |
 
+### `<fui-top-bar>`
+
+The top edge of a screen: a spaced heading between two fading lines, with a boxed label at each end.
+
+Import: `src/marks/top-bar.js`
+
+It has no `value`.
+
+```html
+<fui-top-bar heading="Pick your ride" start="Lobby" end="Wallet"></fui-top-bar>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `heading` | string | "Heading" | The words in the middle. |
+| `start` | string | "" | The label at the left. Empty hides it. |
+| `end` | string | "" | The label at the right. Empty hides it. |
+
 ### `<fui-record-sheet>`
 
 The record readout: category and organisation, a big year in dot-matrix numerals and the code; or the headline figure.
@@ -759,6 +883,25 @@ It has no `value`.
 | --- | --- | --- | --- |
 | `items` | json | [] | A list of strings. |
 | `speed` | number 0.2 to 3 | 1 | Scroll speed multiplier. |
+
+### `<fui-tilt-panel>`
+
+A glass panel turned a little toward the middle of the screen. It slides in flat, then settles into its tilt. Put any content in it.
+
+Import: `src/blocks/tilt-panel.js`
+
+`value` moves `tilt`.
+
+```html
+<fui-tilt-panel style="width:260px;height:200px"><p style="margin:0">Slides in flat, then turns.</p></fui-tilt-panel>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `side` | left / right | "left" | Which side of the screen it stands on. It comes in from there. |
+| `tilt` | number 0 to 1 | 1 | How far it is turned. 0 is flat. |
+| `bare` | boolean | false | Leave off the marks along its outer edge. |
+| `reach` | number 0 to 2000 | 0 | How far it slides to be out of sight, in px. 0 works it out from the edge of the window. |
 
 ## Set the mood
 
@@ -1380,6 +1523,29 @@ It has no `value`.
 | `frame` | dial / reticle | "reticle" | Instrument round the hero orb. |
 | `texture` | glyph / emblem | "glyph" | Hero orb surface. |
 | `emblem` | string | "" | Emblem URL for texture="emblem". |
+
+### `<fui-select-screen>`
+
+Pick one of several things, as in a racing game: a picture on a stage, its qualities on a tilted panel, a dial between two shoulder buttons. The screen assembles itself, and each step moves every part together.
+
+Import: `src/scenes/select-screen.js`
+
+`value` moves `index`.
+
+```html
+<fui-select-screen heading="Pick a machine" src="../demos/select-screen.json"></fui-select-screen>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `records` | json | [] | A JSON array, or a #selector of a JSON script. Each has title, code, img and levels. |
+| `src` | string | "" | URL of a records JSON file. Pictures are found from that file. |
+| `index` | number 0 to 99 | 0 | The current record. |
+| `heading` | string | "Pick one" | The words at the top. |
+| `start` | string | "" | The label at the top left. |
+| `end` | string | "" | The label at the top right. |
+| `back` | string | "Back" | The words on the way out. Empty hides it. It sends fui-back. |
+| `confirm` | string | "Confirm" | The words on the main action. It sends fui-select. |
 
 ### `<fui-sheet>`
 

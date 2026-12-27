@@ -1,0 +1,7 @@
+[
+  { "title": "Eye", "code": "EYE", "img": "../assets/posters/eye.webp", "levels": { "Bone": 5, "Metal": 2, "Light": 3, "Motion": 4 } },
+  { "title": "Brass rotor", "code": "ROTOR", "img": "../assets/posters/brass-rotor.webp", "levels": { "Bone": 0, "Metal": 5, "Light": 2, "Motion": 4 } },
+  { "title": "Plated disc", "code": "DISC", "img": "../assets/posters/plated-disc.webp", "levels": { "Bone": 4, "Metal": 3, "Light": 2, "Motion": 3 } },
+  { "title": "Hex orb", "code": "ORB", "img": "../assets/posters/hex-orb.webp", "levels": { "Bone": 0, "Metal": 4, "Light": 5, "Motion": 2 } },
+  { "title": "Reliquary", "code": "RELIC", "img": "../assets/posters/reliquary.webp", "levels": { "Bone": 5, "Metal": 1, "Light": 1, "Motion": 3 } }
+]
